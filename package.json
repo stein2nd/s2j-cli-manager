@@ -1,0 +1,65 @@
+{
+  "name": "s2j-cli-manager",
+  "version": "0.0.1",
+  "buildNumber": 1,
+  "description": "A macOS GUI for managing, updating, and auditing CLI development tools across multiple ecosystems.",
+  "type": "module",
+  "author": "Koutarou ISHIKAWA",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stein2nd/s2j-cli-manager.git"
+  },
+  "homepage": "https://github.com/stein2nd/s2j-cli-manager#readme",
+  "bugs": {
+    "url": "https://github.com/stein2nd/s2j-cli-manager/issues"
+  },
+  "keywords": [
+    "SwiftUI",
+    "macOS",
+    "CLI",
+    "npm",
+    "Composer"
+  ],
+  "directories": {
+    "doc": "docs"
+  },
+  "files": [
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "lint:docs": "s2j-docs-linter ./README.md ./CHANGELOG.md ./docs/*.md ./docs/**/*.md ./docs_mod/README.md",
+    "docs:heading-tags": "python3 scripts/apply-heading-tags.py",
+
+    "lint:swift": "npm run xcode:generate && npm run lint:swiftlint && npm run lint:swiftformat && npm run lint:periphery",
+    "lint:swiftlint": "swiftlint lint --strict Sources Tests CLIManagerApp Package.swift",
+    "lint:swiftformat": "swiftformat --lint .",
+    "lint:periphery": "xcodegen generate && xcodebuild build -project s2j-cli-manager.xcodeproj -scheme CLIManagerApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=YES && periphery scan --strict",
+    "xcode:generate": "xcodegen generate",
+    "format:swift": "swiftformat .",
+    "profile:swift": "xcrun xctrace version",
+
+    "version:sync": "node ./scripts/sync-app-version.mjs && npm run xcode:generate && node ./scripts/sync-app-version.mjs",
+    "version:check": "node ./scripts/sync-app-version.mjs --check",
+    "version:bump-build": "node ./scripts/sync-app-version.mjs --bump-build && npm run xcode:generate",
+
+    "lint:build": "xcodegen generate && xcodebuild build -project s2j-cli-manager.xcodeproj -scheme CLIManagerApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO",
+    "analyze:swift": "xcodegen generate && xcodebuild analyze -project s2j-cli-manager.xcodeproj -scheme CLIManagerApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO",
+
+    "ack:doctor": "s2j-acknowledgements doctor --config ack.config.json",
+    "ack:generate": "s2j-acknowledgements generate --config ack.config.json"
+  },
+  "devDependencies": {
+    "@s2j/acknowledgements": "^0.1.18",
+    "@s2j/docs-linter": "^1.0.38"
+  },
+  "allowScripts": {
+    "@s2j/docs-linter": true
+  },
+  "overrides": {
+    "glob": "^14.0.3",
+    "minimatch": "^11.0.4"
+  }
+}

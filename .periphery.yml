@@ -1,0 +1,6 @@
+project: s2j-cli-manager.xcodeproj
+schemes:
+  - CLIManagerApp
+retain_public: true
+retain_codable_properties: true
+disable_redundant_public_analysis: true

@@ -1,0 +1,53 @@
+import Foundation
+
+public struct GlobalOperationHistoryStore: Sendable {
+    private static let maxEntries = 500
+    private let fileURL: URL
+
+    public init(fileURL: URL? = nil) {
+        if let fileURL {
+            self.fileURL = fileURL
+        } else {
+            let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+                ?? FileManager.default.temporaryDirectory
+            let directory = base.appendingPathComponent("S2JCLIManager", isDirectory: true)
+            self.fileURL = directory.appendingPathComponent("operation-history.json")
+        }
+    }
+
+    public func load() -> [GlobalOperationRecord] {
+        guard let data = try? Data(contentsOf: fileURL),
+              let records = try? decodeRecords(from: data)
+        else {
+            return []
+        }
+        return records.sorted { $0.date > $1.date }
+    }
+
+    public func append(
+        _ record: GlobalOperationRecord,
+        to existing: [GlobalOperationRecord]
+    ) throws -> [GlobalOperationRecord] {
+        var next = existing
+        next.insert(record, at: 0)
+        try save(next)
+        return load()
+    }
+
+    private func save(_ records: [GlobalOperationRecord]) throws {
+        let directory = fileURL.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let trimmed = Array(records.sorted { $0.date > $1.date }.prefix(Self.maxEntries))
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        encoder.dateEncodingStrategy = .iso8601
+        let data = try encoder.encode(trimmed)
+        try data.write(to: fileURL, options: [.atomic])
+    }
+
+    private func decodeRecords(from data: Data) throws -> [GlobalOperationRecord] {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return try decoder.decode([GlobalOperationRecord].self, from: data)
+    }
+}

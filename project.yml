@@ -1,0 +1,186 @@
+name: s2j-cli-manager
+attributes:
+  LastUpgradeCheck: 2630
+options:
+  bundleIdPrefix: com.s2j
+  deploymentTarget:
+    macOS: "15.0"
+  developmentLanguage: en
+  xcodeVersion: "26.3"
+  projectFormat: xcode16_3
+  usesTabs: false
+  indentWidth: 4
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: PJWXCWS5U5
+  configs:
+    Debug:
+      CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: YES
+    Release:
+      CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: YES
+
+settingGroups:
+  embeddedFramework:
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGN_IDENTITY: "-"
+    DEFINES_MODULE: true
+    GENERATE_INFOPLIST_FILE: YES
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+    ENABLE_MODULE_VERIFIER: YES
+    MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS: "gnu11 gnu++14"
+
+packages:
+  s2j-source-list:
+    url: https://github.com/stein2nd/s2j-source-list.git
+    branch: main
+  s2j-about-window:
+    url: https://github.com/stein2nd/s2j-about-window.git
+    branch: main
+
+targets:
+  CLIManagerApp:
+    type: application
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: CLIManagerApp
+        excludes:
+          - Resources/LICENSE.txt
+          - Resources/ACKNOWLEDGEMENTS.md
+      - path: CLIManagerApp/Resources/LICENSE.txt
+        buildPhase: resources
+      - path: CLIManagerApp/Resources/ACKNOWLEDGEMENTS.md
+        buildPhase: resources
+    info:
+      path: CLIManagerApp/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: en
+        CFBundleExecutable: $(EXECUTABLE_NAME)
+        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
+        CFBundleInfoDictionaryVersion: "6.0"
+        CFBundleName: $(PRODUCT_NAME)
+        CFBundlePackageType: $(PRODUCT_BUNDLE_PACKAGE_TYPE)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSMinimumSystemVersion: "15.0"
+        NSHumanReadableCopyright: "Copyright © 2024 S2J. All rights reserved."
+        NSPrincipalClass: NSApplication
+        NSHighResolutionCapable: true
+    entitlements:
+      path: CLIManagerApp/CLIManagerApp.entitlements
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.s2j.CLIManager
+      PRODUCT_NAME: $(TARGET_NAME)
+      SWIFT_VERSION: "6.0"
+      MACOSX_DEPLOYMENT_TARGET: "15.0"
+      MARKETING_VERSION: "0.0.1"
+      CURRENT_PROJECT_VERSION: "1"
+      VERSIONING_SYSTEM: "apple-generic"
+      CODE_SIGN_ENTITLEMENTS: CLIManagerApp/CLIManagerApp.entitlements
+      ENABLE_HARDENED_RUNTIME: true
+      ENABLE_APP_SANDBOX: false
+    dependencies:
+      - target: S2JMaintenanceStore
+      - target: CLIManagerCore
+      - target: CLIManagerAdapters
+      - target: CLIManagerMaintenance
+      - target: CLIManagerUI
+
+  S2JMaintenanceStore:
+    type: framework
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: ../s2j-cozy-brew/Sources/S2JMaintenanceStore
+    settings:
+      groups: [embeddedFramework]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.S2JMaintenanceStore
+        PRODUCT_NAME: S2JMaintenanceStore
+
+  CLIManagerCore:
+    type: framework
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources/CLIManagerCore
+    settings:
+      groups: [embeddedFramework]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.CLIManagerCore
+        PRODUCT_NAME: CLIManagerCore
+
+  CLIManagerAdapters:
+    type: framework
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources/CLIManagerAdapters
+    dependencies:
+      - target: CLIManagerCore
+    settings:
+      groups: [embeddedFramework]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.CLIManagerAdapters
+        PRODUCT_NAME: CLIManagerAdapters
+
+  CLIManagerMaintenance:
+    type: framework
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources/CLIManagerMaintenance
+    dependencies:
+      - target: S2JMaintenanceStore
+      - target: CLIManagerCore
+      - target: CLIManagerAdapters
+    settings:
+      groups: [embeddedFramework]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.CLIManagerMaintenance
+        PRODUCT_NAME: CLIManagerMaintenance
+
+  CLIManagerUI:
+    type: framework
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources/CLIManagerUI
+    dependencies:
+      - target: S2JMaintenanceStore
+      - target: CLIManagerCore
+      - target: CLIManagerMaintenance
+      - target: CLIManagerAdapters
+      - package: s2j-source-list
+        product: S2JSourceList
+      - package: s2j-about-window
+        product: S2JAboutWindow
+    settings:
+      groups: [embeddedFramework]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.CLIManagerUI
+        PRODUCT_NAME: CLIManagerUI
+
+schemes:
+  CLIManagerApp:
+    build:
+      targets:
+        CLIManagerApp: all
+        S2JMaintenanceStore: all
+        CLIManagerCore: all
+        CLIManagerAdapters: all
+        CLIManagerMaintenance: all
+        CLIManagerUI: all
+    run:
+      config: Debug
+      executable: CLIManagerApp
+    test:
+      targets: []
+      gatherCoverageData: false
+    archive:
+      config: Release

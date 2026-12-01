@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "slices": {
+    "brew": {
+      "producer": "com.s2j.cozyBrew",
+      "generatedAt": "2026-11-29T00:00:00Z",
+      "counts": {
+        "outdatedFormulae": 2,
+        "outdatedCasks": 0,
+        "doctorWarnings": 1,
+        "vulnerableFormulaCount": 0,
+        "openVulnerabilityCount": 0
+      },
+      "freshness": {},
+      "complete": {},
+      "capabilities": {},
+      "delta": {
+        "outdatedFormulaeAdded": ["node"],
+        "outdatedFormulaeRemoved": [],
+        "doctorWarningsDelta": 0,
+        "vulnerableFormulaeAdded": [],
+        "vulnerableFormulaeRemoved": [],
+        "openVulnerabilityCountDelta": 0
+      },
+      "fingerprints": {}
+    }
+  }
+}

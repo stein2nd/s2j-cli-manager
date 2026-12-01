@@ -134,9 +134,9 @@ CozyBrew [dependency_updates §Xcode と Package.swift](https://github.com/stein
 | 経路 | 定義 | 備考 |
 | --- | --- | --- |
 | **CLI / `swift build`** | ルート `Package.swift` (CozyBrew revision pin) | ロック: `Package.resolved` |
-| **Xcode / Run** | `S2JMaintenanceStore` は **埋め込み FW** (`../s2j-cozy-brew/Sources/...`)。**`s2j-source-list` / `s2j-about-window` は `packages:`** → `CLIManagerUI` (CozyBrew の `CozyBrewUIComponents` と同型) | Maintenance Store のみ SPM 直リンクを避ける (dyld / 署名)。汎用 UI は SPM でよい |
+| **Xcode / Run** | `project.yml` の `packages:` — **`s2j-cozy-brew` revision pin** → `S2JMaintenanceStore` ( `Package.swift` と同一 revision)。`s2j-source-list` / `s2j-about-window` も `packages:` → `CLIManagerUI` | CI (`lint:swift`) で兄弟リポ不要。ローカルは `npm run xcode:generate` 後に Run |
 
-Xcode Run 前に **兄弟リポ `s2j-cozy-brew`** が `s2j-cli-manager` と並んでいること、`npm run xcode:generate` 済みであることを確認します。
+`swift build` / Xcode / GitHub Actions はいずれも **リモート SPM** のみで `S2JMaintenanceStore` を解決します。
 
 ---
 

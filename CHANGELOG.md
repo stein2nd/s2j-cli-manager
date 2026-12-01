@@ -2,6 +2,10 @@
 
 ## unreleased
 
+### Fixed
+
+* CI: `project.yml` の `S2JMaintenanceStore` を兄弟リポ `../s2j-cozy-brew` から **SPM revision pin** に変更 (`swift-quality` の `xcodegen` 失敗を解消)。
+
 ## v0.0.1: 2026-12-01
 
 ### Added

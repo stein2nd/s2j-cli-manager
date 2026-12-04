@@ -1,5 +1,6 @@
 import Foundation
 
+/// About ウィンドウに渡す文言とバンドル内リソース名の定義。
 enum CLIManagerAbout {
     static let licenseResourceName = "LICENSE.txt"
     static let acknowledgementsResourceName = "ACKNOWLEDGEMENTS.md"

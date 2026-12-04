@@ -2,32 +2,39 @@ import Combine
 import S2JSourceList
 import SwiftUI
 
+/// ワークスペース詳細ペインの種別 (サイドバー項目と対応)。
 public enum CLIManagerWorkspaceSection: String, CaseIterable, Identifiable, Sendable {
     case warnings
+    case environment
     case security
     case installed
     case outdated
     case history
     case catalog
 
+    /// `Identifiable` 用の識別子 (`rawValue`)。
     public var id: String {
         rawValue
     }
 
-    var title: String {
+    /// サイドバーに表示するセクション名。
+    public var title: String {
         switch self {
-        case .warnings: "Warnings"
-        case .security: "Security"
-        case .installed: "Installed"
-        case .outdated: "Outdated"
-        case .history: "History"
-        case .catalog: "Catalog"
+        case .warnings: CLIManagerL10n.sidebarWarnings
+        case .environment: CLIManagerL10n.sidebarEnvironment
+        case .security: CLIManagerL10n.sidebarSecurity
+        case .installed: CLIManagerL10n.sidebarInstalled
+        case .outdated: CLIManagerL10n.sidebarOutdated
+        case .history: CLIManagerL10n.sidebarHistory
+        case .catalog: CLIManagerL10n.sidebarCatalog
         }
     }
 
+    /// SF Symbol のアイコン名。
     var icon: String {
         switch self {
         case .warnings: "exclamationmark.triangle.fill"
+        case .environment: "gearshape.2.fill"
         case .security: "shield.lefthalf.filled"
         case .installed: "checkmark.circle.fill"
         case .outdated: "arrow.down.circle.fill"
@@ -36,10 +43,13 @@ public enum CLIManagerWorkspaceSection: String, CaseIterable, Identifiable, Send
         }
     }
 
+    /// SourceList 項目 ID に対応する固定 UUID。
     fileprivate var sourceListID: UUID {
         switch self {
         case .warnings:
             UUID(uuidString: "C0A70910-0001-4000-8000-434C494D0001")!
+        case .environment:
+            UUID(uuidString: "C0A70910-0009-4000-8000-434C494D0009")!
         case .security:
             UUID(uuidString: "C0A70910-0008-4000-8000-434C494D0008")!
         case .installed:
@@ -54,6 +64,7 @@ public enum CLIManagerWorkspaceSection: String, CaseIterable, Identifiable, Send
     }
 }
 
+/// ワークスペースサイドバーの SourceList ツリーと UUID マッピング。
 private enum CLIManagerSourceListRegistry {
     private static let installedPackagesGroupID =
         UUID(uuidString: "C0A70910-0010-4000-8000-434C494D0010")!
@@ -70,7 +81,9 @@ private enum CLIManagerSourceListRegistry {
 
     private static let itemsWithCountBadge: [CLIManagerWorkspaceSection] = [.installed, .outdated, .catalog]
 
+    /// ルート SourceList 項目ツリーを構築する。
     static func makeRootItems() -> [SourceItem] {
+        /// セクションから選択可能なリーフ項目を作る。
         func leaf(_ section: CLIManagerWorkspaceSection) -> SourceItem {
             SourceItem(
                 id: section.sourceListID,
@@ -83,22 +96,23 @@ private enum CLIManagerSourceListRegistry {
 
         return [
             leaf(.warnings),
+            leaf(.environment),
             leaf(.security),
             SourceItem.group(
                 id: installedPackagesGroupID,
-                title: "Installed packages",
+                title: CLIManagerL10n.sidebarInstalledPackages,
                 icon: "shippingbox.fill",
                 children: [leaf(.installed), leaf(.outdated), leaf(.history)],
                 isExpanded: true
             ),
             SourceItem.group(
                 id: catalogGroupID,
-                title: "Catalog",
+                title: CLIManagerL10n.sidebarCatalog,
                 icon: "square.grid.2x2.fill",
                 children: [
                     SourceItem(
                         id: catalogPackagesID,
-                        title: "Packages",
+                        title: CLIManagerL10n.sidebarCatalogPackages,
                         icon: "cube.box.fill",
                         badge: nil,
                         isSelectable: true
@@ -109,6 +123,7 @@ private enum CLIManagerSourceListRegistry {
         ]
     }
 
+    /// インストール数などをサイドバーバッジに反映する。
     static func syncCountBadges(
         service: SourceListService,
         installed: Int,
@@ -125,7 +140,7 @@ private enum CLIManagerSourceListRegistry {
                   let found = service.findItem(id: section.sourceListID)
             else { continue }
             var updated = found.item
-            let nextBadge = "\(count)"
+            let nextBadge = SourceListCountBadgeFormat.string(for: count)
             guard updated.badge != nextBadge else { continue }
             updated.badge = nextBadge
             service.updateItem(updated)
@@ -133,16 +148,21 @@ private enum CLIManagerSourceListRegistry {
     }
 }
 
+/// SourceList サービスとワークスペースセクション選択を橋渡しするアダプター。
 @MainActor
 public final class CLIManagerSourceListAdapter: ObservableObject {
+    /// サイドバー項目ツリーを保持するサービス。
     public let service: SourceListService
+    /// 単一選択の選択状態マネージャー。
     public let selectionManager: SelectionManager
 
+    /// 現在選択中のワークスペースセクション。
     @Published public private(set) var selectedSection: CLIManagerWorkspaceSection = .installed
 
     private var isSyncingSelection = false
     private var cancellables = Set<AnyCancellable>()
 
+    /// SourceList を初期化し選択変更を購読する。
     public init() {
         service = SourceListService(rootItems: CLIManagerSourceListRegistry.makeRootItems())
         selectionManager = SelectionManager(selectionMode: .single)
@@ -160,12 +180,14 @@ public final class CLIManagerSourceListAdapter: ObservableObject {
             .store(in: &cancellables)
     }
 
+    /// 選択が空なら Installed を初期選択する。
     func applyInitialSelectionIfNeeded() {
         guard selectionManager.selectedItemIds.isEmpty else { return }
         selectionManager.selectItem(CLIManagerWorkspaceSection.installed.sourceListID)
         selectedSection = .installed
     }
 
+    /// 件数バッジを SourceList に同期する。
     func syncSidebarBadges(installed: Int, outdated: Int, catalog: Int = 0) {
         CLIManagerSourceListRegistry.syncCountBadges(
             service: service,
@@ -175,6 +197,7 @@ public final class CLIManagerSourceListAdapter: ObservableObject {
         )
     }
 
+    /// Warnings 行のカスタム表示 (警告件数バッジ付き)。
     func warningsRowContent(item: SourceItem, warningCount: Int, isSelected: Bool) -> AnyView {
         AnyView(
             HStack {
@@ -196,6 +219,7 @@ public final class CLIManagerSourceListAdapter: ObservableObject {
         )
     }
 
+    /// Security 行のカスタム表示 (脆弱性バッジ付き)。
     func securityRowContent(
         item: SourceItem,
         vulnerableCount: Int,
@@ -217,6 +241,7 @@ public final class CLIManagerSourceListAdapter: ObservableObject {
         )
     }
 
+    /// Security サイドバー用の件数または成功バッジ。
     @ViewBuilder
     private func securitySidebarBadge(
         vulnerableCount: Int,
@@ -244,6 +269,7 @@ public final class CLIManagerSourceListAdapter: ObservableObject {
         }
     }
 
+    /// デフォルトのサイドバー行ラベル。
     func defaultRowContent(item: SourceItem, isSelected: Bool) -> AnyView {
         AnyView(
             Text(item.title)
@@ -253,17 +279,20 @@ public final class CLIManagerSourceListAdapter: ObservableObject {
     }
 }
 
+/// ワークスペース左ペインの S2J SourceList サイドバー。
 public struct CLIManagerSourceListSidebar: View {
     @ObservedObject private var adapter: CLIManagerSourceListAdapter
     @Bindable private var model: AppModel
     @Binding private var section: CLIManagerWorkspaceSection
 
+    /// アダプター・モデル・詳細セクション双方向バインディングで初期化する。
     public init(adapter: CLIManagerSourceListAdapter, model: AppModel, section: Binding<CLIManagerWorkspaceSection>) {
         self.adapter = adapter
         self.model = model
         _section = section
     }
 
+    /// カスタム行とバッジ同期付きサイドバー。
     public var body: some View {
         S2JSourceList.SidebarView(
             service: adapter.service,
@@ -307,13 +336,16 @@ public struct CLIManagerSourceListSidebar: View {
         .onChange(of: model.composerOutdatedPackageNames.count) { _, _ in syncBadges() }
         .onChange(of: model.workspaceWarningCount) { _, _ in syncBadges() }
         .onChange(of: model.workspaceSecurityVulnerabilityCount) { _, _ in syncBadges() }
+        .onChange(of: model.npmCatalogPackages.count) { _, _ in syncBadges() }
+        .onChange(of: model.composerCatalogPackages.count) { _, _ in syncBadges() }
     }
 
+    /// モデル状態からサイドバーバッジを更新する。
     private func syncBadges() {
         adapter.syncSidebarBadges(
             installed: model.packages.count,
             outdated: model.outdatedPackageNames.count,
-            catalog: 0
+            catalog: model.workspaceCatalogBadgeCount
         )
     }
 }

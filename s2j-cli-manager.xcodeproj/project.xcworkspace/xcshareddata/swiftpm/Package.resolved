@@ -1,5 +1,5 @@
 {
-  "originHash" : "b626e0e00e5ead976563ab63d56cf374fbf7266a07a02b514452de3d2d1139d5",
+  "originHash" : "e8f7a689af3a4a7544f76b6dffc4e10436e09e218d7a7523c4d3dd40d4543f63",
   "pins" : [
     {
       "identity" : "s2j-about-window",
@@ -11,11 +11,11 @@
       }
     },
     {
-      "identity" : "s2j-cozy-brew",
+      "identity" : "s2j-maintenance-store",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/stein2nd/s2j-cozy-brew.git",
+      "location" : "https://github.com/stein2nd/s2j-maintenance-store.git",
       "state" : {
-        "revision" : "3ab8e55cf5a5c1f5c45cdd6b8a043857f7043cdd"
+        "revision" : "ee037e154dc7f3733dd8fbc106b1f76b5217f6a1"
       }
     },
     {

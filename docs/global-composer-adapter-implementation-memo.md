@@ -46,7 +46,7 @@ protocol ComposerGlobalAdapter: Sendable {
 }
 ```
 
-`GlobalComposerProcessAdapter`: `global-composer` 子プロセス + 環境変数 (`GLOBAL_COMPOSER_SETUP_DIR`、`COMPOSER_HOME`)。GUI 起動時は **Node** (CLUI) / **`php`、`composer`** (子プロセス) の `bin` を PATH 先頭へ足す (`NodeGlobalNpmDiscovery` / `PhpExecutableDiscovery`)。audit 時のみ working-dir 指定。
+`GlobalComposerProcessAdapter`: `global-composer` 子プロセス + 環境変数 (`GLOBAL_COMPOSER_SETUP_DIR`、`COMPOSER_HOME`)。GUI 起動時は **Node** (CLUI) / **`php`、`composer`** (子プロセス) の `bin` を PATH 先頭に足す (`NodeGlobalNpmDiscovery` / `PhpExecutableDiscovery`)。audit 時のみ working-dir 指定。
 
 ---
 
@@ -84,7 +84,7 @@ npm 側は [global-npm-adapter-implementation-memo.md §3](global-npm-adapter-im
 
 npm 同型。**Refresh = `check` → (必要なら) `composer audit` → `mergeComposerOrNpmSlice(.composer, …)` 1回** ([decision §1](maintenance-store-npm-composer-decision.md))。
 
-v1JSON 形とマッピングは npm メモ §5 / [decision §2](maintenance-store-npm-composer-decision.md) と同一規則。
+v1の JSON 形とマッピングは npm メモ §5 / [decision §2](maintenance-store-npm-composer-decision.md) と同一規則。
 
 ### 5.1. user-state `{@global-composer-adapter-implementation-memo:s5-1}`
 

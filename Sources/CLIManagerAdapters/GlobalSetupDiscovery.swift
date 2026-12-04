@@ -1,10 +1,12 @@
 import CLIManagerCore
 import Foundation
 
+/// エコシステムごとに利用可能なグローバル CLI セットアッププロファイルを列挙する。
 public enum GlobalSetupDiscovery {
     private static let defaultNpmSetup = ".config/global-npm"
     private static let defaultComposerSetup = ".config/global-composer"
 
+    /// 指定エコシステム向けのグローバルセットアッププロファイル一覧を返す。
     public static func profiles(for ecosystem: Ecosystem) -> [GlobalSetupProfile] {
         switch ecosystem {
         case .npm:
@@ -16,6 +18,7 @@ public enum GlobalSetupDiscovery {
         }
     }
 
+    /// global-npm の実行パスとセットアップディレクトリから npm 用プロファイルを組み立てる。
     private static func npmProfiles() -> [GlobalSetupProfile] {
         let setupDir = setupDirectory(envKey: "GLOBAL_NPM_SETUP_DIR", defaultRelative: defaultNpmSetup)
         var profiles: [GlobalSetupProfile] = []
@@ -52,6 +55,7 @@ public enum GlobalSetupDiscovery {
         return profiles
     }
 
+    /// global-composer の実行パスと環境情報から Composer 用プロファイルを組み立てる。
     private static func composerProfiles() -> [GlobalSetupProfile] {
         let setupDir = setupDirectory(envKey: "GLOBAL_COMPOSER_SETUP_DIR", defaultRelative: defaultComposerSetup)
         var profiles: [GlobalSetupProfile] = []
@@ -93,6 +97,7 @@ public enum GlobalSetupDiscovery {
         return profiles
     }
 
+    /// ホームの vendor/bin と PATH 解決から重複のない global-composer パスを集める。
     private static func distinctGlobalComposerPaths() -> [String] {
         var paths: [String] = []
         let home = FileManager.default.homeDirectoryForCurrentUser
@@ -108,6 +113,7 @@ public enum GlobalSetupDiscovery {
         return paths
     }
 
+    /// 表示用タイトルと Node ランタイムラベル付きサブタイトルを返す。
     private static func npmProfileLabels(executable: String) -> (String, String?) {
         var title = "S2J Global npm Setup"
         if let nodeLabel = NodeGlobalNpmDiscovery.nodeRuntimeLabel(from: executable) {
@@ -116,6 +122,7 @@ public enum GlobalSetupDiscovery {
         return (title, nil)
     }
 
+    /// 環境変数またはデフォルトのホーム配下 `.composer` を COMPOSER_HOME として返す。
     private static func defaultComposerHome() -> URL {
         if let env = ProcessInfo.processInfo.environment["COMPOSER_HOME"], !env.isEmpty {
             return URL(fileURLWithPath: env, isDirectory: true)
@@ -123,6 +130,7 @@ public enum GlobalSetupDiscovery {
         return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".composer", isDirectory: true)
     }
 
+    /// 環境変数またはホーム相対パスからグローバル CLI 用セットアップディレクトリを決める。
     private static func setupDirectory(envKey: String, defaultRelative: String) -> URL {
         if let env = ProcessInfo.processInfo.environment[envKey], !env.isEmpty {
             return URL(fileURLWithPath: env, isDirectory: true)

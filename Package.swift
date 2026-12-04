@@ -9,12 +9,12 @@ let package = Package(
         .library(name: "CLIManagerCore", targets: ["CLIManagerCore"]),
         .library(name: "CLIManagerAdapters", targets: ["CLIManagerAdapters"]),
         .library(name: "CLIManagerMaintenance", targets: ["CLIManagerMaintenance"]),
-        .library(name: "CLIManagerUI", targets: ["CLIManagerUI"]),
+        .library(name: "CLIManagerUIComponents", targets: ["CLIManagerUIComponents"]),
     ],
     dependencies: [
         .package(
-            url: "https://github.com/stein2nd/s2j-cozy-brew.git",
-            revision: "3ab8e55cf5a5c1f5c45cdd6b8a043857f7043cdd"
+            url: "https://github.com/stein2nd/s2j-maintenance-store.git",
+            revision: "ee037e154dc7f3733dd8fbc106b1f76b5217f6a1"
         ),
         .package(url: "https://github.com/stein2nd/s2j-source-list.git", branch: "main"),
         .package(url: "https://github.com/stein2nd/s2j-about-window.git", branch: "main"),
@@ -30,19 +30,20 @@ let package = Package(
             dependencies: [
                 "CLIManagerCore",
                 "CLIManagerAdapters",
-                .product(name: "S2JMaintenanceStore", package: "s2j-cozy-brew"),
+                .product(name: "S2JMaintenanceStore", package: "s2j-maintenance-store"),
             ]
         ),
         .target(
-            name: "CLIManagerUI",
+            name: "CLIManagerUIComponents",
             dependencies: [
                 "CLIManagerCore",
                 "CLIManagerMaintenance",
                 "CLIManagerAdapters",
-                .product(name: "S2JMaintenanceStore", package: "s2j-cozy-brew"),
+                .product(name: "S2JMaintenanceStore", package: "s2j-maintenance-store"),
                 .product(name: "S2JSourceList", package: "s2j-source-list"),
                 .product(name: "S2JAboutWindow", package: "s2j-about-window"),
-            ]
+            ],
+            resources: [.process("Resources")]
         ),
         .testTarget(
             name: "CLIManagerAdaptersTests",
@@ -52,7 +53,7 @@ let package = Package(
             name: "CLIManagerMaintenanceTests",
             dependencies: [
                 "CLIManagerMaintenance",
-                .product(name: "S2JMaintenanceStore", package: "s2j-cozy-brew"),
+                .product(name: "S2JMaintenanceStore", package: "s2j-maintenance-store"),
             ],
             resources: [.copy("Fixtures")]
         ),

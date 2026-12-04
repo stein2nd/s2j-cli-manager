@@ -2,9 +2,30 @@
 
 ## unreleased
 
+## v0.1.0: 2026-12-04
+
+### Added
+
+* UI: `Sources/CLIManagerUIComponents/Resources/{en,ja}.lproj/Localizable.strings` と `CLIManagerL10n` (CozyBrew と同様。アプリケーション UI 文言をインラインから移行)。
+* UI: `SourceListCountBadgeFormat` — S2J Source List 件数バッジのコンパクト表示 (10,000未満は通常表記、以上は `478K` / `1.2M` 等)。
+* 品質: `npm run lint:single-instance-policy` (`LSMultipleInstancesProhibited` + `SingleInstanceLaunchGuard` ソース契約)。
+
+### Changed
+
+* `docs/`: ワークスペース・シェル契約 [workspace_shell_spec.md](docs/workspace_shell_spec.md) を追加。`ux_flows_spec` / `architecture` / `status` 等をプロトコル指向 UI、ルートナビゲーション、Catalog (npmjs/Packagist)、Homebrew タブ=CozyBrew 起動に同期。
+* SPM: `S2JMaintenanceStore` を **`s2j-maintenance-store`** `v0.0.1` (`ee037e15…`) に切り替え (`s2j-cozy-brew` 経由を廃止)。
+* `Sources/CLIManagerUI` を **`CLIManagerUIComponents`** にリネーム (CozyBrew の `CozyBrewUIComponents` に合わせたモジュール名、Bundle ID)。
+* UI: **Catalog** ページバー (`CatalogPageRangeBar`) を `LazyVGrid` (`WorkspaceSharedUI`) に変更 — 件数バッジ付きチップの行折り返しを安定化 (Cozy Brew と同実装)。
+* UI: サイドバー **Packages** バッジを `CatalogPageRange` 件数の合計にそろえ、極端に大きいときはコンパクト表記 (Packagist 全件ロード後もページチップ合計と一致)。
+* UI: `MainWorkspaceShell` — 詳細ペインの検索バー表示条件とレイアウトを整理 (`WorkspacePackageSearchBar`)。
+* App: 単一プロセス・単一メイン `Window` ([xcode-common-specs COMMON_SPEC.md §2–3](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md))。
+* `docs/`: Catalog バッジ・ページバー折り返し、`SourceListCountBadgeFormat`、シェル実装状況を `design_spec` / `workspace_shell_spec` §6.5 / `architecture` / `status` に反映。
+
 ### Fixed
 
 * CI: `project.yml` の `S2JMaintenanceStore` を兄弟リポ `../s2j-cozy-brew` から **SPM revision pin** に変更 (`swift-quality` の `xcodegen` 失敗を解消)。
+* UI: Composer **Catalog > Packages** でサイドバー件数が `9999` で頭打ちになり、ページチップ合計と乖離していた問題を解消。
+* ローカライズ: macOS **優先する言語** に追随 (`CLIManagerL10n` の locale 解決、`CFBundleLocalizations` / `CFBundleAllowMixedLocalizations`) — Cozy Brew と同型。
 
 ## v0.0.1: 2026-12-01
 
@@ -24,6 +45,7 @@
 * Composer: Finder 起動時に `global-composer list` が exit `127` となり npm の Installed が残る問題 — Node / php、`composer` の `bin` を PATH に補完し、エコシステム切替時に一覧をクリア。
 * UI: ワークスペース「ログ」を npm / Composer **別保持** にし、行頭に `global-npm` / `global-composer` の出自ヘッダーを付与 (タブ切替で他方のログを表示しない)。
 * Maintenance: Refresh 時の `maintenance-snapshot.json` doesn't exist — App Group Entitlements 追加、初回 bootstrap、失敗時リトライ。
+* App Group: `CLIManagerApp.entitlements` に `group.com.s2j.maintenance`。フォールバック時はダッシュボード／ワークスペースに警告。`docs/apple-developer-app-group-setup.md`、`scripts/verify-maintenance-app-group.sh`。
 
 ### Changed
 

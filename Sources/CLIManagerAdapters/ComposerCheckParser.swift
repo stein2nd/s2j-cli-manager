@@ -1,6 +1,8 @@
 import Foundation
 
+/// global-composer check の出力をアップデート候補一覧に変換する。
 enum ComposerCheckParser {
+    /// schema v1、ccu JSON、グループ形式テキストの順でパースを試みる。
     static func parse(_ text: String) -> [OutdatedPackage] {
         if let packages = parseSchemaV1Check(text) {
             return packages
@@ -12,6 +14,7 @@ enum ComposerCheckParser {
         return parseGroupFormat(sanitized)
     }
 
+    /// schema v1 の check JSON からアップデート候補を取り出す。
     static func parseSchemaV1Check(_ text: String) -> [OutdatedPackage]? {
         guard let root = CluiJson.rootObject(from: text),
               (root["command"] as? String) == "check",
@@ -28,6 +31,7 @@ enum ComposerCheckParser {
         .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 
+    /// schema v1 の check 出力から COMPOSER_HOME 文字列を得る。
     static func composerHome(fromSchemaV1 text: String) -> String? {
         guard let root = CluiJson.rootObject(from: text),
               (root["command"] as? String) == "check"
@@ -37,6 +41,7 @@ enum ComposerCheckParser {
         return root["composerHome"] as? String
     }
 
+    /// composer-ccu 形式のフラット JSON オブジェクトをパースする。
     private static func parseCcuObjectJSON(_ text: String) -> [OutdatedPackage]? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard trimmed.hasPrefix("{"),
@@ -57,6 +62,7 @@ enum ComposerCheckParser {
         .sorted { $0.name < $1.name }
     }
 
+    /// 矢印区切りのグループ形式テキストを行ごとにパースする。
     private static func parseGroupFormat(_ text: String) -> [OutdatedPackage] {
         if text.localizedCaseInsensitiveContains("all dependencies match the latest available versions") {
             return []
@@ -71,6 +77,7 @@ enum ComposerCheckParser {
         return packages
     }
 
+    /// Composer check の 1 行（任意で dev サフィックス付き）をパースする。
     static func parseLine(_ line: String) -> OutdatedPackage? {
         let trimmed = line.trimmingCharacters(in: .whitespaces)
         let pattern = #/^(.+?)\s+(\S+)\s+→\s+(\S+)/#

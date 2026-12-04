@@ -16,7 +16,8 @@
 
 * **CLUI を再実装しない** — overlay、`ncu` / CCU 引数は各 setup 正本に任せる。
 * **Adapter 薄層** — 子プロセス、パース、環境変数、`MaintenanceSnapshotMerger` への merge。
-* **CozyBrew 型 UX の再利用** — 一覧 → 詳細 → 確認 → ログ (タブ別保持 + コピー、[ux_flows_spec.md §4.3](ux_flows_spec.md))。
+* **CozyBrew 型 UX の再利用** — ルート・ナビゲーション + ワークスペース・シェル ([workspace_shell_spec.md](workspace_shell_spec.md))。一覧 → 確認 → ログ ([ux_flows_spec.md §4.3](ux_flows_spec.md))。
+* **Homebrew GUI** — 本アプリケーションでは **S2J Cozy Brew を起動** するのみ (Cakebrew 等は対象外)。
 
 ---
 
@@ -31,6 +32,7 @@
 * **Composer global:** `global-composer` 同上 + `composer audit` (`COMPOSER_HOME`)。
 * **Maintenance Store:** `slices.npm` / `slices.composer` の **単一 merge** 書込。`slices.brew` は読取のみ。
 * **S2J 共通 UI:** サイドバーは [S2J Source List](https://github.com/stein2nd/s2j-source-list)、About は [S2J About Window](https://github.com/stein2nd/s2j-about-window) を採用 (CozyBrew と同系)。
+* **Catalog (npm / Composer):** 公式 [npmjs.com](https://www.npmjs.com/) / [Packagist](https://packagist.org/) への匿名 read-only 参照 ([workspace_shell_spec.md §6.5](workspace_shell_spec.md))。
 
 ### 2.1.1. 現行リポジトリでできること / まだのこと `{@overview:s2-1-1}`
 
@@ -47,7 +49,7 @@
 
 ### 2.2. 非機能要件 `{@overview:s2-2}`
 
-* global-npm / global-Composer の **マニフェストマージ規則を GUI で再定義しない**。
+* `global-npm` / `global-composer` の **マニフェストマージ規則を GUI で再定義しない**。
 * 各エコシステムの **フル自動 CI** (実機の global install) は範囲外。Golden パース、Store merge はリポジトリ内で検証する。
 * Swift Package + Xcode App Target 分離 ([architecture.md](architecture.md))。
 * App Group `group.com.s2j.maintenance` で CozyBrew と JSON を共有する。

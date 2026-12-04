@@ -12,14 +12,14 @@
 1回の **「npm メンテナンス Refresh」** = `global-npm check` → (必要なら) `npm audit --json` → **`mergeComposerOrNpmSlice(.npm, …)` を一度だけ**。
 
 * `transform` 内で outdated 用 counts / freshness / fingerprints / delta と audit 用を **まとめて** 書く。
-* 軸分割は **アプリ内ロジック** のみ。ディスク書き込みは原子的に一度だけ。
+* 軸分割は **アプリケーション内ロジック** のみ。ディスク書き込みは原子的に一度だけ。
 * Composer も同型: `check` → `composer audit` → **単一の merge** (`.composer`)。
 
 **理由:** CozyBrew v1.1.0の Merger は brew のみ `mergeBrewAxis`。npm/Composer は **スライス単位 API** のみ。
 
 **実装 (CLI Manager):** `MaintenanceRefreshFacade` が merge 前に `MaintenanceStoreBootstrap.ensureStoreReady` を呼び、`maintenance-snapshot.json` がないとき **空スナップショット** (`schemaVersion: 1`) を作成する。`replaceItemAt` が「doesn't exist」で落ちた場合は **再作成して merge を1回リトライ** する。入口は `EcosystemMaintenanceCoordinator` + `mergeComposerOrNpmSlice`。
 
-**Entitlements:** CLI Manager は CozyBrew と同一 **`group.com.s2j.maintenance`** (`CLIManagerApp.entitlements`) で App Group を共有する。未設定時は `Application Support/com.s2j.CozyBrew/S2JMaintenance/` にフォールバックし、Store パスがずれるため **Entitlements 必須** とする。
+**Entitlements:** CLI Manager は CozyBrew と同一 **`group.com.s2j.maintenance`** (`CLIManagerApp.entitlements`) で App Group を共有します。未設定時は `Application Support/com.s2j.CozyBrew/S2JMaintenance/` にフォールバックし、Store パスがずれるため **Entitlements 必須** とします。
 
 ### 1.2. 中期 (CozyBrew / Store 先行) `{@maintenance-store-npm-composer-decision:s1-2}`
 
@@ -62,12 +62,12 @@
 
 ## 4. user-state (v1) `{@maintenance-store-npm-composer-decision:s4}`
 
+中期: brew と同様に `MaintenanceNpmAcknowledgments { outdated, audit }` にエクステンション。
+
 | キー | v1 |
 | --- | --- |
 | `acknowledgments.npm` | **1オブジェクト** (`acknowledgedAt` + `fingerprint`)。fingerprint は **Refresh 後スライス全体** (outdated + audit 込み) |
 | `acknowledgments.composer` | 同上 (UI ラベルは Composer) |
-
-中期: brew と同様に `MaintenanceNpmAcknowledgments { outdated, audit }` にエクステンション。
 
 ---
 
@@ -81,7 +81,7 @@
 | `check` (Composer) | **v1.2.0+:** `check --format json` 優先 ([global-composer-setup cli-json.md](https://github.com/stein2nd/global-composer-setup/blob/main/docs/cli-json.md)) |
 | `list` (Composer) | **v1.2.0+:** `list --format json` 優先。失敗時は `COMPOSER_HOME=` + show テキスト |
 | audit / vendor 不整合 | `COMPOSER_HOME` に `composer.json` / `vendor` なし → audit スキップ、UI は **install 誘導**、merge は outdated のみ |
-| SPM 依存 | v0: CozyBrew リポ `S2JMaintenanceStore` を **revision ピン**。v1切り出し: `s2j-maintenance-store` |
+| SPM 依存 | **[s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)** を **revision ピン** (`v0.0.1` / `ee037e15…`) |
 
 ---
 

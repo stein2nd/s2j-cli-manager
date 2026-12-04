@@ -35,9 +35,9 @@ settingGroups:
     MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS: "gnu11 gnu++14"
 
 packages:
-  s2j-cozy-brew:
-    url: https://github.com/stein2nd/s2j-cozy-brew.git
-    revision: 3ab8e55cf5a5c1f5c45cdd6b8a043857f7043cdd
+  s2j-maintenance-store:
+    url: https://github.com/stein2nd/s2j-maintenance-store.git
+    revision: ee037e154dc7f3733dd8fbc106b1f76b5217f6a1
   s2j-source-list:
     url: https://github.com/stein2nd/s2j-source-list.git
     branch: main
@@ -63,6 +63,10 @@ targets:
       path: CLIManagerApp/Info.plist
       properties:
         CFBundleDevelopmentRegion: en
+        CFBundleAllowMixedLocalizations: true
+        CFBundleLocalizations:
+          - en
+          - ja
         CFBundleExecutable: $(EXECUTABLE_NAME)
         CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
         CFBundleInfoDictionaryVersion: "6.0"
@@ -71,29 +75,37 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSMinimumSystemVersion: "15.0"
+        LSMultipleInstancesProhibited: true
         NSHumanReadableCopyright: "Copyright © 2024 S2J. All rights reserved."
         NSPrincipalClass: NSApplication
         NSHighResolutionCapable: true
+    # App Group は properties を正本とし xcodegen generate で entitlements に同期 (空 plist への上書きを防ぐ)
     entitlements:
       path: CLIManagerApp/CLIManagerApp.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.s2j.maintenance
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.s2j.CLIManager
       PRODUCT_NAME: $(TARGET_NAME)
       SWIFT_VERSION: "6.0"
       MACOSX_DEPLOYMENT_TARGET: "15.0"
-      MARKETING_VERSION: "0.0.1"
+      MARKETING_VERSION: "0.1.0"
       CURRENT_PROJECT_VERSION: "1"
       VERSIONING_SYSTEM: "apple-generic"
       CODE_SIGN_ENTITLEMENTS: CLIManagerApp/CLIManagerApp.entitlements
+      CODE_SIGN_STYLE: Automatic
+      CODE_SIGNING_ALLOWED: YES
+      DEVELOPMENT_TEAM: PJWXCWS5U5
       ENABLE_HARDENED_RUNTIME: true
       ENABLE_APP_SANDBOX: false
     dependencies:
-      - package: s2j-cozy-brew
+      - package: s2j-maintenance-store
         product: S2JMaintenanceStore
       - target: CLIManagerCore
       - target: CLIManagerAdapters
       - target: CLIManagerMaintenance
-      - target: CLIManagerUI
+      - target: CLIManagerUIComponents
 
   CLIManagerCore:
     type: framework
@@ -128,7 +140,7 @@ targets:
     sources:
       - path: Sources/CLIManagerMaintenance
     dependencies:
-      - package: s2j-cozy-brew
+      - package: s2j-maintenance-store
         product: S2JMaintenanceStore
       - target: CLIManagerCore
       - target: CLIManagerAdapters
@@ -138,14 +150,18 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.s2j.CLIManagerMaintenance
         PRODUCT_NAME: CLIManagerMaintenance
 
-  CLIManagerUI:
+  CLIManagerUIComponents:
     type: framework
     platform: macOS
     deploymentTarget: "15.0"
     sources:
-      - path: Sources/CLIManagerUI
+      - path: Sources/CLIManagerUIComponents
+        excludes:
+          - Resources/**
+      - path: Sources/CLIManagerUIComponents/Resources
+        buildPhase: resources
     dependencies:
-      - package: s2j-cozy-brew
+      - package: s2j-maintenance-store
         product: S2JMaintenanceStore
       - target: CLIManagerCore
       - target: CLIManagerMaintenance
@@ -157,8 +173,8 @@ targets:
     settings:
       groups: [embeddedFramework]
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.CLIManagerUI
-        PRODUCT_NAME: CLIManagerUI
+        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.CLIManagerUIComponents
+        PRODUCT_NAME: CLIManagerUIComponents
 
 schemes:
   CLIManagerApp:
@@ -168,7 +184,7 @@ schemes:
         CLIManagerCore: all
         CLIManagerAdapters: all
         CLIManagerMaintenance: all
-        CLIManagerUI: all
+        CLIManagerUIComponents: all
     run:
       config: Debug
       executable: CLIManagerApp

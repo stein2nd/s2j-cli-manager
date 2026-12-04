@@ -2,9 +2,12 @@ import CLIManagerCore
 import Foundation
 import S2JMaintenanceStore
 
+/// Maintenance Store からダッシュボード行の読み込みと npm / Composer の確認（ack）を提供する。
 public struct MaintenanceDashboardService: Sendable {
+    /// サービスインスタンスを生成する。
     public init() {}
 
+    /// スナップショットとユーザー状態から全エコシステムのダッシュボード行を読み込む。
     public func loadRows() throws -> [DashboardEcosystemRow] {
         let snapshot = try MaintenanceSnapshotReader.load()
         let userState = try MaintenanceUserStateStore().load()
@@ -15,6 +18,7 @@ public struct MaintenanceDashboardService: Sendable {
         ]
     }
 
+    /// 指定エコシステム（npm / Composer）の現行フィンガープリントをユーザー確認済みとして保存する。
     public func acknowledge(ecosystem: Ecosystem) throws {
         guard ecosystem == .npm || ecosystem == .composer else { return }
         let snapshot = try MaintenanceSnapshotReader.load()
@@ -36,6 +40,7 @@ public struct MaintenanceDashboardService: Sendable {
         try store.save(state)
     }
 
+    /// Brew スナップショットからランタイム系（node / php / composer）の outdated 公式名を抽出する。
     public func runtimeOutdatedFormulae(from snapshot: MaintenanceSnapshot?) -> Set<String> {
         let names = snapshot?.slices.brew?.delta.outdatedFormulaeAdded ?? []
         let targets: Set = ["node", "php", "composer"]

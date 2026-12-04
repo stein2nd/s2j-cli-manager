@@ -1,8 +1,15 @@
 import AppKit
-import CLIManagerUI
+import CLIManagerUIComponents
 import SwiftUI
 
+/// macOS 起動時のウィンドウ表示と Dock からの再表示を制御する。
 final class CLIManagerAppDelegate: NSObject, NSApplicationDelegate {
+    /// 2 プロセス目は既存インスタンスを前面化して即終了する (`LSMultipleInstancesProhibited` の保険)。
+    func applicationWillFinishLaunching(_: Notification) {
+        _ = SingleInstanceLaunchGuard.terminateIfAnotherInstanceIsRunning()
+    }
+
+    /// 通常アプリとして前面化し、初回ウィンドウを表示する。
     func applicationDidFinishLaunching(_: Notification) {
         NSApplication.shared.setActivationPolicy(.regular)
         NSApplication.shared.activate(ignoringOtherApps: true)
@@ -15,6 +22,7 @@ final class CLIManagerAppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    /// Dock アイコンクリック時にウィンドウが無ければ既存ウィンドウを前面に出す。
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         if !flag {
             for window in sender.windows {
@@ -25,58 +33,25 @@ final class CLIManagerAppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+/// S2J CLI Manager の SwiftUI エントリポイント（タブ UI と About ウィンドウ）。
 @main
 struct CLIManagerApp: App {
     @NSApplicationDelegateAdaptor(CLIManagerAppDelegate.self) private var appDelegate
     @Environment(\.openWindow) private var openWindow
     @State private var model = AppModel()
-    @State private var tab: AppTab = .dashboard // periphery:ignore
 
-    enum AppTab: String, CaseIterable, Identifiable {
-        case dashboard
-        case npm
-        case composer
-        var id: String {
-            rawValue
-        }
-    }
-
+    /// メインウィンドウ・ルートナビ・About 用シーン構成。
     var body: some Scene {
-        WindowGroup {
-            TabView(selection: $tab) {
-                NavigationStack {
-                    DashboardView(model: model)
-                }
-                .tabItem { Label("ダッシュボード", systemImage: "gauge") }
-                .tag(AppTab.dashboard)
-
-                NavigationStack {
-                    WorkspaceView(model: model)
-                }
-                .tabItem { Label("npm", systemImage: "shippingbox") }
-                .tag(AppTab.npm)
-                .onAppear {
-                    model.selectedEcosystem = .npm
-                    model.reloadSetupProfiles()
-                }
-
-                NavigationStack {
-                    WorkspaceView(model: model)
-                }
-                .tabItem { Label("Composer", systemImage: "shippingbox.fill") }
-                .tag(AppTab.composer)
-                .onAppear {
-                    model.selectedEcosystem = .composer
-                    model.reloadSetupProfiles()
-                }
-            }
-            .frame(minWidth: 900, minHeight: 640)
+        Window("S2J CLI Manager", id: "main-window") {
+            RootShellView(model: model)
+                .frame(minWidth: 900, minHeight: 640)
         }
         .windowStyle(.automatic)
         .defaultSize(width: 900, height: 640)
         .commands {
+            CommandGroup(replacing: .newItem) {}
             CommandGroup(replacing: .appInfo) {
-                Button("About S2J CLI Manager") {
+                Button(CLIManagerL10n.menuAbout) {
                     openWindow(id: "about-cli-manager")
                 }
             }

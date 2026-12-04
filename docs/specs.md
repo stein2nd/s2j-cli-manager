@@ -16,7 +16,8 @@
 | [overview.md](overview.md) | 存在理由、要件ゴール、CozyBrew との役割分担 |
 | [architecture.md](architecture.md) | モジュール分割、Adapter / Coordinator 責務 |
 | [models_spec.md](models_spec.md) | パッケージ行、メンテナンス・スナップショット、audit DTO |
-| [ux_flows_spec.md](ux_flows_spec.md) | ダッシュボード、CozyBrew から逆輸入する汎用 UX |
+| [workspace_shell_spec.md](workspace_shell_spec.md) | ルート・ナビゲーション、シェル手順、プロトコル指向 UI 契約 |
+| [ux_flows_spec.md](ux_flows_spec.md) | ダッシュボード、ワークスペース、CozyBrew から逆輸入する汎用 UX |
 | [design_spec.md](design_spec.md) | デザイン、S2J ファミリーとの一貫性 |
 | [status.md](status.md) | **実装状況の入口** (`{@status:s-features}` / `{@status:s100}`) |
 | [SPEC.md](SPEC.md) | **包括仕様** (責務 §0、Backlog、本リポジトリ正本) |
@@ -38,7 +39,7 @@
 
 | トピック | 正本 |
 | --- | --- |
-| Maintenance Store (brew) | [s2j-cozy-brew maintenance-sharing-spec.md](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/maintenance-sharing-spec.md) |
+| Maintenance Store | [s2j-maintenance-store maintenance-sharing-spec.md](https://github.com/stein2nd/s2j-maintenance-store/blob/main/docs/maintenance-sharing-spec.md) |
 | `brew vulns` | [brew-vulns-spec.md](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/brew-vulns-spec.md) |
 | global-npm CLUI | [global-npm-setup/docs/](https://github.com/stein2nd/global-npm-setup/tree/main/docs) |
 | global-Composer CLUI | [global-composer-setup/docs/](https://github.com/stein2nd/global-composer-setup/tree/main/docs) |
@@ -49,6 +50,7 @@
 
 1. [overview.md](overview.md) — 何を作るか / 何を作らないか
 2. [architecture.md](architecture.md) + [models_spec.md](models_spec.md) — **各 Adapter が備えるべきもの**
-3. [ux_flows_spec.md](ux_flows_spec.md) — **CozyBrew から逆輸入する汎用画面**
-4. [SPEC.md](SPEC.md) — 包括版、Backlog
-5. 実装フェーズは [cli-manager-implementation-memo.md §7](cli-manager-implementation-memo.md) と [status.md](status.md)
+3. [workspace_shell_spec.md](workspace_shell_spec.md) — **ルート・ナビゲーション、シェル、プロトコル契約**
+4. [ux_flows_spec.md](ux_flows_spec.md) — **画面フローと逆輸入部品**
+5. [SPEC.md](SPEC.md) — 包括版、Backlog
+6. 実装フェーズは [cli-manager-implementation-memo.md §7](cli-manager-implementation-memo.md) と [status.md](status.md)

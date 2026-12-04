@@ -6,7 +6,7 @@
 
 * 本ドキュメントでは、Swift アプリケーション **S2J CLI Manager** の専用仕様を定義します。
 * 設計は [COMMON_SPEC.md](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md) に準拠します。
-* brew / Store の共有契約は [S2J CozyBrew `docs/`](https://github.com/stein2nd/s2j-cozy-brew/tree/main/docs) が正本です (CLI Manager は friend 消費側)。
+* Maintenance Store 契約は [s2j-maintenance-store `docs/`](https://github.com/stein2nd/s2j-maintenance-store/tree/main/docs) が正本です。brew 仕様は [S2J CozyBrew `docs/`](https://github.com/stein2nd/s2j-cozy-brew/tree/main/docs) (CLI Manager は friend 消費側)。
 
 ---
 
@@ -34,7 +34,7 @@
 * **目的:** [global-npm-setup](https://github.com/stein2nd/global-npm-setup) / [global-composer-setup](https://github.com/stein2nd/global-composer-setup) の CLUI を macOS SwiftUI GUI で操作する。
 * **非目的:** Homebrew 正本操作 (→ S2J CozyBrew)
 * **対応 OS (想定):** macOS v15.0以上
-* **設計の核:** Package と App Target の分離、**Adapter 薄層**、CozyBrew 型 UX の再利用 ([ux_flows_spec.md §2](ux_flows_spec.md))
+* **設計の核:** Package と App Target の分離、**Adapter 薄層**、ワークスペース・シェル ([workspace_shell_spec.md](workspace_shell_spec.md))、CozyBrew 型 UX ([ux_flows_spec.md](ux_flows_spec.md))
 
 ---
 
@@ -71,7 +71,7 @@
 
 * **CLIManagerApp** — Entitlements (App Group)、`com.s2j.CLIManager`、バンドル資産。
 * **Swift Package (案)** — Core / Adapters / Maintenance (Coordinator) / UIComponents。
-* **外部 SPM** — `S2JMaintenanceStore` (CozyBrew リポ pin)、`s2j-source-list`、`s2j-about-window`。
+* **外部 SPM** — `S2JMaintenanceStore` ([s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) pin)、`s2j-source-list`、`s2j-about-window`。
 
 ### 4.2. Adapter 契約 `{@spec:s4-2}`
 
@@ -90,15 +90,19 @@
 * user-state: `acknowledgments.npm` / `acknowledgments.composer` は v1 **単一 fingerprint**。
 * UX: 巡回順 brew → npm → Composer (**ブロックしない**)。Custom URL は CLI Manager → CozyBrew のみ (v1)。
 
-詳細: [maintenance-store-npm-composer-decision.md](maintenance-store-npm-composer-decision.md)、CozyBrew [maintenance-sharing-spec.md](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/maintenance-sharing-spec.md)。
+詳細: [maintenance-store-npm-composer-decision.md](maintenance-store-npm-composer-decision.md)、[maintenance-sharing-spec.md](https://github.com/stein2nd/s2j-maintenance-store/blob/main/docs/maintenance-sharing-spec.md)。
 
 ### 4.4. モデル (DTO) `{@spec:s4-4}`
 
 [models_spec.md](models_spec.md) — `GlobalPackageRow`、`NpmCheckResult` / `ComposerCheckResult`、`AuditSummary`、`DashboardEcosystemRow`。
 
-### 4.5. UX フロー `{@spec:s4-5}`
+### 4.5. ワークスペース・シェル `{@spec:s4-5}`
 
-[ux_flows_spec.md](ux_flows_spec.md) — ダッシュボード、CozyBrew から逆輸入する汎用画面、逆輸入しない画面の一覧。
+[workspace_shell_spec.md](workspace_shell_spec.md) — ルート・ナビゲーション、シェル固定手順、`EcosystemWorkspaceProviding`、Catalog (npmjs / Packagist)、Homebrew タブは CozyBrew 起動のみ。
+
+### 4.6. UX フロー `{@spec:s4-6}`
+
+[ux_flows_spec.md](ux_flows_spec.md) — ダッシュボード、ワークスペース操作、逆輸入部品、現行実装との差分。
 
 ---
 

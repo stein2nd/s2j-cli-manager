@@ -39,12 +39,12 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 | ビルド (`CURRENT_PROJECT_VERSION`) | `package.json` → `buildNumber` | 配布物を出すたびに更新 |
 | Run Number | **使わない** | CozyBrew と同じ方針 |
 
-`npm run version:sync` は [scripts/sync-app-version.mjs](../scripts/sync-app-version.mjs) が実行します。**SPM (CozyBrew):** [Package.swift](../Package.swift) / [project.yml](../project.yml) で `s2j-cozy-brew` を revision `3ab8e55cf5a5c1f5c45cdd6b8a043857f7043cdd` (`v1.1.0`) にピン。ロックは [Package.resolved](../Package.resolved)。
+`npm run version:sync` は [scripts/sync-app-version.mjs](../scripts/sync-app-version.mjs) が実行します。**SPM (Maintenance Store):** [Package.swift](../Package.swift) / [project.yml](../project.yml) で `s2j-maintenance-store` を revision `ee037e154dc7f3733dd8fbc106b1f76b5217f6a1` (`v0.0.1`) にピン。ロックは [Package.resolved](../Package.resolved)。
 
 **リリースチェックリスト (配布用・案)**
 
 1. 依存: npm は `ncu` / `ncu -u` → `npm install`。SPM は §「SPM (手動)」
-2. 版: `package.json` の `version` / `buildNumber` を更新 (`version:bump-build` 可)
+2. バージョン: `package.json` の `version` / `buildNumber` を更新 (`version:bump-build` 可)
 3. 同期: `npm run version:sync`
 4. 品質: `npm run lint:docs`、`npm run lint:swift` (ソース追加後)
 5. ビルド: `npm run lint:build`、必要なら `ack:generate`
@@ -57,7 +57,7 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 [CozyBrew dependency_updates.md §署名](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/dependency_updates.md) と同型を推奨します。
 
 * **正本:** `project.yml` の `DEVELOPMENT_TEAM`、`CODE_SIGN_STYLE: Automatic`
-* **App Group:** `group.com.s2j.maintenance` を CLI Manager Entitlements に付与 (CozyBrew と同一 Team)
+* **App Group:** `group.com.s2j.maintenance` を CLI Manager Entitlements に付与 (CozyBrew と同一 Team)。手順は [apple-developer-app-group-setup.md](apple-developer-app-group-setup.md)
 * **Framework:** 埋め込み SPM ターゲットは `CODE_SIGNING_ALLOWED: NO`、署名は App の Embed で行う
 
 ---
@@ -66,10 +66,12 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 
 | 環境 | 推奨 |
 | --- | --- |
-| **ローカル Mac** | PATH 上の Periphery3.x。`brew install periphery` 可 |
+| **ローカル Mac** | PATH 上の Periphery v3.x。`brew install periphery` 可 |
 | **GitHub Actions** | [.github/workflows/swift-quality.yml](../.github/workflows/swift-quality.yml) が正本 (Release zip + `DYLD_LIBRARY_PATH`) |
 
 CozyBrew と同様、CI では Homebrew formula の Periphery は非推奨注釈のため Release 直置きを使用します。
+
+CLI Manager の [`.periphery.yml`](../.periphery.yml) では `exclude_targets: [S2JMaintenanceStore]` を指定します。CLI Manager は **brew 専用 merge API** を参照しないため偽陽性となるためです。Store 本体の dead code 検査は **[s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)** 側の `lint:periphery` が正本です。
 
 ---
 
@@ -106,7 +108,7 @@ CozyBrew と同様、CI では Homebrew formula の Periphery は非推奨注釈
 
 | パッケージ | 用途 | pin の考え方 |
 | --- | --- | --- |
-| `S2JMaintenanceStore` | Maintenance JSON、Merger SPI | **CozyBrew リポジトリ URL + revision 固定** ([decision §5](maintenance-store-npm-composer-decision.md))。中期で `s2j-maintenance-store` 切り出し可 |
+| `S2JMaintenanceStore` | Maintenance JSON、Merger SPI | **[s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) URL + revision 固定** ([decision §5](maintenance-store-npm-composer-decision.md)) |
 | `s2j-source-list` | サイドバー | CozyBrew 同様 **`main` 追従** または `from:` — **v2.0.14以降** 推奨 |
 | `s2j-about-window` | About | CozyBrew 同様 **`main` 追従** または semver pin |
 
@@ -124,8 +126,8 @@ npm run xcode:generate
 
 ### `S2JMaintenanceStore` pin `{@dependency_updates:s-s2jmaintenancestore-pin}`
 
-* CozyBrew v1.1.0タグ / revision を README または `Package.resolved` コメントで明示する。
-* Store API 変更時は [cozybrew-issues-21-22-implementation-memo.md](cozybrew-issues-21-22-implementation-memo.md) と [s2j-cozy-brew CHANGELOG](https://github.com/stein2nd/s2j-cozy-brew/blob/main/CHANGELOG.md) を確認してから pin を上げる。
+* 現行 pin: `ee037e154dc7f3733dd8fbc106b1f76b5217f6a1` (`v0.0.1`)。
+* Store API 変更時は [cozybrew-issues-21-22-implementation-memo.md](cozybrew-issues-21-22-implementation-memo.md) と [s2j-maintenance-store CHANGELOG](https://github.com/stein2nd/s2j-maintenance-store/blob/main/CHANGELOG.md) を確認してから pin を上げる。
 
 ### Xcode と `Package.swift` の二重管理 `{@dependency_updates:s-xcode-package-swift}`
 
@@ -133,8 +135,8 @@ CozyBrew [dependency_updates §Xcode と Package.swift](https://github.com/stein
 
 | 経路 | 定義 | 備考 |
 | --- | --- | --- |
-| **CLI / `swift build`** | ルート `Package.swift` (CozyBrew revision pin) | ロック: `Package.resolved` |
-| **Xcode / Run** | `project.yml` の `packages:` — **`s2j-cozy-brew` revision pin** → `S2JMaintenanceStore` ( `Package.swift` と同一 revision)。`s2j-source-list` / `s2j-about-window` も `packages:` → `CLIManagerUI` | CI (`lint:swift`) で兄弟リポ不要。ローカルは `npm run xcode:generate` 後に Run |
+| **CLI / `swift build`** | ルート `Package.swift` (`s2j-maintenance-store` revision pin) | ロック: `Package.resolved` |
+| **Xcode / Run** | `project.yml` の `packages:` — **`s2j-maintenance-store` revision pin** → `S2JMaintenanceStore` (`Package.swift` と同一)。`s2j-source-list` / `s2j-about-window` も `packages:` | CI (`lint:swift`) で兄弟リポ不要。ローカルは `npm run xcode:generate` 後に Run |
 
 `swift build` / Xcode / GitHub Actions はいずれも **リモート SPM** のみで `S2JMaintenanceStore` を解決します。
 
@@ -150,7 +152,7 @@ CozyBrew [dependency_updates §Xcode と Package.swift](https://github.com/stein
 
 ## 外部 CLUI (global-npm / global-Composer) `{@dependency_updates:s-clui-global-npm-global-composer}`
 
-本リポジトリの **開発用 `package.json`** は docs-linter 等のみです。実行時依存はユーザー環境の `global-npm` / `global-composer` (`@s2j/global-npm`、Packagist 経由の `stein2nd/global-composer-setup` 等) であり、**Adapter が子プロセスで呼ぶ CLUI 契約**が実質的な「上流バージョン」です。
+本リポジトリの **開発用 `package.json`** は docs-linter 等のみです。実行時依存はユーザー環境の `global-npm` / `global-composer` (`@s2j/global-npm`、Packagist 経由の `stein2nd/global-composer-setup` 等) であり、**Adapter が子プロセスで呼ぶ CLUI 契約** が実質的な「上流バージョン」です。
 
 更新・検証のタイミング:
 

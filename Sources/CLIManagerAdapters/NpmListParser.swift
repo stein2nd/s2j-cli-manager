@@ -1,7 +1,9 @@
 import CLIManagerCore
 import Foundation
 
+/// global-npm list の JSON またはツリー形式テキストをグローバルパッケージ行に変換する。
 enum NpmListParser {
+    /// schema v1 JSON を優先し、失敗時はテキストツリーをパースする。
     static func parse(_ text: String) -> [GlobalPackageRow] {
         if let rows = parseSchemaV1List(text) {
             return rows
@@ -9,6 +11,7 @@ enum NpmListParser {
         return parseTreeText(text)
     }
 
+    /// schema v1 の list コマンド JSON からパッケージ一覧を取り出す。
     static func parseSchemaV1List(_ text: String) -> [GlobalPackageRow]? {
         guard let root = CluiJson.rootObject(from: text),
               (root["command"] as? String) == "list",
@@ -26,6 +29,7 @@ enum NpmListParser {
         }
     }
 
+    /// npm list のインデント付きツリー行を順にパースする。
     private static func parseTreeText(_ text: String) -> [GlobalPackageRow] {
         var rows: [GlobalPackageRow] = []
         for line in text.split(separator: "\n", omittingEmptySubsequences: false) {
@@ -36,6 +40,7 @@ enum NpmListParser {
         return rows
     }
 
+    /// ツリー行からパッケージ名とバージョンの組を抽出する。
     static func parseTreeLine(_ line: String) -> (String, String)? {
         var trimmed = line.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return nil }

@@ -1,0 +1,151 @@
+/* App */
+"app.tab.dashboard" = "ダッシュボード";
+"app.tab.top" = "TOP";
+"app.tab.homebrew" = "Homebrew";
+"app.tab.npm" = "npm";
+"app.tab.composer" = "Composer";
+"app.menu.about" = "S2J CLI Manager について";
+
+/* Ecosystem */
+"ecosystem.brew" = "Homebrew";
+"ecosystem.npm" = "npm global";
+"ecosystem.composer" = "Composer global";
+
+/* Dashboard */
+"dashboard.title" = "ダッシュボード";
+"dashboard.reload" = "再読込";
+"dashboard.section.maintenance_store" = "Maintenance Store";
+"dashboard.section.daily_maintenance" = "毎日メンテナンス (推奨順 — ブロックしない)";
+"dashboard.tour_refresh" = "brew → npm → Composer を順に Refresh";
+"dashboard.brew_delegation" = "Homebrew (brew) の実行・アップグレード・セキュリティ 詳細は S2J CozyBrew が担当します。";
+"dashboard.app_scope" = "本アプリは Maintenance Store 読取と npm / Composer global 用です。";
+"dashboard.section.ecosystems" = "エコシステム";
+"badge.provisional" = "provisional";
+"badge.new" = "新規";
+"dashboard.freshness" = "鮮度: %@";
+"dashboard.unavailable.no_snapshot" = "スナップショットなし";
+"dashboard.unavailable.not_fetched" = "未取得 — Refresh";
+
+/* Actions */
+"action.open_cozy_brew" = "S2J CozyBrew を開く";
+"action.open_cozy_brew_security" = "セキュリティ 詳細";
+"action.refresh" = "Refresh";
+"action.upgrade" = "アップグレード";
+"action.uninstall" = "アンインストール";
+"action.cancel" = "キャンセル";
+
+/* Metrics */
+"metric.outdated" = "更新可能";
+"metric.warnings" = "警告";
+"metric.security" = "セキュリティ";
+
+"common.em_dash" = "—";
+
+/* Banners */
+"banner.runtime_outdated" = "ランタイム formula が古い: %@ — CozyBrew を確認";
+
+/* Workspace */
+"workspace.setup_tool" = "セットアップツール";
+"workspace.log" = "ログ";
+"workspace.copy_log" = "コピー";
+"workspace.copy_log.help" = "表示中のログをクリップボードにコピー";
+"workspace.acknowledge" = "確認済み";
+"workspace.composer.missing_project" = "COMPOSER_HOME に composer.json がありません。ターミナルで `global-composer install` を実行してください。";
+"workspace.setup_unavailable" = "選択したセットアップツールは利用できません。PATH とセットアップ手順を確認してください。";
+"workspace.outdated_empty" = "更新可能パッケージはありません。Refresh で最新化できます。";
+"package.update_available" = "更新あり";
+"package.version_arrow" = "v%@ → v%@";
+"confirm.upgrade_package" = "このパッケージをアップグレードしますか?";
+"confirm.upgrade_generic" = "アップグレードしますか?";
+"confirm.uninstall_global" = "グローバルからアンインストールしますか?";
+"workspace.history_empty" = "操作履歴はまだありません。";
+"workspace.search_placeholder" = "パッケージを検索…";
+"workspace.installed_search_empty" = "検索条件に一致するパッケージはありません。";
+"workspace.environment_loading" = "環境情報を読み込み中… 続く場合は Refresh を実行してください。";
+"workspace.load_audit_json" = "audit JSON を読込";
+"workspace.security_empty" = "セキュリティ セクション — audit JSON を表示します。";
+"workspace.audit_json_group" = "audit JSON";
+"workspace.warnings_empty" = "警告はありません。";
+"workspace.warnings_check_cozy_brew" = "ランタイム (Homebrew) の更新を CozyBrew で確認してください。";
+"workspace.warnings.runtime_count" = "ランタイム警告: %d 件 (Homebrew formula — CozyBrew を参照)";
+"workspace.global_npm_path" = "global-npm: %@";
+"workspace.global_npm_setup_dir" = "GLOBAL_NPM_SETUP_DIR: %@";
+"workspace.global_npm_setup_dir.help" = "global-npm-setup のマニフェスト (package.json 等) のディレクトリ";
+"workspace.global_composer_path" = "global-composer: %@";
+"workspace.global_composer_setup_dir" = "GLOBAL_COMPOSER_SETUP_DIR: %@";
+"workspace.composer_home" = "COMPOSER_HOME: %@";
+"workspace.catalog_placeholder" = "Catalog — パッケージ探索は将来リリース予定です。";
+"workspace.log_header.npm" = "— S2J Global npm Setup (global-npm) —";
+"workspace.log_header.composer" = "— S2J Global Composer Setup (global-composer) —";
+"workspace.log_header.brew" = "— Homebrew —";
+
+/* Sidebar */
+"sidebar.warnings" = "警告";
+"sidebar.environment" = "環境";
+"sidebar.security" = "セキュリティ";
+"sidebar.installed" = "インストール済み";
+"sidebar.outdated" = "更新可能";
+"sidebar.history" = "履歴";
+"sidebar.catalog" = "カタログ";
+"sidebar.group.installed_packages" = "インストール済みパッケージ";
+"sidebar.catalog_packages" = "パッケージ";
+
+/* History kinds */
+"history.kind.upgrade" = "アップグレード";
+"history.kind.uninstall" = "アンインストール";
+
+/* Maintenance store */
+"maintenance.banner.fallback" = "Maintenance Store は App Group「%1$@」を使っていません（フォールバック先に読み書きしています）。\n現在の Store: %2$@\nApple Developer で App Group を作成し com.s2j.CozyBrew / com.s2j.CLIManager の両方に付与したうえで、両アプリを再ビルド・再インストールしてください。";
+"maintenance.banner.env_override" = "Maintenance Store: 環境変数 S2J_MAINTENANCE_STORE_ROOT が有効です（開発用オーバーライド）。";
+"maintenance.context.app_group" = "Store: %1$@\n(App Group「%2$@」)";
+"maintenance.context.non_app_group" = "Store: %1$@\n⚠ App Group「%2$@」は未使用です。CozyBrew と CLI Manager の Entitlements と Developer 登録を確認してください。";
+"maintenance.failure.recreate_hint" = "初回は空のスナップショットを作成してから merge します。";
+
+"homebrew.tab.title" = "Homebrew は S2J CozyBrew が正本です";
+"homebrew.tab.body" = "本アプリに brew ワークスペースはありません。このタブで Cozy Brew を起動するか、TOP で横断ダッシュボードを表示してください。";
+
+"env.detection" = "検出";
+"env.version" = "バージョン";
+"env.config" = "config";
+"env.paths" = "パス";
+"env.cli_data" = "CLI データ";
+"env.shortcuts" = "ショートカット";
+"env.detected" = "検出済み";
+"env.not_detected" = "未検出";
+"env.version.hint" = "Refresh を実行してください。node / php のランタイム版は Homebrew 経由で Warnings に表示されます。";
+"env.copy_command" = "コマンドをコピー";
+"env.installed_count" = "インストール済み 件数: %d";
+"env.outdated_count" = "更新可能 件数: %d";
+"env.architecture" = "アーキテクチャ";
+"env.open_terminal_config" = "ターミナルで global-npm config";
+"env.open_terminal_config_composer" = "ターミナルで global-composer config";
+
+"catalog.npm.title" = "npm レジストリ (npmjs.com)";
+"catalog.composer.title" = "Packagist";
+"catalog.anonymous_readonly" = "公開レジストリへの匿名 read-only アクセス。publish やプライベート feed は対象外です。";
+"catalog.open_browser" = "ブラウザで開く";
+"catalog.loading" = "カタログを読み込み中…";
+"catalog.empty" = "この範囲にパッケージがありません。別のバケットまたは検索を試してください。";
+"catalog.npm_api_note" = "npm カタログは registry.npmjs.org/-/v1/search を使用します。下の qualifier を組み合わせて検索します。上部バーは結果のパッケージ名フィルタです。";
+"catalog.npm.search_intro" = "公開 npm レジストリを read-only で検索します。qualifier は text クエリに連結されます。";
+"catalog.npm.author" = "author:";
+"catalog.npm.author_help" = "npm ユーザー名（例: sindresorhus）";
+"catalog.npm.maintainer" = "maintainer:";
+"catalog.npm.maintainer_help" = "メンテナの npm ユーザー名";
+"catalog.npm.scope" = "scope:";
+"catalog.npm.scope_help" = "@ なし（例: types → @types/…）";
+"catalog.npm.keywords" = "keywords:";
+"catalog.npm.keywords_placeholder" = "cli, typescript";
+"catalog.npm.keywords_combine" = "keywords の結合";
+"catalog.npm.keywords_or" = "OR (,)";
+"catalog.npm.keywords_and" = "AND (+)";
+"catalog.npm.keywords_help" = "OR: カンマ区切り。AND: + で結合（または AND を選びスペース・カンマで区切る）。";
+"catalog.npm.filters" = "フィルタ";
+"catalog.npm.free_text" = "自由テキスト";
+"catalog.npm.free_text_help" = "パッケージ名・説明など（例: express）。qualifier の後に付与されます。";
+"catalog.npm.query_preview" = "クエリプレビュー";
+"catalog.npm.search_run" = "レジストリを検索";
+"catalog.npm.search_empty" = "いずれかの欄を入力してください（空クエリは不可）。";
+"catalog.npm.search_prompt" = "qualifier を入力し「レジストリを検索」を押してください。";
+"catalog.packagist_api_note" = "Packagist packages/list.json（約 48 万件の名前）を一度取得し、バケットはローカルで絞り込みます。検索は packagist.org/search.json を使用します。";
+"catalog.display_capped" = "%1$d 件中先頭 %2$d 件を表示 — 検索で絞り込んでください。";

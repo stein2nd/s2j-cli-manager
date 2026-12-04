@@ -20,6 +20,7 @@ EN_WORDS_RE = re.compile(r"[A-Za-z][A-Za-z0-9_-]*")
 MANUAL_SUFFIXES = frozenset({"heading-tags", "heading-tags-anchors", "quick-ref"})
 
 TARGETS = [
+    "docs/apple-developer-app-group-setup.md",
     "docs/architecture.md",
     "docs/cli-manager-implementation-memo.md",
     "docs/cozybrew-issues-21-22-implementation-memo.md",
@@ -36,6 +37,7 @@ TARGETS = [
     "docs/status.md",
     "docs/TERMS.md",
     "docs/ux_flows_spec.md",
+    "docs/workspace_shell_spec.md",
     "docs/README.md",
 ]
 

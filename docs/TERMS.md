@@ -16,6 +16,16 @@
 
 **`ツール名 vバージョン番号`** (例: CozyBrew v1.1.0、Homebrew v7、Node.js v22.12)。
 
+## UI、ナビゲーション `{@terms:s-ui}`
+
+| 推奨 | 意味 |
+| --- | --- |
+| **ルート・ナビゲーション** | 上段のエコシステム択一 (TOP / Homebrew / npm / Composer) |
+| **TOP** | 横断ダッシュボードタブ (旧「メイン画面」の集約行) |
+| **ワークスペース・シェル** | `MainWorkspaceShell` / 固定手順 §4 ([workspace_shell_spec.md](workspace_shell_spec.md)) |
+| **Catalog (npm)** | 公式 [npmjs.com](https://www.npmjs.com/) 参照 (brew Formulae カタログではない) |
+| **Catalog (Composer)** | 公式 [Packagist](https://packagist.org/) 参照 |
+
 ## Global Package Setup シリーズ `{@terms:s-global-package-setup}`
 
 | 推奨 | 非推奨 |
@@ -47,7 +57,7 @@
 | **Warnings** | `brew doctor` のみ | npm / Composer 行 |
 | **Security** | `brew vulns` / `npm audit` / `composer audit` | doctor 件数の表示 |
 
-## 状態・連携 `{@terms:s-h006}`
+## 状態・連携 `{@terms:s-h007}`
 
 | 用語 | 意味 |
 | --- | --- |

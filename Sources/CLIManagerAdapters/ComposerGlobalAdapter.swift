@@ -1,34 +1,52 @@
 import CLIManagerCore
 import Foundation
 
+/// global-composer check のパース結果と COMPOSER_HOME・取得時刻をまとめる。
 public struct ComposerCheckResult: Sendable, Equatable {
+    /// アップデート候補パッケージ一覧。
     public var packages: [OutdatedPackage]
+    /// パースした日時。
     public var parsedAt: Date
+    /// 出力または設定から得た COMPOSER_HOME パス。
     public var composerHome: String?
 }
 
+/// composer audit の未対応件数・生 JSON・スキップ有無。
 public struct ComposerAuditResult: Sendable, Equatable {
+    /// 開いているアドバイザリの件数。
     public let openCount: Int
+    /// audit コマンドの JSON 生出力。
     public let rawJSON: String
+    /// composer.json が無く audit をスキップした場合は true。
     public let skipped: Bool
 }
 
+/// グローバル Composer CLI を実行する抽象。
 public protocol ComposerGlobalAdapter: Sendable {
+    /// グローバル Composer パッケージ一覧を取得する。
     func runList() async throws -> [GlobalPackageRow]
+    /// 更新可能なパッケージを check する。
     func runCheck() async throws -> ComposerCheckResult
+    /// global-composer update を実行する。
     func runUpdate() async throws -> ProcessResult
+    /// global-composer install を実行する。
     func runInstall() async throws -> ProcessResult
+    /// 指定パッケージをグローバルから削除する。
     func runUninstallGlobal(name: String) async throws -> ProcessResult
+    /// 指定パッケージを希望版へアップグレードする。
     func runUpgradePackage(name: String, wanted: String?) async throws -> ProcessResult
+    /// composer audit を JSON で実行し結果を返す。
     func runAuditJSON() async throws -> ComposerAuditResult
 }
 
+/// 実プロセス経由で global-composer / composer を実行するアダプタ。
 public struct GlobalComposerProcessAdapter: ComposerGlobalAdapter {
     private let globalComposerPath: String
     private let composerPath: String
     private let composerHome: URL
     private let setupDir: URL
 
+    /// Composer 実行パス・ホーム・セットアップディレクトリを環境から解決して初期化する。
     public init(
         globalComposerPath: String? = nil,
         composerPath: String? = nil,
@@ -58,6 +76,7 @@ public struct GlobalComposerProcessAdapter: ComposerGlobalAdapter {
         }
     }
 
+    /// Node / PHP の bin を PATH に足し Composer 関連の環境変数を設定する。
     private func composerCLIEnvironment() -> [String: String] {
         var binDirs = [URL(fileURLWithPath: globalComposerPath).deletingLastPathComponent().path]
         binDirs.append(contentsOf: NodeGlobalNpmDiscovery.nodeBinaryDirectoriesForProcessEnvironment())
@@ -83,6 +102,7 @@ public struct GlobalComposerProcessAdapter: ComposerGlobalAdapter {
         return ComposerListParser.parse(result.stdout, home: composerHome.path)
     }
 
+    /// JSON 優先で global-composer list プロセスを起動する。
     private func runListProcess(preferJSON: Bool) async throws -> ProcessResult {
         var arguments = ["list"]
         if preferJSON {
@@ -103,6 +123,7 @@ public struct GlobalComposerProcessAdapter: ComposerGlobalAdapter {
         return try parseCheckResult(from: result)
     }
 
+    /// JSON 優先で global-composer check プロセスを起動する。
     private func runCheckProcess(preferJSON: Bool) async throws -> ProcessResult {
         var arguments = ["check"]
         if preferJSON {
@@ -115,6 +136,7 @@ public struct GlobalComposerProcessAdapter: ComposerGlobalAdapter {
         )
     }
 
+    /// check 出力をパースし COMPOSER_HOME を結果に含める。
     private func parseCheckResult(from result: ProcessResult) throws -> ComposerCheckResult {
         let stdout = result.stdout.trimmingCharacters(in: .whitespacesAndNewlines)
         let logForParse = stdout.isEmpty ? CLIOutputSanitizer.combinedOutput(result) : result.stdout
@@ -180,6 +202,7 @@ public struct GlobalComposerProcessAdapter: ComposerGlobalAdapter {
         return result
     }
 
+    /// `composer global remove` によるレガシー削除にフォールバックする。
     private func runUninstallGlobalLegacy(name: String) async throws -> ProcessResult {
         let result = try await ProcessRunner.run(
             executable: composerPath,
@@ -219,6 +242,7 @@ public struct GlobalComposerProcessAdapter: ComposerGlobalAdapter {
         return result
     }
 
+    /// 版指定が無い場合は update+install によるレガシー手順にフォールバックする。
     private func runUpgradePackageLegacy(name: String, wanted: String?) async throws -> ProcessResult {
         if wanted == nil || wanted?.isEmpty == true {
             _ = try await runUpdate()
@@ -246,7 +270,9 @@ public struct GlobalComposerProcessAdapter: ComposerGlobalAdapter {
     }
 }
 
+/// composer audit JSON からアドバイザリ件数を数える。
 enum ComposerAuditParser {
+    /// ルートの advisories 辞書のエントリ数を未対応件数とする。
     static func openCount(from json: String) -> Int? {
         guard let data = json.data(using: .utf8),
               let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],

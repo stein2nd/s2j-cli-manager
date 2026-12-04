@@ -15,7 +15,7 @@
 | バックエンド | 既存 CLI を **再実装せず** 子プロセスで呼ぶ ([global-npm-setup](https://github.com/stein2nd/global-npm-setup)、[global-composer-setup](https://github.com/stein2nd/global-composer-setup)) |
 | UI 参照 | CozyBrew: 一覧 → 詳細 → 確認付き操作 → ログストリーム |
 
-### 1.1. S2J 系アプリの役割 `{@cli-manager-implementation-memo:s1-1}`
+### 1.1. S2J 系アプリケーションの役割 `{@cli-manager-implementation-memo:s1-1}`
 
 ```
 S2J CozyBrew     … Homebrew (formula / cask)、brew doctor、brew vulns
@@ -64,7 +64,7 @@ flowchart TD
 
 * **初回 / 欠落時:** `MaintenanceStoreBootstrap` + `MaintenanceRefreshFacade` ([decision §1.1](maintenance-store-npm-composer-decision.md))
 * App Group: `group.com.s2j.maintenance` (`CLIManagerApp.entitlements` — CozyBrew と同一)
-* SPM: `S2JMaintenanceStore` (CozyBrew リポ、revision ピン。中期: 切り出しリポ)
+* SPM: `S2JMaintenanceStore` ([s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)、revision ピン)
 * **canonical / provisional:** [responsibility-boundaries.md](responsibility-boundaries.md) R6
 
 ---
@@ -74,7 +74,7 @@ flowchart TD
 | 行 | データ源 | アクション |
 | --- | --- | --- |
 | Homebrew | `slices.brew` | CozyBrew 起動 / URL ([decision §6.1](maintenance-store-npm-composer-decision.md): Outdated / Warnings / Security の3つ) |
-| npm global | `slices.npm` + Refresh | アプリ内 Outdated / Security (audit) |
+| npm global | `slices.npm` + Refresh | アプリケーション内 Outdated / Security (audit) |
 | Composer global | `slices.composer` 同上 | 同上 |
 
 * Outdated / Security (audit) / 最終の確認時刻
@@ -85,6 +85,8 @@ flowchart TD
 ---
 
 ## 5. GUI 操作画面 (CozyBrew 踏襲) `{@cli-manager-implementation-memo:s5}`
+
+UI の骨格・プロトコル契約は [workspace_shell_spec.md](workspace_shell_spec.md) です。画面フローは [ux_flows_spec.md](ux_flows_spec.md) です。
 
 | 操作 | npm | Composer |
 | --- | --- | --- |
@@ -98,28 +100,28 @@ flowchart TD
 
 ## 6. 環境検出 `{@cli-manager-implementation-memo:s6}`
 
-Adapter は検出した **実行ファイルパス** と、必要なら **補完 PATH** で子プロセスを起動する。
+Adapter は検出した **実行ファイルパス** と、必要なら **補完 PATH** で子プロセスを起動します。
 
 | 検出対象 | 用途 |
 | --- | --- |
 | `global-npm` / `global-composer` | Adapter 起動 (`GlobalSetupDiscovery`、Composer は `~/.composer/vendor/bin` 等) |
-| `node` / `php` / `composer` | ランタイム。**GUI 起動時** Composer CLUI は `NodeGlobalNpmDiscovery` / `PhpExecutableDiscovery` で `bin` を PATH 先頭へ。`slices.brew` outdated で CozyBrew 誘導 ([global-composer-adapter-implementation-memo.md §2](global-composer-adapter-implementation-memo.md)、[decision §7](maintenance-store-npm-composer-decision.md)) |
+| `node` / `php` / `composer` | ランタイム。**GUI 起動時** Composer CLUI は `NodeGlobalNpmDiscovery` / `PhpExecutableDiscovery` で `bin` を PATH 先頭に。`slices.brew` outdated で CozyBrew 誘導 ([global-composer-adapter-implementation-memo.md §2](global-composer-adapter-implementation-memo.md)、[decision §7](maintenance-store-npm-composer-decision.md)) |
 | `slices.brew` outdated 名 | ランタイム formula (v1は `node` / `php` / `composer` **完全一致**、Cask 無視) |
 
 ---
 
 ## 7. 実装フェーズ (P0– P5・正本) `{@cli-manager-implementation-memo:s7}`
 
+CozyBrew 側の作業項目は [cozybrew-issues-21-22-implementation-memo.md §連携チェックリスト](cozybrew-issues-21-22-implementation-memo.md) (P 番号は共有しない)。
+
 | 段階 | 内容 |
 | --- | --- |
 | **P0** | Xcode ひな型、`MaintenanceSnapshotReader`、ダッシュボード (Homebrew 行3項目)、CozyBrew リンク |
 | **P1** | npm Adapter + `slices.npm` 単一 merge ([global-npm-adapter-implementation-memo.md](global-npm-adapter-implementation-memo.md)) |
 | **P2** | Composer Adapter + `slices.composer` ([global-composer-adapter-implementation-memo.md](global-composer-adapter-implementation-memo.md)) |
-| **P3** | CozyBrew 型 Upgrade フロー、Security 詳細画面 |
+| **P3** | CozyBrew 型 Upgrade フロー、Security 詳細画面。**中期:** `EcosystemWorkspaceProviding`、ルートタブ ([workspace_shell_spec.md §9](workspace_shell_spec.md)) |
 | **P4** | `user-state` acknowledgment、巡回 UX |
 | **P5** | staleness (provisional)、**CLI → CozyBrew URL のみ** ([decision §6.3](maintenance-store-npm-composer-decision.md)) |
-
-CozyBrew 側の作業項目は [cozybrew-issues-21-22-implementation-memo.md §連携チェックリスト](cozybrew-issues-21-22-implementation-memo.md) (P 番号は共有しない)。
 
 ---
 
@@ -129,4 +131,5 @@ CozyBrew 側の作業項目は [cozybrew-issues-21-22-implementation-memo.md §�
 | --- | --- |
 | [global-npm-setup](https://github.com/stein2nd/global-npm-setup) | `@s2j/global-npm` / `global-npm` |
 | [global-composer-setup](https://github.com/stein2nd/global-composer-setup) | `stein2nd/global-composer` / `global-composer` |
-| [s2j-cozy-brew](https://github.com/stein2nd/s2j-cozy-brew) | Homebrew GUI + `S2JMaintenanceStore` |
+| [s2j-cozy-brew](https://github.com/stein2nd/s2j-cozy-brew) | Homebrew GUI |
+| [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) | 共有 `S2JMaintenanceStore` |

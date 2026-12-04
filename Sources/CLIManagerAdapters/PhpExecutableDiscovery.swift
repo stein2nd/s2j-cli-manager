@@ -1,7 +1,8 @@
 import Foundation
 
+/// GUI 起動時に不足しがちな PHP / Composer 用バイナリディレクトリを探索する。
 enum PhpExecutableDiscovery {
-    /// GUI 起動時は Homebrew 等の `php` / `composer` が PATH に無いことがある。
+    /// 実行可能な php または composer が存在する bin ディレクトリを優先順で返す。
     static func binDirectoriesForProcessEnvironment() -> [String] {
         var ordered: [String] = []
         for dir in ["/opt/homebrew/bin", "/opt/homebrew/opt/php/bin", "/usr/local/bin"] {

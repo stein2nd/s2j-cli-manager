@@ -1,7 +1,8 @@
 import Foundation
 
+/// global-npm check の出力を古いバージョン情報の一覧に変換する。
 enum NpmCheckParser {
-    /// `global-npm check --format json` (schema v1) を優先し、失敗時は ncu テキスト行をパースする。
+    /// schema v1 JSON を優先し、失敗時は ncu テキスト行をパースする。
     static func parse(_ text: String) -> [OutdatedPackage] {
         if let packages = parseSchemaV1Check(text) {
             return packages
@@ -9,6 +10,7 @@ enum NpmCheckParser {
         return parseNcuText(text)
     }
 
+    /// schema v1 の check コマンド JSON からアップデート候補を取り出す。
     static func parseSchemaV1Check(_ text: String) -> [OutdatedPackage]? {
         guard let root = CluiJson.rootObject(from: text),
               (root["command"] as? String) == "check",
@@ -25,12 +27,14 @@ enum NpmCheckParser {
         .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 
+    /// ncu 形式のテキスト出力を行ごとにパースする。
     private static func parseNcuText(_ text: String) -> [OutdatedPackage] {
         text
             .split(separator: "\n", omittingEmptySubsequences: false)
             .compactMap { parseLine(String($0)) }
     }
 
+    /// `名前 現在 → 希望` 形式の 1 行をアップデート候補に変換する。
     static func parseLine(_ line: String) -> OutdatedPackage? {
         let trimmed = line.trimmingCharacters(in: .whitespaces)
         let pattern = #/^(\S+)\s+(\S+)\s+→\s+(\S+)/#

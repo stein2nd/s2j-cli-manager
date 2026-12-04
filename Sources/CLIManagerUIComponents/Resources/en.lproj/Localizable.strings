@@ -1,0 +1,151 @@
+/* App */
+"app.tab.dashboard" = "Dashboard";
+"app.tab.top" = "TOP";
+"app.tab.homebrew" = "Homebrew";
+"app.tab.npm" = "npm";
+"app.tab.composer" = "Composer";
+"app.menu.about" = "About S2J CLI Manager";
+
+/* Ecosystem */
+"ecosystem.brew" = "Homebrew";
+"ecosystem.npm" = "npm global";
+"ecosystem.composer" = "Composer global";
+
+/* Dashboard */
+"dashboard.title" = "Dashboard";
+"dashboard.reload" = "Reload";
+"dashboard.section.maintenance_store" = "Maintenance Store";
+"dashboard.section.daily_maintenance" = "Daily maintenance (recommended order — non-blocking)";
+"dashboard.tour_refresh" = "Refresh brew → npm → Composer in order";
+"dashboard.brew_delegation" = "Homebrew (brew) runs, upgrades, and security details are handled by S2J CozyBrew.";
+"dashboard.app_scope" = "This app reads the Maintenance Store and manages npm / Composer globals.";
+"dashboard.section.ecosystems" = "Ecosystems";
+"badge.provisional" = "provisional";
+"badge.new" = "New";
+"dashboard.freshness" = "Freshness: %@";
+"dashboard.unavailable.no_snapshot" = "No snapshot";
+"dashboard.unavailable.not_fetched" = "Not fetched — Refresh";
+
+/* Actions */
+"action.open_cozy_brew" = "Open S2J CozyBrew";
+"action.open_cozy_brew_security" = "Security details";
+"action.refresh" = "Refresh";
+"action.upgrade" = "Upgrade";
+"action.uninstall" = "Uninstall";
+"action.cancel" = "Cancel";
+
+/* Metrics */
+"metric.outdated" = "Outdated";
+"metric.warnings" = "Warnings";
+"metric.security" = "Security";
+
+"common.em_dash" = "—";
+
+/* Banners */
+"banner.runtime_outdated" = "Outdated runtime formulae: %@ — check CozyBrew";
+
+/* Workspace */
+"workspace.setup_tool" = "Setup tool";
+"workspace.log" = "Log";
+"workspace.copy_log" = "Copy";
+"workspace.copy_log.help" = "Copy the log shown below to the clipboard";
+"workspace.acknowledge" = "Acknowledged";
+"workspace.composer.missing_project" = "composer.json is missing in COMPOSER_HOME. Run `global-composer install` in Terminal.";
+"workspace.setup_unavailable" = "The selected setup tool is unavailable. Check PATH and setup instructions.";
+"workspace.outdated_empty" = "No outdated packages. Run Refresh to update.";
+"package.update_available" = "Update Available";
+"package.version_arrow" = "v%@ → v%@";
+"confirm.upgrade_package" = "Upgrade this package?";
+"confirm.upgrade_generic" = "Upgrade?";
+"confirm.uninstall_global" = "Uninstall from global?";
+"workspace.history_empty" = "No operation history yet.";
+"workspace.search_placeholder" = "Search packages…";
+"workspace.installed_search_empty" = "No packages match your search.";
+"workspace.environment_loading" = "Loading environment… Run Refresh if this persists.";
+"workspace.load_audit_json" = "Load audit JSON";
+"workspace.security_empty" = "Security — audit JSON will appear here.";
+"workspace.audit_json_group" = "audit JSON";
+"workspace.warnings_empty" = "No warnings.";
+"workspace.warnings_check_cozy_brew" = "Check runtime (Homebrew) updates in CozyBrew.";
+"workspace.warnings.runtime_count" = "Runtime warnings: %d — Homebrew formulae (see CozyBrew).";
+"workspace.global_npm_path" = "global-npm: %@";
+"workspace.global_npm_setup_dir" = "GLOBAL_NPM_SETUP_DIR: %@";
+"workspace.global_npm_setup_dir.help" = "Directory for global-npm-setup manifest (package.json, etc.)";
+"workspace.global_composer_path" = "global-composer: %@";
+"workspace.global_composer_setup_dir" = "GLOBAL_COMPOSER_SETUP_DIR: %@";
+"workspace.composer_home" = "COMPOSER_HOME: %@";
+"workspace.catalog_placeholder" = "Catalog — package discovery is planned for a future release.";
+"workspace.log_header.npm" = "— S2J Global npm Setup (global-npm) —";
+"workspace.log_header.composer" = "— S2J Global Composer Setup (global-composer) —";
+"workspace.log_header.brew" = "— Homebrew —";
+
+/* Sidebar */
+"sidebar.warnings" = "Warnings";
+"sidebar.environment" = "Environment";
+"sidebar.security" = "Security";
+"sidebar.installed" = "Installed";
+"sidebar.outdated" = "Outdated";
+"sidebar.history" = "History";
+"sidebar.catalog" = "Catalog";
+"sidebar.group.installed_packages" = "Installed packages";
+"sidebar.catalog_packages" = "Packages";
+
+/* History kinds */
+"history.kind.upgrade" = "Upgrade";
+"history.kind.uninstall" = "Uninstall";
+
+/* Maintenance store */
+"maintenance.banner.fallback" = "Maintenance Store is not using App Group \"%1$@\" (reading and writing to the fallback path).\nCurrent store: %2$@\nCreate the App Group in Apple Developer, enable it for com.s2j.CozyBrew and com.s2j.CLIManager, then rebuild and reinstall both apps.";
+"maintenance.banner.env_override" = "Maintenance Store: S2J_MAINTENANCE_STORE_ROOT override is active (development).";
+"maintenance.context.app_group" = "Store: %1$@\n(App Group \"%2$@\")";
+"maintenance.context.non_app_group" = "Store: %1$@\n⚠ App Group \"%2$@\" is not in use. Check Entitlements and Developer registration for CozyBrew and CLI Manager.";
+"maintenance.failure.recreate_hint" = "An empty snapshot is created on first run, then merged.";
+
+"homebrew.tab.title" = "Homebrew is managed by S2J CozyBrew";
+"homebrew.tab.body" = "This app does not include a brew workspace. Select this tab to launch CozyBrew, or use TOP for a cross-ecosystem dashboard.";
+
+"env.detection" = "Detection";
+"env.version" = "Version";
+"env.config" = "config";
+"env.paths" = "paths";
+"env.cli_data" = "CLI data";
+"env.shortcuts" = "Shortcuts";
+"env.detected" = "detected";
+"env.not_detected" = "not detected";
+"env.version.hint" = "Run Refresh; runtime versions (node / php) appear in Warnings when outdated via Homebrew.";
+"env.copy_command" = "Copy command";
+"env.installed_count" = "Installed packages: %d";
+"env.outdated_count" = "Outdated packages: %d";
+"env.architecture" = "Architecture";
+"env.open_terminal_config" = "Run global-npm config in Terminal";
+"env.open_terminal_config_composer" = "Run global-composer config in Terminal";
+
+"catalog.npm.title" = "npm registry (npmjs.com)";
+"catalog.composer.title" = "Packagist";
+"catalog.anonymous_readonly" = "Anonymous read-only access to the public registry. Publishing and private feeds are out of scope.";
+"catalog.open_browser" = "Open in browser";
+"catalog.loading" = "Loading catalog…";
+"catalog.empty" = "No packages in this range. Try another letter bucket or search.";
+"catalog.npm_api_note" = "npm catalog uses registry.npmjs.org/-/v1/search. Fill qualifiers below (2+ characters total). Top bar filters results by package name.";
+"catalog.npm.search_intro" = "Search the public npm registry (read-only). Qualifiers are combined into the text query.";
+"catalog.npm.author" = "author:";
+"catalog.npm.author_help" = "npm username (example: sindresorhus)";
+"catalog.npm.maintainer" = "maintainer:";
+"catalog.npm.maintainer_help" = "npm maintainer username";
+"catalog.npm.scope" = "scope:";
+"catalog.npm.scope_help" = "Scope without @ (example: types → @types/…)";
+"catalog.npm.keywords" = "keywords:";
+"catalog.npm.keywords_placeholder" = "cli, typescript";
+"catalog.npm.keywords_combine" = "keywords combine";
+"catalog.npm.keywords_or" = "OR (,)";
+"catalog.npm.keywords_and" = "AND (+)";
+"catalog.npm.keywords_help" = "OR: comma-separated. AND: join with + (or choose AND and separate with spaces or commas).";
+"catalog.npm.filters" = "Filters";
+"catalog.npm.free_text" = "Free text";
+"catalog.npm.free_text_help" = "Package name or description terms (e.g. express). Appended after qualifiers.";
+"catalog.npm.query_preview" = "Query preview";
+"catalog.npm.search_run" = "Search registry";
+"catalog.npm.search_empty" = "Enter at least one field (combined query must not be empty).";
+"catalog.npm.search_prompt" = "Enter qualifiers and click Search registry.";
+"catalog.packagist_api_note" = "Packagist packages/list.json (~480k names) loads once; buckets filter locally. Search uses packagist.org/search.json.";
+"catalog.display_capped" = "Showing first %2$d of %1$d matches — refine with search.";

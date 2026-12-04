@@ -71,23 +71,9 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "5C11F81954695A9E056E1140"
-               BuildableName = "CLIManagerUI.framework"
-               BlueprintName = "CLIManagerUI"
-               ReferencedContainer = "container:s2j-cli-manager.xcodeproj">
-            </BuildableReference>
-         </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "YES"
-            buildForArchiving = "YES"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "06FC75D3A22FCF4FCD0FB251"
-               BuildableName = "S2JMaintenanceStore.framework"
-               BlueprintName = "S2JMaintenanceStore"
+               BlueprintIdentifier = "8C8384F2A0256B59C092A7DD"
+               BuildableName = "CLIManagerUIComponents.framework"
+               BlueprintName = "CLIManagerUIComponents"
                ReferencedContainer = "container:s2j-cli-manager.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>

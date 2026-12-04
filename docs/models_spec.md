@@ -48,15 +48,15 @@
 | `current` | `String?` | 現在 |
 | `wanted` | `String?` | 更新後 range 想定 (取得できる場合) |
 
-Composer **v1.2.0+** は `check --format json` ラッパー (`composerHome` ルート含む)。失敗時は CCU 生 JSON / group テキスト Golden。
+Composer **v1.2.0+** は `check --format json` ラッパーです (`composerHome` ルート含む)。失敗時は CCU 生 JSON / group テキスト Golden。
 
-npm **v2.4.0+** の JSON は `CluiJson` + `NpmCheckParser.parseSchemaV1Check` が正本 (`packages[].name` / `current` / `wanted`)。
+npm **v2.4.0+** の JSON は `CluiJson` + `NpmCheckParser.parseSchemaV1Check` が正本です (`packages[].name` / `current` / `wanted`)。
 
 ---
 
 ## 3.3. GlobalOperationRecord (History) `{@models_spec:s3-3}`
 
-Cozy Brew `BrewOperationRecord` に相当。**global 操作のみ** (brew は CozyBrew 側ストア)。
+Cozy Brew `BrewOperationRecord` に相当します。**global 操作のみ** です (brew は CozyBrew 側ストア)。
 
 | プロパティ | 型 | 説明 |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ npm / Composer で **件数定義を UI で共通化** します (brew vulns と
 
 ---
 
-## 5. Workspace ログ (Presentation) `{@models_spec:s5-workspace-log}`
+## 5. Workspace ログ (Presentation) `{@models_spec:s5}`
 
 ワークスペース下部「ログ」欄の表示モデルです ([ux_flows_spec.md §4.3](ux_flows_spec.md))。
 
@@ -104,7 +104,7 @@ npm / Composer で **件数定義を UI で共通化** します (brew vulns と
 | --- | --- | --- |
 | `workspaceLogs` | `[Ecosystem: String]` (内部) | タブ別の最後のログ本文 |
 | `logText` | computed `String` | `selectedEcosystem` に対応する本文のみ |
-| `setWorkspaceLog(_:for:)` | — | ヘッダー付与、`npm` / `composer` へ書き込み |
+| `setWorkspaceLog(_:for:)` | — | ヘッダー付与、`npm` / `composer` に書き込み |
 | `maintenanceFailureMessage` | — | merge 失敗時、Store パスを追記 |
 
 **非目標:** 単一バッファへの npm / Composer 混在表示 (回帰防止)。

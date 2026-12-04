@@ -7,63 +7,115 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0518862131E0F34DA54CE047 /* CLIManagerUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A5B6777512B4E05C887853CE /* CLIManagerUI.framework */; };
-		0746B3B39D4E724C3586708A /* CLIManagerMaintenance.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 87F9063BBEC9637E21C3915A /* CLIManagerMaintenance.framework */; };
 		07DFEF53C04F937FBF99193C /* ComposerListParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15C0803401BA8B919FFB4077 /* ComposerListParser.swift */; };
-		0C47983BC22F7E42D956DFC1 /* S2JSourceList in Frameworks */ = {isa = PBXBuildFile; productRef = 42142DB24D1B089CE350C218 /* S2JSourceList */; };
-		12045DB95E76DDC087CAA0FC /* CLIManagerSourceListSidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E146E959FBDE9BFAFA35D24 /* CLIManagerSourceListSidebar.swift */; };
+		13A313AF509503494014B41A /* CLIManagerUIComponents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D24ED0884443D96567A57A2 /* CLIManagerUIComponents.framework */; };
+		141A8F8BC1301DBEAC4AAFBD /* CLIProbeSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DC186BB3345A66540B334D8 /* CLIProbeSupport.swift */; };
 		1904FEBB80EE8AA3E468FB8A /* CLIManagerError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C292FA1E54A4DE1ED210347 /* CLIManagerError.swift */; };
 		1AC65F7CCFA1F4C26C80188A /* MaintenanceDashboardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9F083988BE805FABFE7FBD /* MaintenanceDashboardService.swift */; };
-		1D6AC25D694E583A8D19193F /* CLIManagerCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E1AB753E183479B59A6C0E75 /* CLIManagerCore.framework */; };
-		1DA57A37E61D7C5FD422A689 /* CLIManagerAboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C37B0A40B84ECD3891E6F4D /* CLIManagerAboutView.swift */; };
-		259ADBF609FEFF4C10B0BCCF /* WorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 672BDB1B2B9E88FFC3F9AFAC /* WorkspaceView.swift */; };
+		22F355CA775AFFC20B98CDF5 /* NpmRegistrySearchQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6291005A2B553ECB7389BFF /* NpmRegistrySearchQuery.swift */; };
+		27BE0B530CDF5E9700379B97 /* PackagistClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6018002123287B09787343F3 /* PackagistClient.swift */; };
 		2B629E1CA2CB82A8C16555C7 /* CLIOutputSanitizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E956D0467FD332F00EFDD2 /* CLIOutputSanitizer.swift */; };
+		2CC0A5A5FB6A4E67566987F2 /* CLIManagerL10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15A45BCCA86C667EFBB5245F /* CLIManagerL10n.swift */; };
 		2E7D6D725154985ECF80E324 /* NodeGlobalNpmDiscovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = A81D39FD64740F6896A872FB /* NodeGlobalNpmDiscovery.swift */; };
+		306A5F90AA64DC338C0CBCDD /* ComposerEnvironmentProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB403DD31F5112515F02ABA0 /* ComposerEnvironmentProbe.swift */; };
+		3464A34BF28877E63AD65BF0 /* NpmEnvironmentProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB4CD58733DBB31FF1F99CD /* NpmEnvironmentProbe.swift */; };
+		3786B14487DBBD169965206A /* WorkspaceSharedUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0F5551DA6C05A26669B5AF /* WorkspaceSharedUI.swift */; };
 		392B9A7202C2DB5CD97EE603 /* GlobalOperationRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A94ECF371E3AAA4CDE9BFAF0 /* GlobalOperationRecord.swift */; };
-		3F50571FE8AB9E72011F2936 /* CLIManagerAdapters.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 03D8528596BB20F7C463BE36 /* CLIManagerAdapters.framework */; };
+		3A71ED417DBE25D0D4E4E9A4 /* MaintenanceStoreStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50C4BCF5F22CF12B0BBC225F /* MaintenanceStoreStatus.swift */; };
+		3E03E108DBAEBEB37BEDCA92 /* GlobalEcosystemWorkspaceProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D14F4D74DAAA854CBCE3394 /* GlobalEcosystemWorkspaceProvider.swift */; };
 		42D475636B28734293FA41F5 /* CLIManagerMaintenance.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 87F9063BBEC9637E21C3915A /* CLIManagerMaintenance.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		4360CBE8036E0D9F69EAF231 /* ProcessRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52F2B45809074780E48E2DF /* ProcessRunner.swift */; };
+		491E8292795B558417D4825D /* PackageNameFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D5C5E1D9ACF4A9F8D0DA180 /* PackageNameFilter.swift */; };
 		4AEAF0CA2A1A6AEC7EC04DFB /* DashboardEcosystemRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09EEC937FBFA3CBD77929346 /* DashboardEcosystemRow.swift */; };
 		4B968AB4B008A17A4A7C88F7 /* GlobalOperationHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8593BB091304EC30B1664FA3 /* GlobalOperationHistoryStore.swift */; };
-		4DAC26466C5E6A7AE313E7E6 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38EF8FB2E18044AEEC96B286 /* DashboardView.swift */; };
 		4E74E02B16888CE082F8F56C /* Ecosystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58F2697AF9EEC03B8DD86FA6 /* Ecosystem.swift */; };
 		4FBE34476CE2990304FA11FA /* ComposerCheckParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 677ED558C7E34E83B566E4A4 /* ComposerCheckParser.swift */; };
+		5121AA4F2E31FCB0C5C0BA14 /* WorkspacePanes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC9CC25B1BAC2E4782ABDD6 /* WorkspacePanes.swift */; };
+		51CD1947B614BEC59EEB5E9D /* S2JAboutWindow in Frameworks */ = {isa = PBXBuildFile; productRef = 7A445681D162593034E35DE6 /* S2JAboutWindow */; };
+		5B61203AD659762A91122693 /* WorkspaceContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CBBBC989C474DB553F6C65C /* WorkspaceContext.swift */; };
 		6063499E1BEF28A84A108553 /* CLIManagerCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E1AB753E183479B59A6C0E75 /* CLIManagerCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		6388C827B8CB93BBE045002A /* CLIManagerAdapters.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 03D8528596BB20F7C463BE36 /* CLIManagerAdapters.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		663A2B90FA0B58EDC77AA8EA /* NpmCheckParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCD817D7228405D977A12AF /* NpmCheckParser.swift */; };
 		684EACCA365A33D950F882C8 /* CluiJson.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80885BC6D03802557844CA25 /* CluiJson.swift */; };
+		6C252F07842697A14060234F /* RootShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA7CC299101F669F92EB36E9 /* RootShellView.swift */; };
 		6CAC7D394D271AB1DC8A9DFE /* S2JMaintenanceStore in Frameworks */ = {isa = PBXBuildFile; productRef = 90AE5DCBCC04602E419942C4 /* S2JMaintenanceStore */; };
-		6E113679686AD19F755B6EAE /* GlobalOperationRecord+Display.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16B3F6BB17D7F7EC4B13D0E5 /* GlobalOperationRecord+Display.swift */; };
-		74C95BCE5896125B979458CE /* CLIManagerUI.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A5B6777512B4E05C887853CE /* CLIManagerUI.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		6F9CCC8FC42B19CEFB3378C1 /* SourceListCountBadgeFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35CB18D2E62F204865A35F99 /* SourceListCountBadgeFormat.swift */; };
+		74918D0F7812DE9276A71258 /* CLIManagerUIComponents.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3D24ED0884443D96567A57A2 /* CLIManagerUIComponents.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		77D37C0BE341A961A5A32827 /* CozyBrewLinking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 722FC1A9F2E6BCEB1FC681DA /* CozyBrewLinking.swift */; };
-		7A088DB9367C4D790E77E65A /* S2JAboutWindow in Frameworks */ = {isa = PBXBuildFile; productRef = E2639997B35F15EA5CB8B407 /* S2JAboutWindow */; };
+		78FB67528EDE9903C2BF01FD /* MainWorkspaceShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8487EAEE9D0F214C0FF614C3 /* MainWorkspaceShell.swift */; };
+		7FF86AE6D7779EFD4C8DF1D5 /* EcosystemWorkspaceProviding.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9E4D9E4C6848A4C9965DBA9 /* EcosystemWorkspaceProviding.swift */; };
+		85EECFD6C97E2206B6990B43 /* SingleInstanceLaunchGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F6768D74A96E56669FD7CD /* SingleInstanceLaunchGuard.swift */; };
+		8930249024F2C019496E5971 /* NpmRegistryClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C84C514A8917F83A54D42C9F /* NpmRegistryClient.swift */; };
 		8CFCCBBEDE26A2DED3B7AF64 /* CLIManagerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E29900DED8B6932FF9F6C6C5 /* CLIManagerApp.swift */; };
 		947554D4FA9027E4033812BA /* MaintenanceRefreshFacade.swift in Sources */ = {isa = PBXBuildFile; fileRef = 496B9E7BAAD0F7F595543088 /* MaintenanceRefreshFacade.swift */; };
+		97FDEE5E4B132A1DA9D7C2D7 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D792292FB8BCD443047FD55C /* Localizable.strings */; };
+		99785EC04635C2FAB66E834D /* GlobalOperationRecord+Display.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B6DA7C4E6943EE86F2B4C36 /* GlobalOperationRecord+Display.swift */; };
+		9B9A4AC33056090BC6F50B78 /* S2JSourceList in Frameworks */ = {isa = PBXBuildFile; productRef = 812681750D4627F9DC085FE6 /* S2JSourceList */; };
 		9D159300CD915603D823266D /* CLIManagerAdapters.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 03D8528596BB20F7C463BE36 /* CLIManagerAdapters.framework */; };
+		9F28B3899D19E171FA7EA6B2 /* S2JMaintenanceStore in Frameworks */ = {isa = PBXBuildFile; productRef = C484879CFD1863DF45488718 /* S2JMaintenanceStore */; };
 		A5E36493279E84BAD50EB263 /* MaintenanceStoreBootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 391F5405ACCCE1BB73BA8C1A /* MaintenanceStoreBootstrap.swift */; };
 		A61D72CD29AC69CBDA18FB4D /* LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 34344D82283D24BFC1CB0F99 /* LICENSE.txt */; };
-		B3A3234A0D41F254A4C9A363 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACFAAD7C1DB5C346E6E6EEC4 /* AppModel.swift */; };
+		A739E43007757A91D310969A /* CLIManagerAboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD41CF9BFC0755D9871941EE /* CLIManagerAboutView.swift */; };
+		AC7C1E91BEC135F0AFE001EC /* MaintenanceStoreStatus+Localized.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67772EE4A6DE38011F9BB3C4 /* MaintenanceStoreStatus+Localized.swift */; };
+		B18F3B41976879EBDB19DB38 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3959C8E74D900877F981BA4 /* DashboardView.swift */; };
 		BCA9CB40B1EAF4A743C327F3 /* GlobalSetupProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9CAE6D3ECDDB8DDE785717C /* GlobalSetupProfile.swift */; };
 		C5D7DEC897694FBD66198375 /* NpmListParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3FCC4C39878E3E2CF5B4108 /* NpmListParser.swift */; };
 		C75AAE708A8537EBB9E26B10 /* CLIManagerCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E1AB753E183479B59A6C0E75 /* CLIManagerCore.framework */; };
-		C7E8F50FFF64A22C662DF1B8 /* S2JMaintenanceStore in Frameworks */ = {isa = PBXBuildFile; productRef = A8204706634F8EB635A11E75 /* S2JMaintenanceStore */; };
 		C9F6FC92F79DC2362680A57D /* NpmGlobalAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58C24190A476708B3314788E /* NpmGlobalAdapter.swift */; };
 		CB4421977A583832EF6D5B6A /* CLIManagerCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E1AB753E183479B59A6C0E75 /* CLIManagerCore.framework */; };
 		CF28FD611801B3D07BD35180 /* CLIManagerCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E1AB753E183479B59A6C0E75 /* CLIManagerCore.framework */; };
+		D1B126E6378E2066B1763F05 /* CatalogPageRange.swift in Sources */ = {isa = PBXBuildFile; fileRef = E73395E1E9EABEF1D0D5615A /* CatalogPageRange.swift */; };
 		D33FF11EA666E5F82123BBE1 /* CLIManagerAdapters.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 03D8528596BB20F7C463BE36 /* CLIManagerAdapters.framework */; };
+		D4758E355DC94651FF8E7A42 /* CLIManagerSourceListSidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F7CA83DF24296FD836691CC /* CLIManagerSourceListSidebar.swift */; };
 		D71BB07AE69C8ADE60E1BEF0 /* GlobalSetupDiscovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFCA8F3C10247C92BD826149 /* GlobalSetupDiscovery.swift */; };
+		DF87C7B81087859F5EA7D60C /* CLIManagerAdapters.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 03D8528596BB20F7C463BE36 /* CLIManagerAdapters.framework */; };
+		DF884533B7591ADF4D1E6075 /* CLIManagerCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E1AB753E183479B59A6C0E75 /* CLIManagerCore.framework */; };
 		E1A1EAE97F46D489E7011AC4 /* ComposerGlobalAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDCA68E8540452146C21C231 /* ComposerGlobalAdapter.swift */; };
 		E327F660D2DE518B9B7ED817 /* CLIManagerMaintenance.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 87F9063BBEC9637E21C3915A /* CLIManagerMaintenance.framework */; };
 		E3D5DD346684284F75F55FF1 /* ACKNOWLEDGEMENTS.md in Resources */ = {isa = PBXBuildFile; fileRef = DF53A92A83771F818DA2C77A /* ACKNOWLEDGEMENTS.md */; };
+		E4689A2F320DE32480EB80D7 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87C9CE228EB67A4BDE7E8721 /* AppModel.swift */; };
+		E7578B7E9D49AC4E9495FB76 /* CLIManagerMaintenance.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 87F9063BBEC9637E21C3915A /* CLIManagerMaintenance.framework */; };
 		E76F6053E4700E0F1DEF3502 /* EcosystemMaintenanceCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEC0B17F5BC7A42AAEAACCC /* EcosystemMaintenanceCoordinator.swift */; };
+		E8A8D4D22374B18A67C0AA71 /* WorkspaceSearchEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9669F41161CD7B02BE207C25 /* WorkspaceSearchEnvironment.swift */; };
 		E960FF920B9FD8DF5058D1A1 /* GlobalPackageRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A67EAB4B81E86096903B05F7 /* GlobalPackageRow.swift */; };
 		EC340ADC65F937FBB4B506DA /* S2JMaintenanceStore in Frameworks */ = {isa = PBXBuildFile; productRef = C55C8F31456AD96FAF129301 /* S2JMaintenanceStore */; };
 		EDD1897E9C59458D494E0020 /* PhpExecutableDiscovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAEA749CB4E3BCD9BE719A29 /* PhpExecutableDiscovery.swift */; };
+		FB88D71E59BF899EA56C6170 /* WorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B228CE8242AE79D896F29DB /* WorkspaceView.swift */; };
+		FC6E986ABBF8C859D07945FC /* WorkspaceNpmCatalogSearchForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57FDBD4D43F102472C282E83 /* WorkspaceNpmCatalogSearchForm.swift */; };
 		FCF2D95CA7A40444CBA76BDB /* CLIManagerAbout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8657B1361A7026963340B8 /* CLIManagerAbout.swift */; };
+		FF0F252D53BD023F2708EA77 /* CatalogDisplayLimits.swift in Sources */ = {isa = PBXBuildFile; fileRef = 595B1FE6A9EAD6189874BBE5 /* CatalogDisplayLimits.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		01B225FC3211E0D2A7EF431D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E6C6531123AB1B123050611E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8C8384F2A0256B59C092A7DD;
+			remoteInfo = CLIManagerUIComponents;
+		};
+		01D693FA36B18F6C22EB93B3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E6C6531123AB1B123050611E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6AA9FBF2277520F03120580F;
+			remoteInfo = CLIManagerAdapters;
+		};
+		05D25FB13E4B9CC2C6F2A3AC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E6C6531123AB1B123050611E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 38F4AD19A61D11A7024B864E;
+			remoteInfo = CLIManagerMaintenance;
+		};
 		0DCFFE3E1A7DB55E08D1488A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E6C6531123AB1B123050611E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7FE2D6E83FB3943F5F36F1F6;
+			remoteInfo = CLIManagerCore;
+		};
+		176E43996B23E82DFEE8220A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = E6C6531123AB1B123050611E /* Project object */;
 			proxyType = 1;
@@ -91,40 +143,12 @@
 			remoteGlobalIDString = 6AA9FBF2277520F03120580F;
 			remoteInfo = CLIManagerAdapters;
 		};
-		A53467B83788D9A1CA16021C /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = E6C6531123AB1B123050611E /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 7FE2D6E83FB3943F5F36F1F6;
-			remoteInfo = CLIManagerCore;
-		};
 		AD83B5F52335BF729C65BD23 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = E6C6531123AB1B123050611E /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 7FE2D6E83FB3943F5F36F1F6;
 			remoteInfo = CLIManagerCore;
-		};
-		D0EA65B4D8579CA7E4D65A01 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = E6C6531123AB1B123050611E /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 38F4AD19A61D11A7024B864E;
-			remoteInfo = CLIManagerMaintenance;
-		};
-		D9674B709B946B37E7A93513 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = E6C6531123AB1B123050611E /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 6AA9FBF2277520F03120580F;
-			remoteInfo = CLIManagerAdapters;
-		};
-		ECE90B2611DF83A6DAB820D2 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = E6C6531123AB1B123050611E /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 5C11F81954695A9E056E1140;
-			remoteInfo = CLIManagerUI;
 		};
 		FFA1D2644FF60838B43B2D2E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -138,17 +162,15 @@
 /* Begin PBXCopyFilesBuildPhase section */
 		520F66C9A294099685268219 /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
 			dstPath = "";
-			dstSubfolderSpec = 10;
+			dstSubfolder = Frameworks;
 			files = (
 				6063499E1BEF28A84A108553 /* CLIManagerCore.framework in Embed Frameworks */,
 				6388C827B8CB93BBE045002A /* CLIManagerAdapters.framework in Embed Frameworks */,
 				42D475636B28734293FA41F5 /* CLIManagerMaintenance.framework in Embed Frameworks */,
-				74C95BCE5896125B979458CE /* CLIManagerUI.framework in Embed Frameworks */,
+				74918D0F7812DE9276A71258 /* CLIManagerUIComponents.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
@@ -157,34 +179,55 @@
 		03D8528596BB20F7C463BE36 /* CLIManagerAdapters.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = CLIManagerAdapters.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		09EEC937FBFA3CBD77929346 /* DashboardEcosystemRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardEcosystemRow.swift; sourceTree = "<group>"; };
 		0F9F083988BE805FABFE7FBD /* MaintenanceDashboardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaintenanceDashboardService.swift; sourceTree = "<group>"; };
+		10F6768D74A96E56669FD7CD /* SingleInstanceLaunchGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SingleInstanceLaunchGuard.swift; sourceTree = "<group>"; };
+		15A45BCCA86C667EFBB5245F /* CLIManagerL10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIManagerL10n.swift; sourceTree = "<group>"; };
 		15C0803401BA8B919FFB4077 /* ComposerListParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerListParser.swift; sourceTree = "<group>"; };
-		16B3F6BB17D7F7EC4B13D0E5 /* GlobalOperationRecord+Display.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GlobalOperationRecord+Display.swift"; sourceTree = "<group>"; };
-		2E146E959FBDE9BFAFA35D24 /* CLIManagerSourceListSidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIManagerSourceListSidebar.swift; sourceTree = "<group>"; };
+		2AB4CD58733DBB31FF1F99CD /* NpmEnvironmentProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NpmEnvironmentProbe.swift; sourceTree = "<group>"; };
+		2DC186BB3345A66540B334D8 /* CLIProbeSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIProbeSupport.swift; sourceTree = "<group>"; };
+		2F7CA83DF24296FD836691CC /* CLIManagerSourceListSidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIManagerSourceListSidebar.swift; sourceTree = "<group>"; };
 		34344D82283D24BFC1CB0F99 /* LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE.txt; sourceTree = "<group>"; };
-		38EF8FB2E18044AEEC96B286 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		35CB18D2E62F204865A35F99 /* SourceListCountBadgeFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourceListCountBadgeFormat.swift; sourceTree = "<group>"; };
 		391F5405ACCCE1BB73BA8C1A /* MaintenanceStoreBootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaintenanceStoreBootstrap.swift; sourceTree = "<group>"; };
+		3D24ED0884443D96567A57A2 /* CLIManagerUIComponents.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = CLIManagerUIComponents.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		3D5C5E1D9ACF4A9F8D0DA180 /* PackageNameFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageNameFilter.swift; sourceTree = "<group>"; };
 		479A61DBDA7F584D06F898F2 /* CLIManagerApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CLIManagerApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		496B9E7BAAD0F7F595543088 /* MaintenanceRefreshFacade.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaintenanceRefreshFacade.swift; sourceTree = "<group>"; };
-		4C37B0A40B84ECD3891E6F4D /* CLIManagerAboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIManagerAboutView.swift; sourceTree = "<group>"; };
+		50C4BCF5F22CF12B0BBC225F /* MaintenanceStoreStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaintenanceStoreStatus.swift; sourceTree = "<group>"; };
+		57FDBD4D43F102472C282E83 /* WorkspaceNpmCatalogSearchForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceNpmCatalogSearchForm.swift; sourceTree = "<group>"; };
 		58C24190A476708B3314788E /* NpmGlobalAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NpmGlobalAdapter.swift; sourceTree = "<group>"; };
 		58F2697AF9EEC03B8DD86FA6 /* Ecosystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ecosystem.swift; sourceTree = "<group>"; };
-		672BDB1B2B9E88FFC3F9AFAC /* WorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceView.swift; sourceTree = "<group>"; };
+		595B1FE6A9EAD6189874BBE5 /* CatalogDisplayLimits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogDisplayLimits.swift; sourceTree = "<group>"; };
+		6018002123287B09787343F3 /* PackagistClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackagistClient.swift; sourceTree = "<group>"; };
+		67772EE4A6DE38011F9BB3C4 /* MaintenanceStoreStatus+Localized.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MaintenanceStoreStatus+Localized.swift"; sourceTree = "<group>"; };
 		677ED558C7E34E83B566E4A4 /* ComposerCheckParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerCheckParser.swift; sourceTree = "<group>"; };
+		6CBBBC989C474DB553F6C65C /* WorkspaceContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceContext.swift; sourceTree = "<group>"; };
 		722FC1A9F2E6BCEB1FC681DA /* CozyBrewLinking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CozyBrewLinking.swift; sourceTree = "<group>"; };
+		7B6DA7C4E6943EE86F2B4C36 /* GlobalOperationRecord+Display.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GlobalOperationRecord+Display.swift"; sourceTree = "<group>"; };
+		7D14F4D74DAAA854CBCE3394 /* GlobalEcosystemWorkspaceProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalEcosystemWorkspaceProvider.swift; sourceTree = "<group>"; };
 		80885BC6D03802557844CA25 /* CluiJson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CluiJson.swift; sourceTree = "<group>"; };
+		8487EAEE9D0F214C0FF614C3 /* MainWorkspaceShell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWorkspaceShell.swift; sourceTree = "<group>"; };
 		8593BB091304EC30B1664FA3 /* GlobalOperationHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalOperationHistoryStore.swift; sourceTree = "<group>"; };
+		87C9CE228EB67A4BDE7E8721 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		87F9063BBEC9637E21C3915A /* CLIManagerMaintenance.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = CLIManagerMaintenance.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		8B228CE8242AE79D896F29DB /* WorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceView.swift; sourceTree = "<group>"; };
 		8C292FA1E54A4DE1ED210347 /* CLIManagerError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIManagerError.swift; sourceTree = "<group>"; };
+		9669F41161CD7B02BE207C25 /* WorkspaceSearchEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceSearchEnvironment.swift; sourceTree = "<group>"; };
+		9AC9CC25B1BAC2E4782ABDD6 /* WorkspacePanes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspacePanes.swift; sourceTree = "<group>"; };
 		9F8657B1361A7026963340B8 /* CLIManagerAbout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIManagerAbout.swift; sourceTree = "<group>"; };
 		9FCD817D7228405D977A12AF /* NpmCheckParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NpmCheckParser.swift; sourceTree = "<group>"; };
-		A5B6777512B4E05C887853CE /* CLIManagerUI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = CLIManagerUI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A67EAB4B81E86096903B05F7 /* GlobalPackageRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalPackageRow.swift; sourceTree = "<group>"; };
 		A81D39FD64740F6896A872FB /* NodeGlobalNpmDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeGlobalNpmDiscovery.swift; sourceTree = "<group>"; };
 		A94ECF371E3AAA4CDE9BFAF0 /* GlobalOperationRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalOperationRecord.swift; sourceTree = "<group>"; };
+		A9E4D9E4C6848A4C9965DBA9 /* EcosystemWorkspaceProviding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EcosystemWorkspaceProviding.swift; sourceTree = "<group>"; };
 		AAEA749CB4E3BCD9BE719A29 /* PhpExecutableDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhpExecutableDiscovery.swift; sourceTree = "<group>"; };
-		ACFAAD7C1DB5C346E6E6EEC4 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		BA7CC299101F669F92EB36E9 /* RootShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootShellView.swift; sourceTree = "<group>"; };
+		C3959C8E74D900877F981BA4 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		C84C514A8917F83A54D42C9F /* NpmRegistryClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NpmRegistryClient.swift; sourceTree = "<group>"; };
 		C9CAE6D3ECDDB8DDE785717C /* GlobalSetupProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalSetupProfile.swift; sourceTree = "<group>"; };
+		CA0F5551DA6C05A26669B5AF /* WorkspaceSharedUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceSharedUI.swift; sourceTree = "<group>"; };
+		D6291005A2B553ECB7389BFF /* NpmRegistrySearchQuery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NpmRegistrySearchQuery.swift; sourceTree = "<group>"; };
 		DB1709F8668465A46DB66F2F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		DB403DD31F5112515F02ABA0 /* ComposerEnvironmentProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerEnvironmentProbe.swift; sourceTree = "<group>"; };
 		DDCA68E8540452146C21C231 /* ComposerGlobalAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerGlobalAdapter.swift; sourceTree = "<group>"; };
 		DF53A92A83771F818DA2C77A /* ACKNOWLEDGEMENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = ACKNOWLEDGEMENTS.md; sourceTree = "<group>"; };
 		DFCA8F3C10247C92BD826149 /* GlobalSetupDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalSetupDiscovery.swift; sourceTree = "<group>"; };
@@ -192,53 +235,49 @@
 		E29900DED8B6932FF9F6C6C5 /* CLIManagerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIManagerApp.swift; sourceTree = "<group>"; };
 		E3FCC4C39878E3E2CF5B4108 /* NpmListParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NpmListParser.swift; sourceTree = "<group>"; };
 		E52F2B45809074780E48E2DF /* ProcessRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessRunner.swift; sourceTree = "<group>"; };
+		E73395E1E9EABEF1D0D5615A /* CatalogPageRange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogPageRange.swift; sourceTree = "<group>"; };
+		F696AB7D0FFF4926DAC408F1 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
+		F761597D9B79F2B61F13C8F4 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		F965391320D13391565E05B6 /* CLIManagerApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CLIManagerApp.entitlements; sourceTree = "<group>"; };
+		FD41CF9BFC0755D9871941EE /* CLIManagerAboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIManagerAboutView.swift; sourceTree = "<group>"; };
 		FEEC0B17F5BC7A42AAEAACCC /* EcosystemMaintenanceCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EcosystemMaintenanceCoordinator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		3A20B2A5D1DF7CB4CA9985CA /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				C7E8F50FFF64A22C662DF1B8 /* S2JMaintenanceStore in Frameworks */,
-				1D6AC25D694E583A8D19193F /* CLIManagerCore.framework in Frameworks */,
-				0746B3B39D4E724C3586708A /* CLIManagerMaintenance.framework in Frameworks */,
-				3F50571FE8AB9E72011F2936 /* CLIManagerAdapters.framework in Frameworks */,
-				0C47983BC22F7E42D956DFC1 /* S2JSourceList in Frameworks */,
-				7A088DB9367C4D790E77E65A /* S2JAboutWindow in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		70082697AE04AF43D93AF9B9 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				EC340ADC65F937FBB4B506DA /* S2JMaintenanceStore in Frameworks */,
 				CB4421977A583832EF6D5B6A /* CLIManagerCore.framework in Frameworks */,
 				9D159300CD915603D823266D /* CLIManagerAdapters.framework in Frameworks */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 		9B0C8ED4E68158297AECB67A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				C75AAE708A8537EBB9E26B10 /* CLIManagerCore.framework in Frameworks */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 		BF6F85C15469D758C1B9CBC1 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				6CAC7D394D271AB1DC8A9DFE /* S2JMaintenanceStore in Frameworks */,
 				CF28FD611801B3D07BD35180 /* CLIManagerCore.framework in Frameworks */,
 				D33FF11EA666E5F82123BBE1 /* CLIManagerAdapters.framework in Frameworks */,
 				E327F660D2DE518B9B7ED817 /* CLIManagerMaintenance.framework in Frameworks */,
-				0518862131E0F34DA54CE047 /* CLIManagerUI.framework in Frameworks */,
+				13A313AF509503494014B41A /* CLIManagerUIComponents.framework in Frameworks */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DC2E96D5194DBAECE1C842B7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				9F28B3899D19E171FA7EA6B2 /* S2JMaintenanceStore in Frameworks */,
+				DF884533B7591ADF4D1E6075 /* CLIManagerCore.framework in Frameworks */,
+				E7578B7E9D49AC4E9495FB76 /* CLIManagerMaintenance.framework in Frameworks */,
+				DF87C7B81087859F5EA7D60C /* CLIManagerAdapters.framework in Frameworks */,
+				9B9A4AC33056090BC6F50B78 /* S2JSourceList in Frameworks */,
+				51CD1947B614BEC59EEB5E9D /* S2JAboutWindow in Frameworks */,
+			);
 		};
 /* End PBXFrameworksBuildPhase section */
 
@@ -246,16 +285,28 @@
 		02A199268A3A798B0A8A2258 /* CLIManagerCore */ = {
 			isa = PBXGroup;
 			children = (
+				595B1FE6A9EAD6189874BBE5 /* CatalogDisplayLimits.swift */,
+				E73395E1E9EABEF1D0D5615A /* CatalogPageRange.swift */,
 				8C292FA1E54A4DE1ED210347 /* CLIManagerError.swift */,
 				58F2697AF9EEC03B8DD86FA6 /* Ecosystem.swift */,
 				8593BB091304EC30B1664FA3 /* GlobalOperationHistoryStore.swift */,
 				A94ECF371E3AAA4CDE9BFAF0 /* GlobalOperationRecord.swift */,
 				A67EAB4B81E86096903B05F7 /* GlobalPackageRow.swift */,
 				C9CAE6D3ECDDB8DDE785717C /* GlobalSetupProfile.swift */,
+				3D5C5E1D9ACF4A9F8D0DA180 /* PackageNameFilter.swift */,
 				E52F2B45809074780E48E2DF /* ProcessRunner.swift */,
 			);
 			name = CLIManagerCore;
 			path = Sources/CLIManagerCore;
+			sourceTree = "<group>";
+		};
+		0B1D132A0CBCB4FEF2479603 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D792292FB8BCD443047FD55C /* Localizable.strings */,
+			);
+			name = Resources;
+			path = Sources/CLIManagerUIComponents/Resources;
 			sourceTree = "<group>";
 		};
 		15DB6496454E293CB1A563F8 /* Products */ = {
@@ -265,7 +316,7 @@
 				479A61DBDA7F584D06F898F2 /* CLIManagerApp.app */,
 				E1AB753E183479B59A6C0E75 /* CLIManagerCore.framework */,
 				87F9063BBEC9637E21C3915A /* CLIManagerMaintenance.framework */,
-				A5B6777512B4E05C887853CE /* CLIManagerUI.framework */,
+				3D24ED0884443D96567A57A2 /* CLIManagerUIComponents.framework */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -277,8 +328,9 @@
 				6CD1A3245CA38DB36A40BCE3 /* CLIManagerApp */,
 				02A199268A3A798B0A8A2258 /* CLIManagerCore */,
 				D7175BE8F424772EBF8E79CA /* CLIManagerMaintenance */,
-				DDFAAEAD93F14BB44E647D0E /* CLIManagerUI */,
+				87E0685732F039D35478A5DA /* CLIManagerUIComponents */,
 				A9D996136E1A52C03B29DFCB /* Resources */,
+				0B1D132A0CBCB4FEF2479603 /* Resources */,
 				15DB6496454E293CB1A563F8 /* Products */,
 			);
 			indentWidth = 4;
@@ -289,15 +341,21 @@
 			isa = PBXGroup;
 			children = (
 				00E956D0467FD332F00EFDD2 /* CLIOutputSanitizer.swift */,
+				2DC186BB3345A66540B334D8 /* CLIProbeSupport.swift */,
 				80885BC6D03802557844CA25 /* CluiJson.swift */,
 				677ED558C7E34E83B566E4A4 /* ComposerCheckParser.swift */,
+				DB403DD31F5112515F02ABA0 /* ComposerEnvironmentProbe.swift */,
 				DDCA68E8540452146C21C231 /* ComposerGlobalAdapter.swift */,
 				15C0803401BA8B919FFB4077 /* ComposerListParser.swift */,
 				DFCA8F3C10247C92BD826149 /* GlobalSetupDiscovery.swift */,
 				A81D39FD64740F6896A872FB /* NodeGlobalNpmDiscovery.swift */,
 				9FCD817D7228405D977A12AF /* NpmCheckParser.swift */,
+				2AB4CD58733DBB31FF1F99CD /* NpmEnvironmentProbe.swift */,
 				58C24190A476708B3314788E /* NpmGlobalAdapter.swift */,
 				E3FCC4C39878E3E2CF5B4108 /* NpmListParser.swift */,
+				C84C514A8917F83A54D42C9F /* NpmRegistryClient.swift */,
+				D6291005A2B553ECB7389BFF /* NpmRegistrySearchQuery.swift */,
+				6018002123287B09787343F3 /* PackagistClient.swift */,
 				AAEA749CB4E3BCD9BE719A29 /* PhpExecutableDiscovery.swift */,
 			);
 			name = CLIManagerAdapters;
@@ -311,8 +369,35 @@
 				F965391320D13391565E05B6 /* CLIManagerApp.entitlements */,
 				E29900DED8B6932FF9F6C6C5 /* CLIManagerApp.swift */,
 				DB1709F8668465A46DB66F2F /* Info.plist */,
+				10F6768D74A96E56669FD7CD /* SingleInstanceLaunchGuard.swift */,
 			);
 			path = CLIManagerApp;
+			sourceTree = "<group>";
+		};
+		87E0685732F039D35478A5DA /* CLIManagerUIComponents */ = {
+			isa = PBXGroup;
+			children = (
+				87C9CE228EB67A4BDE7E8721 /* AppModel.swift */,
+				FD41CF9BFC0755D9871941EE /* CLIManagerAboutView.swift */,
+				15A45BCCA86C667EFBB5245F /* CLIManagerL10n.swift */,
+				2F7CA83DF24296FD836691CC /* CLIManagerSourceListSidebar.swift */,
+				C3959C8E74D900877F981BA4 /* DashboardView.swift */,
+				A9E4D9E4C6848A4C9965DBA9 /* EcosystemWorkspaceProviding.swift */,
+				7D14F4D74DAAA854CBCE3394 /* GlobalEcosystemWorkspaceProvider.swift */,
+				7B6DA7C4E6943EE86F2B4C36 /* GlobalOperationRecord+Display.swift */,
+				67772EE4A6DE38011F9BB3C4 /* MaintenanceStoreStatus+Localized.swift */,
+				8487EAEE9D0F214C0FF614C3 /* MainWorkspaceShell.swift */,
+				BA7CC299101F669F92EB36E9 /* RootShellView.swift */,
+				35CB18D2E62F204865A35F99 /* SourceListCountBadgeFormat.swift */,
+				6CBBBC989C474DB553F6C65C /* WorkspaceContext.swift */,
+				57FDBD4D43F102472C282E83 /* WorkspaceNpmCatalogSearchForm.swift */,
+				9AC9CC25B1BAC2E4782ABDD6 /* WorkspacePanes.swift */,
+				9669F41161CD7B02BE207C25 /* WorkspaceSearchEnvironment.swift */,
+				CA0F5551DA6C05A26669B5AF /* WorkspaceSharedUI.swift */,
+				8B228CE8242AE79D896F29DB /* WorkspaceView.swift */,
+			);
+			name = CLIManagerUIComponents;
+			path = Sources/CLIManagerUIComponents;
 			sourceTree = "<group>";
 		};
 		A9D996136E1A52C03B29DFCB /* Resources */ = {
@@ -334,23 +419,10 @@
 				0F9F083988BE805FABFE7FBD /* MaintenanceDashboardService.swift */,
 				496B9E7BAAD0F7F595543088 /* MaintenanceRefreshFacade.swift */,
 				391F5405ACCCE1BB73BA8C1A /* MaintenanceStoreBootstrap.swift */,
+				50C4BCF5F22CF12B0BBC225F /* MaintenanceStoreStatus.swift */,
 			);
 			name = CLIManagerMaintenance;
 			path = Sources/CLIManagerMaintenance;
-			sourceTree = "<group>";
-		};
-		DDFAAEAD93F14BB44E647D0E /* CLIManagerUI */ = {
-			isa = PBXGroup;
-			children = (
-				ACFAAD7C1DB5C346E6E6EEC4 /* AppModel.swift */,
-				4C37B0A40B84ECD3891E6F4D /* CLIManagerAboutView.swift */,
-				2E146E959FBDE9BFAFA35D24 /* CLIManagerSourceListSidebar.swift */,
-				38EF8FB2E18044AEEC96B286 /* DashboardView.swift */,
-				16B3F6BB17D7F7EC4B13D0E5 /* GlobalOperationRecord+Display.swift */,
-				672BDB1B2B9E88FFC3F9AFAC /* WorkspaceView.swift */,
-			);
-			name = CLIManagerUI;
-			path = Sources/CLIManagerUI;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -377,30 +449,6 @@
 			productReference = 87F9063BBEC9637E21C3915A /* CLIManagerMaintenance.framework */;
 			productType = "com.apple.product-type.framework";
 		};
-		5C11F81954695A9E056E1140 /* CLIManagerUI */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 443BEC2DC3202A28FC93C4E4 /* Build configuration list for PBXNativeTarget "CLIManagerUI" */;
-			buildPhases = (
-				C21B08CCD8E635B51D41B56E /* Sources */,
-				3A20B2A5D1DF7CB4CA9985CA /* Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				514092006D3FF360C1439299 /* PBXTargetDependency */,
-				F1206A960465B3F230C27305 /* PBXTargetDependency */,
-				9D81AF299886C49222F27A88 /* PBXTargetDependency */,
-			);
-			name = CLIManagerUI;
-			packageProductDependencies = (
-				A8204706634F8EB635A11E75 /* S2JMaintenanceStore */,
-				42142DB24D1B089CE350C218 /* S2JSourceList */,
-				E2639997B35F15EA5CB8B407 /* S2JAboutWindow */,
-			);
-			productName = CLIManagerUI;
-			productReference = A5B6777512B4E05C887853CE /* CLIManagerUI.framework */;
-			productType = "com.apple.product-type.framework";
-		};
 		6AA9FBF2277520F03120580F /* CLIManagerAdapters */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6BDFFAF8822C485EA160D076 /* Build configuration list for PBXNativeTarget "CLIManagerAdapters" */;
@@ -414,8 +462,6 @@
 				D19B2DEC2928FD36879FB828 /* PBXTargetDependency */,
 			);
 			name = CLIManagerAdapters;
-			packageProductDependencies = (
-			);
 			productName = CLIManagerAdapters;
 			productReference = 03D8528596BB20F7C463BE36 /* CLIManagerAdapters.framework */;
 			productType = "com.apple.product-type.framework";
@@ -428,11 +474,7 @@
 			);
 			buildRules = (
 			);
-			dependencies = (
-			);
 			name = CLIManagerCore;
-			packageProductDependencies = (
-			);
 			productName = CLIManagerCore;
 			productReference = E1AB753E183479B59A6C0E75 /* CLIManagerCore.framework */;
 			productType = "com.apple.product-type.framework";
@@ -452,7 +494,7 @@
 				3FFEBA1D152742DE249F71D7 /* PBXTargetDependency */,
 				FE268B1D9E3D65D67BFEEA20 /* PBXTargetDependency */,
 				9131DEA805818C02891CE64B /* PBXTargetDependency */,
-				041B9323BD0875BC1B74E0A3 /* PBXTargetDependency */,
+				EAD395F32E32EC05C586408D /* PBXTargetDependency */,
 			);
 			name = CLIManagerApp;
 			packageProductDependencies = (
@@ -462,6 +504,31 @@
 			productReference = 479A61DBDA7F584D06F898F2 /* CLIManagerApp.app */;
 			productType = "com.apple.product-type.application";
 		};
+		8C8384F2A0256B59C092A7DD /* CLIManagerUIComponents */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FEF350B039C1E846C28C9590 /* Build configuration list for PBXNativeTarget "CLIManagerUIComponents" */;
+			buildPhases = (
+				06B8163D5AF2D76DA3EA093B /* Sources */,
+				EA0337DCF67A3D5F45C9A7E1 /* Resources */,
+				DC2E96D5194DBAECE1C842B7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				342517D163BBE8CA6B0A52AC /* PBXTargetDependency */,
+				7D5CB867D930D7E1D2F3E1D4 /* PBXTargetDependency */,
+				A077BFE425A74B6A11641606 /* PBXTargetDependency */,
+			);
+			name = CLIManagerUIComponents;
+			packageProductDependencies = (
+				C484879CFD1863DF45488718 /* S2JMaintenanceStore */,
+				812681750D4627F9DC085FE6 /* S2JSourceList */,
+				7A445681D162593034E35DE6 /* S2JAboutWindow */,
+			);
+			productName = CLIManagerUIComponents;
+			productReference = 3D24ED0884443D96567A57A2 /* CLIManagerUIComponents.framework */;
+			productType = "com.apple.product-type.framework";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -469,13 +536,9 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2630;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					38F4AD19A61D11A7024B864E = {
-						DevelopmentTeam = PJWXCWS5U5;
-						ProvisioningStyle = Automatic;
-					};
-					5C11F81954695A9E056E1140 = {
 						DevelopmentTeam = PJWXCWS5U5;
 						ProvisioningStyle = Automatic;
 					};
@@ -491,6 +554,10 @@
 						DevelopmentTeam = PJWXCWS5U5;
 						ProvisioningStyle = Automatic;
 					};
+					8C8384F2A0256B59C092A7DD = {
+						DevelopmentTeam = PJWXCWS5U5;
+						ProvisioningStyle = Automatic;
+					};
 				};
 			};
 			buildConfigurationList = 4ED50E104C5E3B2510B3B8BD /* Build configuration list for PBXProject "s2j-cli-manager" */;
@@ -499,12 +566,13 @@
 			knownRegions = (
 				Base,
 				en,
+				ja,
 			);
 			mainGroup = 323C5D3C70698430102F9560;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				8C9BDF43DCD13732AC675185 /* XCRemoteSwiftPackageReference "s2j-about-window" */,
-				AE63E4A7B8599786327A2BF1 /* XCRemoteSwiftPackageReference "s2j-cozy-brew" */,
+				EBB712EA75AB909151B1DF37 /* XCRemoteSwiftPackageReference "s2j-maintenance-store" */,
 				593E50668C45934B8A350F8D /* XCRemoteSwiftPackageReference "s2j-source-list" */,
 			);
 			preferredProjectObjectVersion = 90;
@@ -516,7 +584,7 @@
 				7FE2D6E83FB3943F5F36F1F6 /* CLIManagerCore */,
 				6AA9FBF2277520F03120580F /* CLIManagerAdapters */,
 				38F4AD19A61D11A7024B864E /* CLIManagerMaintenance */,
-				5C11F81954695A9E056E1140 /* CLIManagerUI */,
+				8C8384F2A0256B59C092A7DD /* CLIManagerUIComponents */,
 			);
 		};
 /* End PBXProject section */
@@ -524,28 +592,53 @@
 /* Begin PBXResourcesBuildPhase section */
 		BA3E6AD6FDF4A47AB253A7EA /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				E3D5DD346684284F75F55FF1 /* ACKNOWLEDGEMENTS.md in Resources */,
 				A61D72CD29AC69CBDA18FB4D /* LICENSE.txt in Resources */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EA0337DCF67A3D5F45C9A7E1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				97FDEE5E4B132A1DA9D7C2D7 /* Localizable.strings in Resources */,
+			);
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		065A9B4DEF73E512DB90FC0E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				FCF2D95CA7A40444CBA76BDB /* CLIManagerAbout.swift in Sources */,
 				8CFCCBBEDE26A2DED3B7AF64 /* CLIManagerApp.swift in Sources */,
+				85EECFD6C97E2206B6990B43 /* SingleInstanceLaunchGuard.swift in Sources */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
+		};
+		06B8163D5AF2D76DA3EA093B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				E4689A2F320DE32480EB80D7 /* AppModel.swift in Sources */,
+				A739E43007757A91D310969A /* CLIManagerAboutView.swift in Sources */,
+				2CC0A5A5FB6A4E67566987F2 /* CLIManagerL10n.swift in Sources */,
+				D4758E355DC94651FF8E7A42 /* CLIManagerSourceListSidebar.swift in Sources */,
+				B18F3B41976879EBDB19DB38 /* DashboardView.swift in Sources */,
+				7FF86AE6D7779EFD4C8DF1D5 /* EcosystemWorkspaceProviding.swift in Sources */,
+				3E03E108DBAEBEB37BEDCA92 /* GlobalEcosystemWorkspaceProvider.swift in Sources */,
+				99785EC04635C2FAB66E834D /* GlobalOperationRecord+Display.swift in Sources */,
+				78FB67528EDE9903C2BF01FD /* MainWorkspaceShell.swift in Sources */,
+				AC7C1E91BEC135F0AFE001EC /* MaintenanceStoreStatus+Localized.swift in Sources */,
+				6C252F07842697A14060234F /* RootShellView.swift in Sources */,
+				6F9CCC8FC42B19CEFB3378C1 /* SourceListCountBadgeFormat.swift in Sources */,
+				5B61203AD659762A91122693 /* WorkspaceContext.swift in Sources */,
+				FC6E986ABBF8C859D07945FC /* WorkspaceNpmCatalogSearchForm.swift in Sources */,
+				5121AA4F2E31FCB0C5C0BA14 /* WorkspacePanes.swift in Sources */,
+				E8A8D4D22374B18A67C0AA71 /* WorkspaceSearchEnvironment.swift in Sources */,
+				3786B14487DBBD169965206A /* WorkspaceSharedUI.swift in Sources */,
+				FB88D71E59BF899EA56C6170 /* WorkspaceView.swift in Sources */,
+			);
 		};
 		135F045C8937F7B6FB6CA234 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				77D37C0BE341A961A5A32827 /* CozyBrewLinking.swift in Sources */,
 				4AEAF0CA2A1A6AEC7EC04DFB /* DashboardEcosystemRow.swift in Sources */,
@@ -553,61 +646,53 @@
 				1AC65F7CCFA1F4C26C80188A /* MaintenanceDashboardService.swift in Sources */,
 				947554D4FA9027E4033812BA /* MaintenanceRefreshFacade.swift in Sources */,
 				A5E36493279E84BAD50EB263 /* MaintenanceStoreBootstrap.swift in Sources */,
+				3A71ED417DBE25D0D4E4E9A4 /* MaintenanceStoreStatus.swift in Sources */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 		91CFD2B7E536287C0C6C5859 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				2B629E1CA2CB82A8C16555C7 /* CLIOutputSanitizer.swift in Sources */,
+				141A8F8BC1301DBEAC4AAFBD /* CLIProbeSupport.swift in Sources */,
 				684EACCA365A33D950F882C8 /* CluiJson.swift in Sources */,
 				4FBE34476CE2990304FA11FA /* ComposerCheckParser.swift in Sources */,
+				306A5F90AA64DC338C0CBCDD /* ComposerEnvironmentProbe.swift in Sources */,
 				E1A1EAE97F46D489E7011AC4 /* ComposerGlobalAdapter.swift in Sources */,
 				07DFEF53C04F937FBF99193C /* ComposerListParser.swift in Sources */,
 				D71BB07AE69C8ADE60E1BEF0 /* GlobalSetupDiscovery.swift in Sources */,
 				2E7D6D725154985ECF80E324 /* NodeGlobalNpmDiscovery.swift in Sources */,
 				663A2B90FA0B58EDC77AA8EA /* NpmCheckParser.swift in Sources */,
+				3464A34BF28877E63AD65BF0 /* NpmEnvironmentProbe.swift in Sources */,
 				C9F6FC92F79DC2362680A57D /* NpmGlobalAdapter.swift in Sources */,
 				C5D7DEC897694FBD66198375 /* NpmListParser.swift in Sources */,
+				8930249024F2C019496E5971 /* NpmRegistryClient.swift in Sources */,
+				22F355CA775AFFC20B98CDF5 /* NpmRegistrySearchQuery.swift in Sources */,
+				27BE0B530CDF5E9700379B97 /* PackagistClient.swift in Sources */,
 				EDD1897E9C59458D494E0020 /* PhpExecutableDiscovery.swift in Sources */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		C21B08CCD8E635B51D41B56E /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				B3A3234A0D41F254A4C9A363 /* AppModel.swift in Sources */,
-				1DA57A37E61D7C5FD422A689 /* CLIManagerAboutView.swift in Sources */,
-				12045DB95E76DDC087CAA0FC /* CLIManagerSourceListSidebar.swift in Sources */,
-				4DAC26466C5E6A7AE313E7E6 /* DashboardView.swift in Sources */,
-				6E113679686AD19F755B6EAE /* GlobalOperationRecord+Display.swift in Sources */,
-				259ADBF609FEFF4C10B0BCCF /* WorkspaceView.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 		C8F6D81BFA1FCAECA1159644 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				1904FEBB80EE8AA3E468FB8A /* CLIManagerError.swift in Sources */,
+				FF0F252D53BD023F2708EA77 /* CatalogDisplayLimits.swift in Sources */,
+				D1B126E6378E2066B1763F05 /* CatalogPageRange.swift in Sources */,
 				4E74E02B16888CE082F8F56C /* Ecosystem.swift in Sources */,
 				4B968AB4B008A17A4A7C88F7 /* GlobalOperationHistoryStore.swift in Sources */,
 				392B9A7202C2DB5CD97EE603 /* GlobalOperationRecord.swift in Sources */,
 				E960FF920B9FD8DF5058D1A1 /* GlobalPackageRow.swift in Sources */,
 				BCA9CB40B1EAF4A743C327F3 /* GlobalSetupProfile.swift in Sources */,
+				491E8292795B558417D4825D /* PackageNameFilter.swift in Sources */,
 				4360CBE8036E0D9F69EAF231 /* ProcessRunner.swift in Sources */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		041B9323BD0875BC1B74E0A3 /* PBXTargetDependency */ = {
+		342517D163BBE8CA6B0A52AC /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 5C11F81954695A9E056E1140 /* CLIManagerUI */;
-			targetProxy = ECE90B2611DF83A6DAB820D2 /* PBXContainerItemProxy */;
+			target = 7FE2D6E83FB3943F5F36F1F6 /* CLIManagerCore */;
+			targetProxy = 176E43996B23E82DFEE8220A /* PBXContainerItemProxy */;
 		};
 		3FFEBA1D152742DE249F71D7 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -619,10 +704,10 @@
 			target = 6AA9FBF2277520F03120580F /* CLIManagerAdapters */;
 			targetProxy = 3A43573BBFCDEADB39674584 /* PBXContainerItemProxy */;
 		};
-		514092006D3FF360C1439299 /* PBXTargetDependency */ = {
+		7D5CB867D930D7E1D2F3E1D4 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 7FE2D6E83FB3943F5F36F1F6 /* CLIManagerCore */;
-			targetProxy = A53467B83788D9A1CA16021C /* PBXContainerItemProxy */;
+			target = 38F4AD19A61D11A7024B864E /* CLIManagerMaintenance */;
+			targetProxy = 05D25FB13E4B9CC2C6F2A3AC /* PBXContainerItemProxy */;
 		};
 		84F5DD63AD64ACCF798B67B5 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -634,20 +719,20 @@
 			target = 38F4AD19A61D11A7024B864E /* CLIManagerMaintenance */;
 			targetProxy = 39AC1257FEFF303BAD17063E /* PBXContainerItemProxy */;
 		};
-		9D81AF299886C49222F27A88 /* PBXTargetDependency */ = {
+		A077BFE425A74B6A11641606 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 6AA9FBF2277520F03120580F /* CLIManagerAdapters */;
-			targetProxy = D9674B709B946B37E7A93513 /* PBXContainerItemProxy */;
+			targetProxy = 01D693FA36B18F6C22EB93B3 /* PBXContainerItemProxy */;
 		};
 		D19B2DEC2928FD36879FB828 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 7FE2D6E83FB3943F5F36F1F6 /* CLIManagerCore */;
 			targetProxy = 398B12E7788E42148A6DC6AA /* PBXContainerItemProxy */;
 		};
-		F1206A960465B3F230C27305 /* PBXTargetDependency */ = {
+		EAD395F32E32EC05C586408D /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 38F4AD19A61D11A7024B864E /* CLIManagerMaintenance */;
-			targetProxy = D0EA65B4D8579CA7E4D65A01 /* PBXContainerItemProxy */;
+			target = 8C8384F2A0256B59C092A7DD /* CLIManagerUIComponents */;
+			targetProxy = 01B225FC3211E0D2A7EF431D /* PBXContainerItemProxy */;
 		};
 		FE268B1D9E3D65D67BFEEA20 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -656,14 +741,27 @@
 		};
 /* End PBXTargetDependency section */
 
+/* Begin PBXVariantGroup section */
+		D792292FB8BCD443047FD55C /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				F761597D9B79F2B61F13C8F4 /* en */,
+				F696AB7D0FFF4926DAC408F1 /* ja */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
 /* Begin XCBuildConfiguration section */
-		11388F2B8A35F696AD8E1300 /* Debug */ = {
+		11388F2B8A35F696AD8E1300 /* Debug configuration for PBXNativeTarget "CLIManagerAdapters" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -686,13 +784,14 @@
 			};
 			name = Debug;
 		};
-		1670E328A1A3FFC0226B1C91 /* Release */ = {
+		1670E328A1A3FFC0226B1C91 /* Release configuration for PBXNativeTarget "CLIManagerAdapters" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -715,13 +814,17 @@
 			};
 			name = Release;
 		};
-		2BD3451ECA2CF9E9D82C5231 /* Release */ = {
+		2BD3451ECA2CF9E9D82C5231 /* Release configuration for PBXNativeTarget "CLIManagerApp" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
 				CODE_SIGN_ENTITLEMENTS = CLIManagerApp/CLIManagerApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = PJWXCWS5U5;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = CLIManagerApp/Info.plist;
@@ -730,22 +833,24 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 0.0.1;
+				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.s2j.CLIManager;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
 		};
-		2C7C7B2DFBAFB5FE1BCE594C /* Release */ = {
+		2C7C7B2DFBAFB5FE1BCE594C /* Release configuration for PBXNativeTarget "CLIManagerCore" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -768,13 +873,14 @@
 			};
 			name = Release;
 		};
-		3038D5DF9F53B1EDE21F9ECB /* Release */ = {
+		447040794E6B8C7DE2AE35E1 /* Debug configuration for PBXNativeTarget "CLIManagerUIComponents" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -788,22 +894,23 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++14";
-				PRODUCT_BUNDLE_IDENTIFIER = com.s2j.CLIManagerUI;
-				PRODUCT_NAME = CLIManagerUI;
+				PRODUCT_BUNDLE_IDENTIFIER = com.s2j.CLIManagerUIComponents;
+				PRODUCT_NAME = CLIManagerUIComponents;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 6.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = Release;
+			name = Debug;
 		};
-		708E416099633B0EC859A1DE /* Debug */ = {
+		708E416099633B0EC859A1DE /* Debug configuration for PBXNativeTarget "CLIManagerMaintenance" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -826,13 +933,14 @@
 			};
 			name = Debug;
 		};
-		915D844A4EA1532BF50B137A /* Release */ = {
+		915D844A4EA1532BF50B137A /* Release configuration for PBXNativeTarget "CLIManagerMaintenance" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -855,13 +963,17 @@
 			};
 			name = Release;
 		};
-		AF77925E36C357AB08555D83 /* Debug */ = {
+		AF77925E36C357AB08555D83 /* Debug configuration for PBXNativeTarget "CLIManagerApp" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
 				CODE_SIGN_ENTITLEMENTS = CLIManagerApp/CLIManagerApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = PJWXCWS5U5;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = CLIManagerApp/Info.plist;
@@ -870,19 +982,51 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 0.0.1;
+				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.s2j.CLIManager;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
 		};
-		B65740141C9B909F6B0971F4 /* Release */ = {
+		B600296ABCD618689BCF8835 /* Release configuration for PBXNativeTarget "CLIManagerUIComponents" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++14";
+				PRODUCT_BUNDLE_IDENTIFIER = com.s2j.CLIManagerUIComponents;
+				PRODUCT_NAME = CLIManagerUIComponents;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		B65740141C9B909F6B0971F4 /* Release configuration for PBXProject "s2j-cli-manager" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -915,10 +1059,12 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = PJWXCWS5U5;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -932,48 +1078,21 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
-		D9603FE80014EF282E438F5A /* Debug */ = {
+		EB1DC15E6B95D700D50121CE /* Debug configuration for PBXNativeTarget "CLIManagerCore" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_MODULE_VERIFIER = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++14";
-				PRODUCT_BUNDLE_IDENTIFIER = com.s2j.CLIManagerUI;
-				PRODUCT_NAME = CLIManagerUI;
-				SDKROOT = macosx;
-				SKIP_INSTALL = YES;
-				SWIFT_VERSION = 6.0;
-				VERSIONING_SYSTEM = "apple-generic";
-			};
-			name = Debug;
-		};
-		EB1DC15E6B95D700D50121CE /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGNING_ALLOWED = NO;
-				CODE_SIGN_IDENTITY = "-";
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -996,10 +1115,11 @@
 			};
 			name = Debug;
 		};
-		FDE814D9167F0D0BCE265664 /* Debug */ = {
+		FDE814D9167F0D0BCE265664 /* Debug configuration for PBXProject "s2j-cli-manager" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -1032,10 +1152,12 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = PJWXCWS5U5;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -1056,6 +1178,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
@@ -1068,56 +1191,50 @@
 		131352F096EF27EE56E33A72 /* Build configuration list for PBXNativeTarget "CLIManagerMaintenance" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				708E416099633B0EC859A1DE /* Debug */,
-				915D844A4EA1532BF50B137A /* Release */,
+				708E416099633B0EC859A1DE /* Debug configuration for PBXNativeTarget "CLIManagerMaintenance" */,
+				915D844A4EA1532BF50B137A /* Release configuration for PBXNativeTarget "CLIManagerMaintenance" */,
 			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		443BEC2DC3202A28FC93C4E4 /* Build configuration list for PBXNativeTarget "CLIManagerUI" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				D9603FE80014EF282E438F5A /* Debug */,
-				3038D5DF9F53B1EDE21F9ECB /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		4ED50E104C5E3B2510B3B8BD /* Build configuration list for PBXProject "s2j-cli-manager" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				FDE814D9167F0D0BCE265664 /* Debug */,
-				B65740141C9B909F6B0971F4 /* Release */,
+				FDE814D9167F0D0BCE265664 /* Debug configuration for PBXProject "s2j-cli-manager" */,
+				B65740141C9B909F6B0971F4 /* Release configuration for PBXProject "s2j-cli-manager" */,
 			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		656F31379D2B474AD8F3C228 /* Build configuration list for PBXNativeTarget "CLIManagerApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				AF77925E36C357AB08555D83 /* Debug */,
-				2BD3451ECA2CF9E9D82C5231 /* Release */,
+				AF77925E36C357AB08555D83 /* Debug configuration for PBXNativeTarget "CLIManagerApp" */,
+				2BD3451ECA2CF9E9D82C5231 /* Release configuration for PBXNativeTarget "CLIManagerApp" */,
 			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		6BDFFAF8822C485EA160D076 /* Build configuration list for PBXNativeTarget "CLIManagerAdapters" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				11388F2B8A35F696AD8E1300 /* Debug */,
-				1670E328A1A3FFC0226B1C91 /* Release */,
+				11388F2B8A35F696AD8E1300 /* Debug configuration for PBXNativeTarget "CLIManagerAdapters" */,
+				1670E328A1A3FFC0226B1C91 /* Release configuration for PBXNativeTarget "CLIManagerAdapters" */,
 			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		E8C720D4CCB7CD32F13D9371 /* Build configuration list for PBXNativeTarget "CLIManagerCore" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				EB1DC15E6B95D700D50121CE /* Debug */,
-				2C7C7B2DFBAFB5FE1BCE594C /* Release */,
+				EB1DC15E6B95D700D50121CE /* Debug configuration for PBXNativeTarget "CLIManagerCore" */,
+				2C7C7B2DFBAFB5FE1BCE594C /* Release configuration for PBXNativeTarget "CLIManagerCore" */,
 			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
+		};
+		FEF350B039C1E846C28C9590 /* Build configuration list for PBXNativeTarget "CLIManagerUIComponents" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				447040794E6B8C7DE2AE35E1 /* Debug configuration for PBXNativeTarget "CLIManagerUIComponents" */,
+				B600296ABCD618689BCF8835 /* Release configuration for PBXNativeTarget "CLIManagerUIComponents" */,
+			);
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 
@@ -1138,41 +1255,41 @@
 				kind = branch;
 			};
 		};
-		AE63E4A7B8599786327A2BF1 /* XCRemoteSwiftPackageReference "s2j-cozy-brew" */ = {
+		EBB712EA75AB909151B1DF37 /* XCRemoteSwiftPackageReference "s2j-maintenance-store" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/stein2nd/s2j-cozy-brew.git";
+			repositoryURL = "https://github.com/stein2nd/s2j-maintenance-store.git";
 			requirement = {
 				kind = revision;
-				revision = 3ab8e55cf5a5c1f5c45cdd6b8a043857f7043cdd;
+				revision = ee037e154dc7f3733dd8fbc106b1f76b5217f6a1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		42142DB24D1B089CE350C218 /* S2JSourceList */ = {
+		7A445681D162593034E35DE6 /* S2JAboutWindow */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8C9BDF43DCD13732AC675185 /* XCRemoteSwiftPackageReference "s2j-about-window" */;
+			productName = S2JAboutWindow;
+		};
+		812681750D4627F9DC085FE6 /* S2JSourceList */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 593E50668C45934B8A350F8D /* XCRemoteSwiftPackageReference "s2j-source-list" */;
 			productName = S2JSourceList;
 		};
 		90AE5DCBCC04602E419942C4 /* S2JMaintenanceStore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = AE63E4A7B8599786327A2BF1 /* XCRemoteSwiftPackageReference "s2j-cozy-brew" */;
+			package = EBB712EA75AB909151B1DF37 /* XCRemoteSwiftPackageReference "s2j-maintenance-store" */;
 			productName = S2JMaintenanceStore;
 		};
-		A8204706634F8EB635A11E75 /* S2JMaintenanceStore */ = {
+		C484879CFD1863DF45488718 /* S2JMaintenanceStore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = AE63E4A7B8599786327A2BF1 /* XCRemoteSwiftPackageReference "s2j-cozy-brew" */;
+			package = EBB712EA75AB909151B1DF37 /* XCRemoteSwiftPackageReference "s2j-maintenance-store" */;
 			productName = S2JMaintenanceStore;
 		};
 		C55C8F31456AD96FAF129301 /* S2JMaintenanceStore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = AE63E4A7B8599786327A2BF1 /* XCRemoteSwiftPackageReference "s2j-cozy-brew" */;
+			package = EBB712EA75AB909151B1DF37 /* XCRemoteSwiftPackageReference "s2j-maintenance-store" */;
 			productName = S2JMaintenanceStore;
-		};
-		E2639997B35F15EA5CB8B407 /* S2JAboutWindow */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 8C9BDF43DCD13732AC675185 /* XCRemoteSwiftPackageReference "s2j-about-window" */;
-			productName = S2JAboutWindow;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

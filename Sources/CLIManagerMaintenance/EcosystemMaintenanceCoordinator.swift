@@ -2,9 +2,11 @@ import CLIManagerAdapters
 import Foundation
 @_spi(S2JFriend) import S2JMaintenanceStore
 
+/// アダプターで取得した npm / Composer の結果を Maintenance スナップショットにマージする。
 enum EcosystemMaintenanceCoordinator {
     static let cliManagerBundleID = "com.s2j.CLIManager"
 
+    /// npm の outdated / audit 結果をスナップショットの npm スライスに反映する。
     static func refreshNpm(
         adapter: NpmGlobalAdapter,
         merger: MaintenanceSnapshotMerger
@@ -26,6 +28,7 @@ enum EcosystemMaintenanceCoordinator {
         }
     }
 
+    /// Composer の outdated / audit 結果をスナップショットの Composer スライスに反映する。
     static func refreshComposer(
         adapter: ComposerGlobalAdapter,
         merger: MaintenanceSnapshotMerger

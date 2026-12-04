@@ -4,3 +4,6 @@ schemes:
 retain_public: true
 retain_codable_properties: true
 disable_redundant_public_analysis: true
+# S2JMaintenanceStore 正本は s2j-maintenance-store。CLI Manager は npm/composer スライスのみ利用し mergeBrewAxis 等は参照しないため偽陽性を避ける。
+exclude_targets:
+  - S2JMaintenanceStore

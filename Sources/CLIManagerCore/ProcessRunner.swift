@@ -1,19 +1,26 @@
 import Foundation
 
+/// 外部プロセス 1 回分の終了コードと標準出力・標準エラーを保持する。
 public struct ProcessResult: Sendable, Equatable {
+    /// プロセスの終了コード。
     public let exitCode: Int32
+    /// 標準出力の文字列。
     public let stdout: String
+    /// 標準エラーの文字列。
     public let stderr: String
 
+    /// 終了コードが 0 なら成功とみなす。
     public var succeeded: Bool {
         exitCode == 0
     }
 
+    /// ログ表示用に stdout と stderr を連結する。
     public var combinedLog: String {
         [stdout, stderr].filter { !$0.isEmpty }.joined(separator: "\n")
     }
 }
 
+/// `global-npm` など子プロセスを同期実行し、PATH 解決を行うユーティリティ。
 public enum ProcessRunner {
     /// GUI 起動時は nvm 等の Node `bin` が PATH に無いことがある。`global-npm` の shebang (`env node`) 用に先頭へ足す。
     public static func environment(prependingToPATH directories: [String]) -> [String: String] {
@@ -28,11 +35,13 @@ public enum ProcessRunner {
         return env
     }
 
+    /// ラッパースクリプトのあるディレクトリを PATH の先頭に足した環境変数を作る。
     public static func environment(forScriptExecutable scriptPath: String) -> [String: String] {
         let binDir = URL(fileURLWithPath: scriptPath).deletingLastPathComponent().path
         return environment(prependingToPATH: [binDir])
     }
 
+    /// 指定コマンドを実行して結果をまとめて返す。
     public static func run(
         executable: String,
         arguments: [String] = [],
@@ -63,6 +72,7 @@ public enum ProcessRunner {
         return ProcessResult(exitCode: process.terminationStatus, stdout: stdout, stderr: stderr)
     }
 
+    /// `which` で実行ファイルの絶対パスを探す。
     public static func resolveExecutable(_ name: String) -> String? {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/which")

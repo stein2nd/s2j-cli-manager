@@ -1,7 +1,9 @@
 import CLIManagerCore
 import Foundation
 
+/// nvm / fnm 等の Node バージョン管理環境から global-npm と node の所在を探す。
 enum NodeGlobalNpmDiscovery {
+    /// PATH 解決と各バージョン管理ツールのスキャン結果を重複なく結合する。
     static func distinctExecutablePaths() -> [String] {
         var paths: [String] = []
         if let resolved = ProcessRunner.resolveExecutable("global-npm") {
@@ -13,6 +15,7 @@ enum NodeGlobalNpmDiscovery {
         return paths
     }
 
+    /// global-npm のパスからバージョン管理ツール名と Node 版の表示ラベルを作る。
     static func nodeRuntimeLabel(from executablePath: String) -> String? {
         if let label = labelAfterMarker(executablePath, marker: "/.nvm/versions/node/", manager: "nvm") {
             return label
@@ -40,6 +43,7 @@ enum NodeGlobalNpmDiscovery {
         return nil
     }
 
+    /// 各 Node バージョン管理ツール配下の global-npm パスをまとめて収集する。
     private static func allVersionManagerPaths() -> [String] {
         nvmPaths()
             + fnmPaths()
@@ -51,6 +55,7 @@ enum NodeGlobalNpmDiscovery {
 
     // MARK: - nvm
 
+    /// nvm の Node 版ディレクトリを走査して global-npm のパスを得る。
     private static func nvmPaths() -> [String] {
         let versionsRoot = nvmVersionsNodeDirectory()
         return scanFlatBinLayout(
@@ -59,6 +64,7 @@ enum NodeGlobalNpmDiscovery {
         )
     }
 
+    /// NVM_DIR または `~/.nvm` 配下の versions/node ルート URL を返す。
     private static func nvmVersionsNodeDirectory() -> URL {
         let home = FileManager.default.homeDirectoryForCurrentUser
         let nvmRoot: URL = if let env = ProcessInfo.processInfo.environment["NVM_DIR"], !env.isEmpty {
@@ -69,6 +75,7 @@ enum NodeGlobalNpmDiscovery {
         return nvmRoot.appendingPathComponent("versions/node", isDirectory: true)
     }
 
+    /// nvm の default エイリアスファイルから既定 Node 版を読む。
     private static func nvmDefaultNodeVersion() -> String? {
         let aliasFile = nvmVersionsNodeDirectory()
             .deletingLastPathComponent()
@@ -79,6 +86,7 @@ enum NodeGlobalNpmDiscovery {
 
     // MARK: - fnm
 
+    /// fnm の node-versions をネストレイアウトで走査する。
     private static func fnmPaths() -> [String] {
         let versionsRoot = fnmRootDirectory().appendingPathComponent("node-versions", isDirectory: true)
         return scanNestedBinLayout(
@@ -88,6 +96,7 @@ enum NodeGlobalNpmDiscovery {
         )
     }
 
+    /// FNM_DIR またはデフォルトの fnm データディレクトリを返す。
     private static func fnmRootDirectory() -> URL {
         if let env = ProcessInfo.processInfo.environment["FNM_DIR"], !env.isEmpty {
             return URL(fileURLWithPath: env, isDirectory: true)
@@ -96,6 +105,7 @@ enum NodeGlobalNpmDiscovery {
             .appendingPathComponent(".local/share/fnm", isDirectory: true)
     }
 
+    /// fnm の default エイリアスから既定 Node 版を得る。
     private static func fnmDefaultNodeVersion() -> String? {
         let aliasFile = fnmRootDirectory().appendingPathComponent("aliases/default", isDirectory: false)
         return trimmedFileContents(aliasFile)
@@ -103,6 +113,7 @@ enum NodeGlobalNpmDiscovery {
 
     // MARK: - mise
 
+    /// mise がインストールした Node 版ごとの global-npm を探す。
     private static func misePaths() -> [String] {
         let versionsRoot = miseDataDirectory().appendingPathComponent("installs/node", isDirectory: true)
         return scanFlatBinLayout(
@@ -111,6 +122,7 @@ enum NodeGlobalNpmDiscovery {
         )
     }
 
+    /// MISE_DATA_DIR またはデフォルトの mise データルートを返す。
     private static func miseDataDirectory() -> URL {
         if let env = ProcessInfo.processInfo.environment["MISE_DATA_DIR"], !env.isEmpty {
             return URL(fileURLWithPath: env, isDirectory: true)
@@ -121,6 +133,7 @@ enum NodeGlobalNpmDiscovery {
 
     // MARK: - Volta
 
+    /// Volta の image/node 配下から global-npm を列挙する。
     private static func voltaPaths() -> [String] {
         let versionsRoot = FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent(".volta/tools/image/node", isDirectory: true)
@@ -130,6 +143,7 @@ enum NodeGlobalNpmDiscovery {
         )
     }
 
+    /// platform.json から Volta がピン留めした Node 版を読む。
     private static func voltaPinnedNodeVersion() -> String? {
         let platformFile = FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent(".volta/tools/user/platform.json", isDirectory: false)
@@ -142,6 +156,7 @@ enum NodeGlobalNpmDiscovery {
 
     // MARK: - asdf
 
+    /// asdf の nodejs インストール先をフラットレイアウトで走査する。
     private static func asdfPaths() -> [String] {
         let versionsRoot = asdfDataDirectory().appendingPathComponent("installs/nodejs", isDirectory: true)
         return scanFlatBinLayout(
@@ -150,6 +165,7 @@ enum NodeGlobalNpmDiscovery {
         )
     }
 
+    /// ASDF_DATA_DIR または `~/.asdf` をデータルートとして返す。
     private static func asdfDataDirectory() -> URL {
         if let env = ProcessInfo.processInfo.environment["ASDF_DATA_DIR"], !env.isEmpty {
             return URL(fileURLWithPath: env, isDirectory: true)
@@ -159,6 +175,7 @@ enum NodeGlobalNpmDiscovery {
 
     // MARK: - n
 
+    /// `n` が管理する Node 版ディレクトリから global-npm を探す。
     private static func nPaths() -> [String] {
         let versionsRoot = nPrefixDirectory().appendingPathComponent("n/versions/node", isDirectory: true)
         return scanFlatBinLayout(
@@ -167,6 +184,7 @@ enum NodeGlobalNpmDiscovery {
         )
     }
 
+    /// N_PREFIX または既存の n ディレクトリからプレフィックスルートを決める。
     private static func nPrefixDirectory() -> URL {
         if let env = ProcessInfo.processInfo.environment["N_PREFIX"], !env.isEmpty {
             return URL(fileURLWithPath: env, isDirectory: true)
@@ -186,6 +204,7 @@ enum NodeGlobalNpmDiscovery {
         return URL(fileURLWithPath: "/usr/local", isDirectory: true)
     }
 
+    /// シンボリックリンク先から `n` が指しているアクティブ Node 版を得る。
     private static func nActiveNodeVersion() -> String? {
         let nodeBin = nPrefixDirectory().appendingPathComponent("bin/node", isDirectory: false)
         let fileManager = FileManager.default
@@ -200,6 +219,7 @@ enum NodeGlobalNpmDiscovery {
 
     // MARK: - Shared scans
 
+    /// `版/bin/global-npm` のフラット構造を走査し優先版を先頭に並べる。
     private static func scanFlatBinLayout(versionsRoot: URL, preferredVersion: String?) -> [String] {
         let fileManager = FileManager.default
         guard let versionNames = try? fileManager.contentsOfDirectory(atPath: versionsRoot.path) else {
@@ -218,6 +238,7 @@ enum NodeGlobalNpmDiscovery {
         return orderedExecutablePaths(byVersion: byVersion, preferredVersion: preferredVersion)
     }
 
+    /// 版配下に installation/bin/global-npm があるネスト構造を走査する。
     private static func scanNestedBinLayout(
         versionsRoot: URL,
         installationComponent: String,
@@ -241,6 +262,7 @@ enum NodeGlobalNpmDiscovery {
         return orderedExecutablePaths(byVersion: byVersion, preferredVersion: preferredVersion)
     }
 
+    /// 優先版を先頭にし、残りを数値降順で並べた実行パス配列を返す。
     private static func orderedExecutablePaths(
         byVersion: [String: String],
         preferredVersion: String?
@@ -259,6 +281,7 @@ enum NodeGlobalNpmDiscovery {
         return ordered
     }
 
+    /// v 接頭辞の差を吸収して優先版キーに対応するパスを探す。
     private static func matchVersion(_ preferred: String, in byVersion: [String: String]) -> String? {
         let stripped = preferred.hasPrefix("v") ? String(preferred.dropFirst()) : preferred
         let candidates = [preferred, stripped, "v\(stripped)"]
@@ -270,6 +293,7 @@ enum NodeGlobalNpmDiscovery {
         return nil
     }
 
+    /// ホームの `.tool-versions` から node/nodejs の版を読む。
     private static func homeToolVersionsNodeVersion() -> String? {
         let file = FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent(".tool-versions", isDirectory: false)
@@ -286,6 +310,7 @@ enum NodeGlobalNpmDiscovery {
         return nil
     }
 
+    /// ファイル内容をトリムし、空なら nil を返す。
     private static func trimmedFileContents(_ url: URL) -> String? {
         guard let raw = try? String(contentsOf: url, encoding: .utf8) else { return nil }
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -294,6 +319,7 @@ enum NodeGlobalNpmDiscovery {
 
     // MARK: - Labels
 
+    /// パス中のマーカー直後の版ディレクトリ名から UI 用ラベルを組み立てる。
     private static func labelAfterMarker(_ path: String, marker: String, manager: String) -> String? {
         guard let range = path.range(of: marker) else { return nil }
         let after = path[range.upperBound...]
@@ -303,6 +329,7 @@ enum NodeGlobalNpmDiscovery {
         return "\(manager) · Node \(version)"
     }
 
+    /// 開始・終了マーカー間の版文字列から UI 用ラベルを組み立てる。
     private static func labelBetween(_ path: String, start: String, end: String, manager: String) -> String? {
         guard let startRange = path.range(of: start) else { return nil }
         let afterStart = path[startRange.upperBound...]
@@ -314,11 +341,12 @@ enum NodeGlobalNpmDiscovery {
 
     // MARK: - Node PATH (global-composer 等)
 
-    /// `#!/usr/bin/env node` の CLUI を GUI から起動するとき、`~/.composer/vendor/bin` だけでは `node` が見つからない。
+    /// 子プロセスの PATH に足す、実行可能な `node` を含む bin ディレクトリを優先順で列挙する。
     static func nodeBinaryDirectoriesForProcessEnvironment() -> [String] {
         var ordered: [String] = []
         var seen = Set<String>()
 
+        // bin 内に実行可能な node があれば重複なく ordered に追加する。
         func appendIfNode(in binDir: String) {
             guard seen.insert(binDir).inserted else { return }
             let node = URL(fileURLWithPath: binDir).appendingPathComponent("node", isDirectory: false).path
@@ -338,6 +366,7 @@ enum NodeGlobalNpmDiscovery {
         return ordered
     }
 
+    /// 各バージョン管理ツールの Node 用 bin ディレクトリを結合する。
     private static func allVersionManagerNodeBinDirectories() -> [String] {
         flatNodeBinDirectories(versionsRoot: nvmVersionsNodeDirectory(), preferredVersion: nvmDefaultNodeVersion())
             + nestedNodeBinDirectories(
@@ -364,6 +393,7 @@ enum NodeGlobalNpmDiscovery {
             )
     }
 
+    /// フラットな `版/bin` から node が実行可能なディレクトリを収集する。
     private static func flatNodeBinDirectories(versionsRoot: URL, preferredVersion: String?) -> [String] {
         let fileManager = FileManager.default
         guard let versionNames = try? fileManager.contentsOfDirectory(atPath: versionsRoot.path) else {
@@ -382,6 +412,7 @@ enum NodeGlobalNpmDiscovery {
         return orderedBinDirectories(byVersion: byVersion, preferredVersion: preferredVersion)
     }
 
+    /// installation 配下の bin から node 用ディレクトリをネスト走査で集める。
     private static func nestedNodeBinDirectories(
         versionsRoot: URL,
         installationComponent: String,
@@ -405,6 +436,7 @@ enum NodeGlobalNpmDiscovery {
         return orderedBinDirectories(byVersion: byVersion, preferredVersion: preferredVersion)
     }
 
+    /// 優先 Node 版の bin を先頭に、残りを版番号降順で並べる。
     private static func orderedBinDirectories(byVersion: [String: String], preferredVersion: String?) -> [String] {
         guard !byVersion.isEmpty else { return [] }
         var ordered: [String] = []

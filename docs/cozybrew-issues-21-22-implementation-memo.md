@@ -1,7 +1,7 @@
 # S2J CLI Manager — CozyBrew `#21` / `#22` 実装メモ
 
 > **目的:** [S2J CozyBrew](https://github.com/stein2nd/s2j-cozy-brew) で入ったメンテナンス共有、`brew vulns` を、**S2J CLI Manager** からどう消費・拡張するかを整理する。  
-> **正本:** CozyBrew `docs/maintenance-sharing-spec.md`・`docs/brew-vulns-spec.md`。  
+> **正本:** [s2j-maintenance-store `docs/maintenance-sharing-spec.md`](https://github.com/stein2nd/s2j-maintenance-store/blob/main/docs/maintenance-sharing-spec.md)・[CozyBrew `docs/brew-vulns-spec.md`](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/brew-vulns-spec.md)。  
 > **関連:** [TERMS.md](TERMS.md)、[maintenance-store-npm-composer-decision.md](maintenance-store-npm-composer-decision.md)、[responsibility-boundaries.md](responsibility-boundaries.md)。
 
 ---
@@ -66,7 +66,7 @@ CozyBrew が書く **`slices.brew`** (`BrewMaintenanceSlice`) の主要フィー
 
 **パッケージ取り込み (案):**
 
-* v0: CozyBrew リポジトリの **`S2JMaintenanceStore` ターゲット**を SPM 依存 (revision ピン。[decision §5](maintenance-store-npm-composer-decision.md))。
+* SPM: **[s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)** `v0.0.1` / revision `ee037e15…` ([decision §5](maintenance-store-npm-composer-decision.md))。
 * CLI Manager: `import S2JMaintenanceStore` (読取) + `@_spi(S2JFriend) import S2JMaintenanceStore` (npm / Composer merge 時のみ)。
 
 ### 2.5. Merger の Bundle ID ガード `{@cozybrew-issues-21-22-implementation-memo:s2-5}`
@@ -135,7 +135,7 @@ CLI Manager の実装フェーズ正本は [cli-manager-implementation-memo.md �
 ### 読取・表示 `{@cozybrew-issues-21-22-implementation-memo:s-h014}`
 
 * [x] App Group `group.com.s2j.maintenance` (Team 一致、`CLIManagerApp.entitlements`)
-* [ ] SPM: `S2JMaintenanceStore` 依存 (revision ピン)
+* [x] SPM: `S2JMaintenanceStore` 依存 ([s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) revision ピン)
 * [ ] `MaintenanceSnapshotReader` で Homebrew 行 (Outdated / Warnings / Security)
 * [ ] CozyBrew 起動 + `s2j-cozy-brew://` (v1: security)
 
@@ -154,7 +154,7 @@ CLI Manager の実装フェーズ正本は [cli-manager-implementation-memo.md �
 ## 5. 開発・検証のヒント `{@cozybrew-issues-21-22-implementation-memo:s5}`
 
 ```bash
-# 共有ストアを固定ディレクトリに（両アプリのスキームに同じ値を設定）
+# 共有ストアを固定ディレクトリに (両アプリケーションのスキームに同じ値を設定)
 export S2J_MAINTENANCE_STORE_ROOT="$PWD/.sandbox/maintenance-store"
 ```
 

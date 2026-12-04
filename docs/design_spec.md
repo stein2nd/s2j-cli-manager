@@ -30,6 +30,22 @@
 
 ---
 
+## 3.1. ローカライズ `{@design_spec:s3-1}`
+
+**対応言語:** 英語 (`en`) / 日本語 (`ja`)。開発言語・フォールバックは `en` (`Package.swift` `defaultLocalization`、`CFBundleDevelopmentRegion`)。
+
+**リソース:** `Sources/CLIManagerUIComponents/Resources/{en,ja}.lproj/Localizable.strings`。アプリケーション UI 文言は `CLIManagerL10n` 経由 (Cozy Brew の `CozyBrewL10n` と同型)。
+
+| 層 | 内容 |
+| --- | --- |
+| システム設定 | **一般 → 言語と地域 → 優先する言語** — `CLIManagerL10n` が `Locale.preferredLanguages` と framework `bundle.localizations` の交差で locale を決定 |
+| アプリケーション宣言 | `project.yml` → `CLIManagerApp` `Info.plist`: `CFBundleLocalizations` (`en`,`ja`)、`CFBundleAllowMixedLocalizations: true` |
+| ビルド形態 | SPM: `Bundle.module`。Xcode framework: `Bundle(for: BundleLocator.self)` |
+
+**運用:** 正本は `en.lproj`。`npm run l10n:sync-ja` / `l10n:check-ja` (`scripts/sync-localizable-strings.py`)。
+
+---
+
 ## 4. ラベル規約 (製品横断) `{@design_spec:s4}`
 
 [TERMS.md](TERMS.md) と一致させます。
@@ -44,9 +60,12 @@
 
 ## 5. S2J 共通コンポーネント `{@design_spec:s5}`
 
-* **サイドバー:** `S2JSourceList` — CozyBrew フェーズ2と同様の `SourceItem.group` 階層を推奨 ([ux_flows_spec.md §2](ux_flows_spec.md))。
+* **ルート・ナビゲーション:** エコシステム択一トグル (TOP / Homebrew / npm / Composer)。Homebrew は起動アクションのみ ([workspace_shell_spec.md §2](workspace_shell_spec.md))。
+* **サイドバー:** `S2JSourceList` — CozyBrew フェーズ2と同様の `SourceItem.group` 階層 ([ux_flows_spec.md §4.1](ux_flows_spec.md))。
+* **バッジ:** Security / Catalog は選択時 refresh。色は CozyBrew 踏襲。Catalog サイドバー件数はページ区分合計と一致。10,000件超は `SourceListCountBadgeFormat` でコンパクト表示 (`478K` 等)。
 * **About:** `Window(id: about-cli-manager)` + メニュー項目名はローカライズキーで **S2J CLI Manager**。
 * **操作オーバーレイ:** CozyBrew `BrewOperationOverlay` と同等の blocking ルールを Composer / npm の長時間 `install` に適用。
+* **単一インスタンス:** プロセスは1つ (`LSMultipleInstancesProhibited` + `SingleInstanceLaunchGuard`)。メイン UI は `Window` 1枚のみ (About は別 `Window`)。[COMMON_SPEC.md §2–3](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md)。
 
 ---
 

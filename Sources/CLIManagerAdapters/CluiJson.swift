@@ -4,6 +4,7 @@ import Foundation
 enum CluiJson {
     static let supportedSchemaVersion = 1
 
+    /// テキストが対応スキーマ版のルート JSON オブジェクトなら辞書として返す。
     static func rootObject(from text: String) -> [String: Any]? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard trimmed.hasPrefix("{"),

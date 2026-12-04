@@ -1,6 +1,7 @@
 import Foundation
 import S2JMaintenanceStore
 
+/// Maintenance Store のディレクトリと初期スナップショットを用意し、欠落時の復旧を行う。
 enum MaintenanceStoreBootstrap {
     private static let encoder: JSONEncoder = {
         let encoder = JSONEncoder()
@@ -31,6 +32,7 @@ enum MaintenanceStoreBootstrap {
         try data.write(to: url, options: .atomic)
     }
 
+    /// エラーがスナップショットファイル欠落由来かどうかを文言から判定する。
     static func isMissingSnapshotFileError(_ error: Error) -> Bool {
         let message = error.localizedDescription.lowercased()
         return message.contains("maintenance-snapshot.json") && message.contains("doesn't exist")

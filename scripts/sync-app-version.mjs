@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * package.json の version / buildNumber を CozyBrewApp の Xcode 版情報に反映する (アプローチ B)。
+ * package.json の version / buildNumber を CLIManagerApp の Xcode 版情報に反映する (アプローチ B)。
  *
  * 使用方法:
  *   node scripts/sync-app-version.mjs          # project.yml と Info.plist を更新

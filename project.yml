@@ -17,6 +17,7 @@ settings:
     MACOSX_DEPLOYMENT_TARGET: "15.0"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: PJWXCWS5U5
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
   configs:
     Debug:
       CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: YES
@@ -53,8 +54,12 @@ targets:
     sources:
       - path: CLIManagerApp
         excludes:
+          - Resources/AppIcon-source.png
+          - Assets.xcassets
           - Resources/LICENSE.txt
           - Resources/ACKNOWLEDGEMENTS.md
+      - path: CLIManagerApp/Assets.xcassets
+        buildPhase: resources
       - path: CLIManagerApp/Resources/LICENSE.txt
         buildPhase: resources
       - path: CLIManagerApp/Resources/ACKNOWLEDGEMENTS.md
@@ -71,6 +76,7 @@ targets:
         CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
         CFBundleInfoDictionaryVersion: "6.0"
         CFBundleName: $(PRODUCT_NAME)
+        CFBundleDisplayName: S2J CLI Manager
         CFBundlePackageType: $(PRODUCT_BUNDLE_PACKAGE_TYPE)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
@@ -90,13 +96,14 @@ targets:
       PRODUCT_NAME: $(TARGET_NAME)
       SWIFT_VERSION: "6.0"
       MACOSX_DEPLOYMENT_TARGET: "15.0"
-      MARKETING_VERSION: "0.1.0"
-      CURRENT_PROJECT_VERSION: "1"
+      MARKETING_VERSION: "0.1.1"
+      CURRENT_PROJECT_VERSION: "2"
       VERSIONING_SYSTEM: "apple-generic"
       CODE_SIGN_ENTITLEMENTS: CLIManagerApp/CLIManagerApp.entitlements
       CODE_SIGN_STYLE: Automatic
       CODE_SIGNING_ALLOWED: YES
       DEVELOPMENT_TEAM: PJWXCWS5U5
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       ENABLE_HARDENED_RUNTIME: true
       ENABLE_APP_SANDBOX: false
     dependencies:

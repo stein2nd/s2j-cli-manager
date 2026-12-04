@@ -40,6 +40,14 @@ public struct RootShellView: View {
             .onChange(of: rootTab) { _, newTab in
                 applyRootTabChange(newTab)
             }
+            .alert(CLIManagerL10n.cozyBrewMissingTitle, isPresented: $model.showsCozyBrewMissingAlert) {
+                Button(CLIManagerL10n.cozyBrewMissingOpenGuide) {
+                    model.openCozyBrewInstallGuide()
+                }
+                Button(CLIManagerL10n.cozyBrewMissingDismiss, role: .cancel) {}
+            } message: {
+                Text(CLIManagerL10n.cozyBrewMissingMessage)
+            }
     }
 
     @ViewBuilder

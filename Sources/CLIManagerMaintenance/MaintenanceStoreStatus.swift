@@ -36,7 +36,8 @@ public enum MaintenanceStoreStatus {
             return """
             Maintenance Store は App Group「\(MaintenanceStorePaths.appGroupIdentifier)」を使っていません（フォールバック先に読み書きしています）。
             現在の Store: \(storePath)
-            Apple Developer で App Group を作成し com.s2j.CozyBrew / com.s2j.CLIManager の両方に付与したうえで、両アプリを再ビルド・再インストールしてください。
+            Apple Developer で App Group を作成し com.s2j.CozyBrew / com.s2j.CLIManager の両方に付与したうえで、
+            S2J Cozy Brew と S2J CLI Manager を再ビルド・再インストールしてください。
             """
         case .environmentOverride:
             return "Maintenance Store: 環境変数 S2J_MAINTENANCE_STORE_ROOT が有効です（開発用オーバーライド）。"
@@ -57,7 +58,7 @@ public enum MaintenanceStoreStatus {
             return """
             Store: \(storePath)
             ⚠ App Group「\(MaintenanceStorePaths.appGroupIdentifier)」は未使用です。
-            CozyBrew と CLI Manager の Entitlements と Developer 登録を確認してください。
+            S2J Cozy Brew と S2J CLI Manager の Entitlements と Developer 登録を確認してください。
             """
         }
     }

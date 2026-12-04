@@ -21,7 +21,7 @@
 ## 非目的 `{@status:s-h003}`
 
 * `global-npm` / `global-composer` の CLUI 契約定義 (各 setup リポジトリ `docs/`)。
-* Store 契約 ( [maintenance-sharing-spec.md](https://github.com/stein2nd/s2j-maintenance-store/blob/main/docs/maintenance-sharing-spec.md) )。brew 実行・三軸 merge は CozyBrew 本体。
+* Store 契約 ([maintenance-sharing-spec.md](https://github.com/stein2nd/s2j-maintenance-store/blob/main/docs/maintenance-sharing-spec.md))。brew 実行・三軸 merge は CozyBrew 本体。
 
 ## 正本との関係 `{@status:s-h004}`
 

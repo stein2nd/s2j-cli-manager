@@ -39,6 +39,11 @@ public enum CLIManagerL10n: Sendable {
 
     // MARK: - App shell
 
+    /// メインウィンドウ・About の正式名称
+    public static var navigationTitle: String {
+        tr("app.navigation_title")
+    }
+
     public static var tabDashboard: String {
         tr("app.tab.dashboard")
     }
@@ -125,6 +130,22 @@ public enum CLIManagerL10n: Sendable {
 
     public static var openCozyBrewSecurity: String {
         tr("action.open_cozy_brew_security")
+    }
+
+    public static var cozyBrewMissingTitle: String {
+        tr("cozy_brew.missing.title")
+    }
+
+    public static var cozyBrewMissingMessage: String {
+        tr("cozy_brew.missing.message")
+    }
+
+    public static var cozyBrewMissingOpenGuide: String {
+        tr("cozy_brew.missing.open_guide")
+    }
+
+    public static var cozyBrewMissingDismiss: String {
+        tr("cozy_brew.missing.dismiss")
     }
 
     public static var refresh: String {

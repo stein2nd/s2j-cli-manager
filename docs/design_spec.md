@@ -10,15 +10,16 @@
 | --- | --- | --- |
 | メタファ | 温かい飲み物、「cozy」 | **ツールチェーン・横断管理** |
 | 主色の印象 | Warm beige / Deep brown | 共通 SPEC の中立 UI 色を優先。アクセントでエコシステム色を **控えめ** に (npm: 赤系、Composer: 橙系はバッジのみ) |
-| アイコン | カップ | **未確定** — About と Dock で一貫するセットを P0で定義 |
+| アイコン | カップ | **ハブ + ノード** (ダーク地) — `CLIManagerApp/Assets.xcassets/AppIcon.appiconset` |
 
 ---
 
-## 2. アプリケーションアイコン `{@design_spec:s2}`
+## 2. 正式名称とアイコン `{@design_spec:s2}`
 
-* 1024×1024px ソースを `CLIManagerApp/Assets.xcassets` に配置 (P0)。
-* CozyBrew と **形状を混同しない** (同一カップモチーフの流用はしない)。
-* About は [S2J About Window](https://github.com/stein2nd/s2j-about-window) `AboutView` + バンドル `AppIcon`。
+* **UI、メニュー:** **S2J CLI Manager** (`CFBundleDisplayName`、`Localizable.strings` の `app.navigation_title` / `app.menu.about`、About の `appName`)。
+* `CLIManagerApp/Assets.xcassets` の `AppIcon.appiconset` で管理 (実装済み)。マスタは `CLIManagerApp/Resources/AppIcon-source.png` (1024×1024)。
+* モチーフ: 中央ハブと周囲ノード (CLI 横断管理)。CozyBrew と **形状を混同しない** (同一カップモチーフの流用はしない)。
+* About は [S2J About Window](https://github.com/stein2nd/s2j-about-window) `AboutView` + バンドル `AppIcon` (`NSApplication.shared.applicationIconImage`)。
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "name": "s2j-cli-manager",
-  "version": "0.1.0",
-  "buildNumber": 1,
+  "version": "0.1.1",
+  "buildNumber": 2,
   "description": "A macOS GUI for managing, updating, and auditing CLI development tools across multiple ecosystems.",
   "type": "module",
   "author": "Koutarou ISHIKAWA",

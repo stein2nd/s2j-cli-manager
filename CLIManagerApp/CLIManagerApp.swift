@@ -42,7 +42,7 @@ struct CLIManagerApp: App {
 
     /// メインウィンドウ・ルートナビ・About 用シーン構成。
     var body: some Scene {
-        Window("S2J CLI Manager", id: "main-window") {
+        Window(CLIManagerL10n.navigationTitle, id: "main-window") {
             RootShellView(model: model)
                 .frame(minWidth: 900, minHeight: 640)
         }
@@ -59,6 +59,7 @@ struct CLIManagerApp: App {
 
         Window("About", id: "about-cli-manager") {
             CLIManagerAboutView(
+                appName: CLIManagerL10n.navigationTitle,
                 markdown: CLIManagerAbout.markdown,
                 licenseResourceName: CLIManagerAbout.licenseResourceName,
                 acknowledgementsResourceName: CLIManagerAbout.acknowledgementsResourceName,

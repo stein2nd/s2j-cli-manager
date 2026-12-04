@@ -1,6 +1,6 @@
 # S2J CLI Manager — Global Composer Adapter — 実装メモ
 
-> **CLI 正本:** [global-composer-setup](https://github.com/stein2nd/global-composer-setup) (`global-composer`)。仕様は `docs/` ( [specs.md](https://github.com/stein2nd/global-composer-setup/blob/main/docs/specs.md) 入口)。  
+> **CLI 正本:** [global-composer-setup](https://github.com/stein2nd/global-composer-setup) (`global-composer`)。仕様は `docs/` ([specs.md](https://github.com/stein2nd/global-composer-setup/blob/main/docs/specs.md) 入口)。  
 > **姉妹:** [global-npm-setup](https://github.com/stein2nd/global-npm-setup) と **同型サブコマンド** (check / update / install / sync / add / list)。  
 > **Store / merge:** [maintenance-store-npm-composer-decision.md](maintenance-store-npm-composer-decision.md)、[TERMS.md](TERMS.md)。
 

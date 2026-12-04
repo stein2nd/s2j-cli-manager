@@ -2,6 +2,25 @@
 
 ## unreleased
 
+## v0.1.1: 2026-12-04
+
+### Added
+
+* App: `CLIManagerApp/Assets.xcassets/AppIcon.appiconset` (マスタ `Resources/AppIcon-source.png`)。
+* UI: S2J Cozy Brew 未検出時のアラート (本文 L10n、**インストール手順を開く** → [s2j-cozy-brew#installation](https://github.com/stein2nd/s2j-cozy-brew#installation))。
+* Tests: `CozyBrewLinkingTests` (インストールパス優先順・未インストール時の起動失敗)。
+* Docs: ルート [README.md](README.md) を現行機能・[S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) との役割分担に合わせて整備。
+
+### Changed
+
+* **ブランディング:** UI 正式名称を **S2J CLI Manager** に統一 (`CFBundleDisplayName`、`app.navigation_title`、メインウィンドウ、About、メニュー、ダッシュボード/Maintenance 文言)。[`docs/design_spec.md`](docs/design_spec.md) §2。
+* **Cozy Brew 連携:** `CozyBrewLinking` — `com.s2j.CozyBrew` の Bundle ID 解決、`/Applications/S2J Cozy Brew.app` (旧 `CozyBrew.app` フォールバック)。未検出時は起動せず `AppModel` がアラート表示。
+* 品質: `verify-single-instance-policy.sh` を `CLIManagerL10n.navigationTitle` に追随。`verify-maintenance-app-group.sh` の .app 検索に `S2J Cozy Brew.app` を追加。
+
+### Fixed
+
+* ビルド: `scripts/install-applications.sh` ほかシェルスクリプトに実行権限がなく `npm run install:applications:*` が失敗する問題。
+
 ## v0.1.0: 2026-12-04
 
 ### Added

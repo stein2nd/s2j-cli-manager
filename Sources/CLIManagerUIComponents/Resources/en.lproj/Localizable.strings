@@ -1,4 +1,5 @@
 /* App */
+"app.navigation_title" = "S2J CLI Manager";
 "app.tab.dashboard" = "Dashboard";
 "app.tab.top" = "TOP";
 "app.tab.homebrew" = "Homebrew";
@@ -17,8 +18,8 @@
 "dashboard.section.maintenance_store" = "Maintenance Store";
 "dashboard.section.daily_maintenance" = "Daily maintenance (recommended order — non-blocking)";
 "dashboard.tour_refresh" = "Refresh brew → npm → Composer in order";
-"dashboard.brew_delegation" = "Homebrew (brew) runs, upgrades, and security details are handled by S2J CozyBrew.";
-"dashboard.app_scope" = "This app reads the Maintenance Store and manages npm / Composer globals.";
+"dashboard.brew_delegation" = "Homebrew (brew) runs, upgrades, and security details are handled by S2J Cozy Brew.";
+"dashboard.app_scope" = "S2J CLI Manager reads the Maintenance Store and manages npm / Composer globals.";
 "dashboard.section.ecosystems" = "Ecosystems";
 "badge.provisional" = "provisional";
 "badge.new" = "New";
@@ -27,8 +28,12 @@
 "dashboard.unavailable.not_fetched" = "Not fetched — Refresh";
 
 /* Actions */
-"action.open_cozy_brew" = "Open S2J CozyBrew";
+"action.open_cozy_brew" = "Open S2J Cozy Brew";
 "action.open_cozy_brew_security" = "Security details";
+"cozy_brew.missing.title" = "S2J Cozy Brew Not Found";
+"cozy_brew.missing.message" = "Install S2J Cozy Brew to /Applications/S2J Cozy Brew.app (for example run npm run install:applications:build in the s2j-cozy-brew repository). Homebrew operations are not performed in S2J CLI Manager.";
+"cozy_brew.missing.open_guide" = "Open installation guide";
+"cozy_brew.missing.dismiss" = "OK";
 "action.refresh" = "Refresh";
 "action.upgrade" = "Upgrade";
 "action.uninstall" = "Uninstall";
@@ -42,7 +47,7 @@
 "common.em_dash" = "—";
 
 /* Banners */
-"banner.runtime_outdated" = "Outdated runtime formulae: %@ — check CozyBrew";
+"banner.runtime_outdated" = "Outdated runtime formulae: %@ — check S2J Cozy Brew";
 
 /* Workspace */
 "workspace.setup_tool" = "Setup tool";
@@ -66,8 +71,8 @@
 "workspace.security_empty" = "Security — audit JSON will appear here.";
 "workspace.audit_json_group" = "audit JSON";
 "workspace.warnings_empty" = "No warnings.";
-"workspace.warnings_check_cozy_brew" = "Check runtime (Homebrew) updates in CozyBrew.";
-"workspace.warnings.runtime_count" = "Runtime warnings: %d — Homebrew formulae (see CozyBrew).";
+"workspace.warnings_check_cozy_brew" = "Check runtime (Homebrew) updates in S2J Cozy Brew.";
+"workspace.warnings.runtime_count" = "Runtime warnings: %d — Homebrew formulae (see S2J Cozy Brew).";
 "workspace.global_npm_path" = "global-npm: %@";
 "workspace.global_npm_setup_dir" = "GLOBAL_NPM_SETUP_DIR: %@";
 "workspace.global_npm_setup_dir.help" = "Directory for global-npm-setup manifest (package.json, etc.)";
@@ -95,14 +100,14 @@
 "history.kind.uninstall" = "Uninstall";
 
 /* Maintenance store */
-"maintenance.banner.fallback" = "Maintenance Store is not using App Group \"%1$@\" (reading and writing to the fallback path).\nCurrent store: %2$@\nCreate the App Group in Apple Developer, enable it for com.s2j.CozyBrew and com.s2j.CLIManager, then rebuild and reinstall both apps.";
+"maintenance.banner.fallback" = "Maintenance Store is not using App Group \"%1$@\" (reading and writing to the fallback path).\nCurrent store: %2$@\nCreate the App Group in Apple Developer, enable it for com.s2j.CozyBrew and com.s2j.CLIManager, then rebuild and reinstall S2J Cozy Brew and S2J CLI Manager.";
 "maintenance.banner.env_override" = "Maintenance Store: S2J_MAINTENANCE_STORE_ROOT override is active (development).";
 "maintenance.context.app_group" = "Store: %1$@\n(App Group \"%2$@\")";
-"maintenance.context.non_app_group" = "Store: %1$@\n⚠ App Group \"%2$@\" is not in use. Check Entitlements and Developer registration for CozyBrew and CLI Manager.";
+"maintenance.context.non_app_group" = "Store: %1$@\n⚠ App Group \"%2$@\" is not in use. Check Entitlements and Developer registration for S2J Cozy Brew and S2J CLI Manager.";
 "maintenance.failure.recreate_hint" = "An empty snapshot is created on first run, then merged.";
 
-"homebrew.tab.title" = "Homebrew is managed by S2J CozyBrew";
-"homebrew.tab.body" = "This app does not include a brew workspace. Select this tab to launch CozyBrew, or use TOP for a cross-ecosystem dashboard.";
+"homebrew.tab.title" = "Homebrew is managed by S2J Cozy Brew";
+"homebrew.tab.body" = "S2J CLI Manager does not include a brew workspace. Select this tab to launch S2J Cozy Brew, or use TOP for a cross-ecosystem dashboard.";
 
 "env.detection" = "Detection";
 "env.version" = "Version";

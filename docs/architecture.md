@@ -93,11 +93,13 @@
 │├─ CLIManagerApp.swift
 │├─ CLIManagerAbout.swift
 │├─ Info.plist
-│└┬─ Resources/
+│├┬─ Resources/
+│　├─ AppIcon-source.png  # AppIcon マスター (1024×1024)
 │　├─ ACKNOWLEDGEMENTS.md
 │　└─ LICENSE.txt
-│└┬─ Assets.xcassets/  # アプリケーション・リソース
-│　├┬─ AppIcon.appiconset/
+│└┬─ Assets.xcassets/
+│　├┬─ AppIcon.appiconset/  # Dock / About
+│　│├─ icon-{16,32,…,1024}.png
 │　│└─ Contents.json
 │　└─ Contents.json
 ├┬─ Sources/  # Swift Package ソースコード

@@ -1,4 +1,5 @@
 /* App */
+"app.navigation_title" = "S2J CLI Manager";
 "app.tab.dashboard" = "ダッシュボード";
 "app.tab.top" = "TOP";
 "app.tab.homebrew" = "Homebrew";
@@ -17,8 +18,8 @@
 "dashboard.section.maintenance_store" = "Maintenance Store";
 "dashboard.section.daily_maintenance" = "毎日メンテナンス (推奨順 — ブロックしない)";
 "dashboard.tour_refresh" = "brew → npm → Composer を順に Refresh";
-"dashboard.brew_delegation" = "Homebrew (brew) の実行・アップグレード・セキュリティ 詳細は S2J CozyBrew が担当します。";
-"dashboard.app_scope" = "本アプリは Maintenance Store 読取と npm / Composer global 用です。";
+"dashboard.brew_delegation" = "Homebrew (brew) の実行・アップグレード・セキュリティ 詳細は S2J Cozy Brew が担当します。";
+"dashboard.app_scope" = "S2J CLI Manager は Maintenance Store 読取と npm / Composer global 用です。";
 "dashboard.section.ecosystems" = "エコシステム";
 "badge.provisional" = "provisional";
 "badge.new" = "新規";
@@ -27,8 +28,12 @@
 "dashboard.unavailable.not_fetched" = "未取得 — Refresh";
 
 /* Actions */
-"action.open_cozy_brew" = "S2J CozyBrew を開く";
+"action.open_cozy_brew" = "S2J Cozy Brew を開く";
 "action.open_cozy_brew_security" = "セキュリティ 詳細";
+"cozy_brew.missing.title" = "S2J Cozy Brew が見つかりません";
+"cozy_brew.missing.message" = "Homebrew の操作は S2J CLI Manager では行いません。s2j-cozy-brew リポジトリで npm run install:applications:build などを実行し、/Applications/S2J Cozy Brew.app にインストールしてください。";
+"cozy_brew.missing.open_guide" = "インストール手順を開く";
+"cozy_brew.missing.dismiss" = "OK";
 "action.refresh" = "Refresh";
 "action.upgrade" = "アップグレード";
 "action.uninstall" = "アンインストール";
@@ -42,7 +47,7 @@
 "common.em_dash" = "—";
 
 /* Banners */
-"banner.runtime_outdated" = "ランタイム formula が古い: %@ — CozyBrew を確認";
+"banner.runtime_outdated" = "ランタイム formula が古い: %@ — S2J Cozy Brew を確認";
 
 /* Workspace */
 "workspace.setup_tool" = "セットアップツール";
@@ -66,8 +71,8 @@
 "workspace.security_empty" = "セキュリティ セクション — audit JSON を表示します。";
 "workspace.audit_json_group" = "audit JSON";
 "workspace.warnings_empty" = "警告はありません。";
-"workspace.warnings_check_cozy_brew" = "ランタイム (Homebrew) の更新を CozyBrew で確認してください。";
-"workspace.warnings.runtime_count" = "ランタイム警告: %d 件 (Homebrew formula — CozyBrew を参照)";
+"workspace.warnings_check_cozy_brew" = "ランタイム (Homebrew) の更新を S2J Cozy Brew で確認してください。";
+"workspace.warnings.runtime_count" = "ランタイム警告: %d 件 (Homebrew formula — S2J Cozy Brew を参照)";
 "workspace.global_npm_path" = "global-npm: %@";
 "workspace.global_npm_setup_dir" = "GLOBAL_NPM_SETUP_DIR: %@";
 "workspace.global_npm_setup_dir.help" = "global-npm-setup のマニフェスト (package.json 等) のディレクトリ";
@@ -95,14 +100,14 @@
 "history.kind.uninstall" = "アンインストール";
 
 /* Maintenance store */
-"maintenance.banner.fallback" = "Maintenance Store は App Group「%1$@」を使っていません（フォールバック先に読み書きしています）。\n現在の Store: %2$@\nApple Developer で App Group を作成し com.s2j.CozyBrew / com.s2j.CLIManager の両方に付与したうえで、両アプリを再ビルド・再インストールしてください。";
+"maintenance.banner.fallback" = "Maintenance Store は App Group「%1$@」を使っていません（フォールバック先に読み書きしています）。\n現在の Store: %2$@\nApple Developer で App Group を作成し com.s2j.CozyBrew / com.s2j.CLIManager の両方に付与したうえで、S2J Cozy Brew と S2J CLI Manager を再ビルド・再インストールしてください。";
 "maintenance.banner.env_override" = "Maintenance Store: 環境変数 S2J_MAINTENANCE_STORE_ROOT が有効です（開発用オーバーライド）。";
 "maintenance.context.app_group" = "Store: %1$@\n(App Group「%2$@」)";
-"maintenance.context.non_app_group" = "Store: %1$@\n⚠ App Group「%2$@」は未使用です。CozyBrew と CLI Manager の Entitlements と Developer 登録を確認してください。";
+"maintenance.context.non_app_group" = "Store: %1$@\n⚠ App Group「%2$@」は未使用です。S2J Cozy Brew と S2J CLI Manager の Entitlements と Developer 登録を確認してください。";
 "maintenance.failure.recreate_hint" = "初回は空のスナップショットを作成してから merge します。";
 
-"homebrew.tab.title" = "Homebrew は S2J CozyBrew が正本です";
-"homebrew.tab.body" = "本アプリに brew ワークスペースはありません。このタブで Cozy Brew を起動するか、TOP で横断ダッシュボードを表示してください。";
+"homebrew.tab.title" = "Homebrew は S2J Cozy Brew が正本です";
+"homebrew.tab.body" = "S2J CLI Manager に brew ワークスペースはありません。このタブで S2J Cozy Brew を起動するか、TOP で横断ダッシュボードを表示してください。";
 
 "env.detection" = "検出";
 "env.version" = "バージョン";

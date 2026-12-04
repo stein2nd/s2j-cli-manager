@@ -48,6 +48,8 @@ public final class AppModel {
 
     /// バックグラウンド処理実行中かどうか。
     public var isBusy = false
+    /// S2J Cozy Brew が見つからず起動できなかったときに表示するアラート。
+    public var showsCozyBrewMissingAlert = false
     /// ワークスペースで選択中のエコシステム。
     public var selectedEcosystem: Ecosystem = .npm
     /// Homebrew ランタイムの更新が必要な場合のバナー文言。
@@ -405,9 +407,18 @@ public final class AppModel {
         CozyBrewLinking.openSecurity()
     }
 
-    /// CozyBrew アプリを開く。
+    /// S2J Cozy Brew を開く。未インストール時は `showsCozyBrewMissingAlert` を立てる。
     public func openCozyBrewApp() {
-        CozyBrewLinking.openCozyBrewApp()
+        if CozyBrewLinking.openCozyBrewApp() {
+            showsCozyBrewMissingAlert = false
+        } else {
+            showsCozyBrewMissingAlert = true
+        }
+    }
+
+    /// S2J Cozy Brew の GitHub インストール手順を開く。
+    public func openCozyBrewInstallGuide() {
+        CozyBrewLinking.openInstallGuide()
     }
 
     /// Catalog セクション選択時の遅延処理。

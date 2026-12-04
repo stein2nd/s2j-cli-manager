@@ -5,7 +5,7 @@
 ## 読む順番 (実装前) `{@readme:s-h001}`
 
 0. [status.md](status.md) — **実装状況・完了条件** (`{@status:s-features}` / `{@status:s100}`)
-1. [specs.md](specs.md) — **仕様索引** · [SPEC.md](SPEC.md) — 包括仕様
+1. [specs.md](specs.md) — **仕様索引**、[SPEC.md](SPEC.md) — 包括仕様
 2. [TERMS.md](TERMS.md) — 用語・表記
 3. [workspace_shell_spec.md](workspace_shell_spec.md) — ルート・ナビゲーション、シェル、プロトコル指向 UI
 4. [maintenance-store-npm-composer-decision.md](maintenance-store-npm-composer-decision.md) — Store / merge / UX 決定

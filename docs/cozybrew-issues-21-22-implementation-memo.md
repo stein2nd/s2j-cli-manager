@@ -97,7 +97,7 @@ CLI Manager (未実装):
 
 | UI | CLI | 意味 |
 | --- | --- | --- |
-| **Warnings** | `brew doctor` | 環境・設定 ( **brew 行のみ** ) |
+| **Warnings** | `brew doctor` | 環境・設定 (**brew 行のみ**) |
 | **Security** | `brew vulns` | インストール済み **Formula** の OSV (**Cask 非対象**) |
 
 ### 3.2. ライフサイクル (CozyBrew 実装) `{@cozybrew-issues-21-22-implementation-memo:s3-2}`

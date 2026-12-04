@@ -85,6 +85,7 @@ for candidate in \
   "${HOME}/Library/Developer/Xcode/DerivedData"/*/Build/Products/Release/CLIManagerApp.app \
   "$REPO_ROOT/build/DerivedData"/Build/Products/Release/CLIManagerApp.app \
   "/Applications/S2J CLI Manager.app" \
+  "/Applications/S2J Cozy Brew.app" \
   "/Applications/CozyBrew.app"
 do
   for app in $candidate; do

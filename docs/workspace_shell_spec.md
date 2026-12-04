@@ -216,7 +216,7 @@ v1実装は **C または B** を選択可能。いずれも **レジストリ A
 
 | 項目 | 仕様 |
 | --- | --- |
-| 操作 | **S2J CozyBrew.app** を起動 (`CozyBrewLinking.openCozyBrewApp()`)。未インストール時は `/Applications` 案内 |
+| 操作 | **S2J Cozy Brew.app** を起動 (`CozyBrewLinking.openCozyBrewApp()` — Bundle ID または `/Applications/S2J Cozy Brew.app`、旧名 `CozyBrew.app` フォールバック)。未検出時はアラート → [インストール手順](https://github.com/stein2nd/s2j-cozy-brew#installation) |
 | 非目標 | brew ワークスペース、サイドバー、`mergeBrewAxis` を CLI Manager 内に再現しない |
 | 併用 | TOP ダッシュボードは `slices.brew` を **読取のみ** 表示。Security 行タップでも URL / 起動可 (既存 P5) |
 

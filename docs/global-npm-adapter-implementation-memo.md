@@ -1,6 +1,6 @@
 # S2J CLI Manager — Global npm Adapter — 実装メモ
 
-> **CLI 正本:** [global-npm-setup](https://github.com/stein2nd/global-npm-setup) (`global-npm`)。仕様は `docs/` ( [specs.md](https://github.com/stein2nd/global-npm-setup/blob/main/docs/specs.md) 入口)。  
+> **CLI 正本:** [global-npm-setup](https://github.com/stein2nd/global-npm-setup) (`global-npm`)。仕様は `docs/` ([specs.md](https://github.com/stein2nd/global-npm-setup/blob/main/docs/specs.md) 入口)。  
 > **方針:** マニフェストマージ、ncu 引数は **再実装しない**。GUI はサブコマンド呼び出しと出力解釈に専念。  
 > **Store / merge:** [maintenance-store-npm-composer-decision.md](maintenance-store-npm-composer-decision.md)、[TERMS.md](TERMS.md)。
 
@@ -117,7 +117,7 @@ v1は CozyBrew v1.1.0互換: JSON は `BrewMaintenanceSlice` 形だが **意味�
 | UI 要素 | Adapter データ |
 | --- | --- |
 | npm 行、Outdated | `slices.npm` counts + `delta` |
-| npm 行、**Security** | audit 軸 counts ( **Warnings は brew 専用**。[TERMS.md](TERMS.md)) |
+| npm 行、**Security** | audit 軸 counts (**Warnings は brew 専用**。[TERMS.md](TERMS.md)) |
 | Installed / Outdated タブ | `list` + `check` 合成表示 |
 | Outdated 行 Upgrade | `global-npm upgrade [--to wanted]` |
 | Uninstall | `global-npm remove` |

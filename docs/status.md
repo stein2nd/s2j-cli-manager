@@ -2,8 +2,8 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-12-03 (P6実装) |
-| アプリケーション版 (正本) | `package.json` → **0.0.1** (build **1**) |
+| 最終更新 | 2026-12-05 (focus / spec 同期) |
+| アプリケーション版 (正本) | `package.json` → **0.1.2** (build **2**) |
 | 前提 (CozyBrew) | [S2J CozyBrew `docs/status.md`](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/status.md) — Maintenance Store `#21` / `#22` は CozyBrew v1.1.0で提供済み |
 
 ---
@@ -56,7 +56,7 @@
 | P5: provisional と CozyBrew URL | 完了 | 100 | [§P5](#status-p5) (3/3) |
 | P6: ワークスペース・シェル | 完了 | 100 | [§P6](#status-p6) (10/10) |
 
-**現状:** macOS アプリケーション (SPM + XcodeGen)、`S2JMaintenanceStore` ([s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) `v0.0.1` revision ピン)、npm / Composer Adapter、**RootShellView** (TOP / Homebrew / npm / Composer)、**MainWorkspaceShell** + `EcosystemWorkspaceProviding`、Environment / Catalog ペインまで実装。Catalog ページバー折り返し・サイドバー Packages バッジ (ページ合計 + コンパクト表記) は Cozy Brew と同型。単一インスタンスは [COMMON_SPEC §2–3](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md)。`swift test` / `lint:swift` 緑 (ローカル2026-12-04)。
+**現状:** macOS アプリケーション (SPM + XcodeGen)、`S2JMaintenanceStore` ([s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) revision ピン)、npm / Composer Adapter、**RootShellView** + **MainWorkspaceShell**、Environment / Catalog、Cozy Brew 連携・アイコン・ローカル `CLIManagerUITests`。Must **76/76** 完了。次フォーカスは [issue #1](https://github.com/stein2nd/s2j-cli-manager/issues/1) (Homebrew staleness)。`swift test` / `lint:swift` 緑 (CI 含む)。
 
 **チェックリスト合計 (上表):** Must 項目 **76/76** 完了。
 
@@ -185,17 +185,29 @@
 
 ## 進行中の focus (短期) `{@status:s-focus}`
 
+**P0– P6 (Must) は完了** (チェックリスト **76/76**、Release **v0.1.2**)。以下は次に手を入れる候補と直近マイルストーンです。Backlog の正本は [spec.md §12](spec.md) (`{@spec:s12}`) と双方向に同期します。
+
+### 次フェーズ (優先)
+
 | # | initiative | 状態 |
 | --- | --- | --- |
-| 1 | `docs/` 設計メモの整合 (decision / TERMS) | 完了 |
-| 2 | **本 `status.md` と見出しタグ** | 完了 |
-| 3 | **P0– P5** — アプリケーション本体 v1骨子 | 完了 |
-| 3b | **P6** — ワークスペース・シェル (D1– D4) | 完了 |
-| 4 | `docs/spec.md` 骨子昇格 | 完了 |
-| 5 | Adapter パース精度、E2E、配布 | 次フェーズ |
-| 6 | 外部 CLUI: npm v2.4.0 / Composer v1.2.0追随済み ([#13](https://github.com/stein2nd/global-npm-setup/issues/13) / [#7](https://github.com/stein2nd/global-composer-setup/issues/7)) | [§外部 CLUI Issue](#external-clui-issues) |
-| 7 | UX: History 検索、Cozy Brew 完全 parity (任意) | [ux_flows_spec.md §8](ux_flows_spec.md) |
-| 8 | **ワークスペース・シェル** — ルートタブ、`EcosystemWorkspaceProviding`、Catalog、Environment | [workspace_shell_spec.md §9](workspace_shell_spec.md) |
+| 1 | **Homebrew 行 staleness** — `freshness.*` / `generatedAt`、provisional 表示・閾値・ダッシュボードテスト | [issue #1](https://github.com/stein2nd/s2j-cli-manager/issues/1) (OPEN) |
+| 2 | **配布・品質** — Release 運用、Adapter パース精度、E2E (任意) | 継続 |
+| 3 | **UX (任意)** — History 検索、Cozy Brew との完全 parity | [ux_flows_spec.md §8](ux_flows_spec.md) |
+| 4 | Store **中期** — `NpmMaintenanceSlice` / 軸 merge API (CozyBrew 先行) | [decision §5](maintenance-store-npm-composer-decision.md) |
+| 5 | **XCUITest と CI** — `CLIManagerUITests` はローカルのみ。CI 組込みは未決 | Cozy Brew [testing_spec](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/testing_spec.md) 同型 |
+
+### 完了済み (直近マイルストーン)
+
+| # | initiative | 状態 |
+| --- | --- | --- |
+| — | **P0– P5** — Store、ダッシュボード、Adapter、GUI、user-state、provisional / URL | 完了 |
+| — | **P6** — ワークスペース・シェル (D1– D4、[workspace_shell_spec.md §9](workspace_shell_spec.md)) | 完了 |
+| — | **v0.1.x** — L10n / シェル (0.1.0)、ブランディング、Icon、CozyBrew 連携 (0.1.1)、UITests、`project.yml`、Ack 同期 (0.1.2) | [GitHub Releases](https://github.com/stein2nd/s2j-cli-manager/releases) |
+| — | **外部 CLUI** — npm v2.4.0+ / Composer v1.2.0+ ([#13](https://github.com/stein2nd/global-npm-setup/issues/13) / [#7](https://github.com/stein2nd/global-composer-setup/issues/7)) | [§外部 CLUI Issue](#external-clui-issues) |
+| — | SPM pin、`swift-deps.sh`、`release:*`、CI の3本 (`docs-lint` / `swift-quality` / `swift-test`) | [dependency_updates.md](dependency_updates.md) |
+| — | `docs/spec.md` §9 / §11 / §12、本 `status.md` focus 更新 | 2026-12-05 |
+| — | `docs/` 設計メモ整合 (decision / TERMS / 横断 [WORKSPACE_SHELL](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/WORKSPACE_SHELL.md) 等) | 完了 |
 
 ## 外部 CLUI 連携 Issue `{@status:s-clui-issue}`
 

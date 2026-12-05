@@ -4,6 +4,8 @@
 
 ## v0.1.2: 2026-12-05
 
+* **リリース:** `release:build-distribution` / `release:package-zip` / `release:upload-github-asset` — タグ付き GitHub Release に配布 zip (`S2J-CLI-Manager-<version>-macOS.zip`) を添付する手順を [dependency_updates.md](docs/dependency_updates.md) に明記
+
 ### Added
 
 * Tests: `CLIManagerUITests` — macOS XCUITest 起動・メインウィンドウスモーク (`TEST_TARGET_NAME: CLIManagerApp`、Scheme `CLIManagerApp` の Test に登録。CI 未組込み、Cozy Brew 同型)。

@@ -216,7 +216,7 @@ v1は、汎用 `PackageManager` プロトコルは **導入しません** ([cli-
 
 * **ルート・ナビゲーション + シェル:** [workspace_shell_spec.md](workspace_shell_spec.md) — TOP / Homebrew / npm / Composer、固定手順 §4。
 * **ダッシュボード:** `DashboardView` — TOP タブ相当、エコシステム別行。
-* **ワークスペース:** `MainWorkspaceShell` + `EcosystemWorkspaceProviding` (`WorkspaceSharedUI` / `WorkspacePanes`)。旧 `WorkspaceView` は TOP 経路を除きシェルへ移行済み。
+* **ワークスペース:** `MainWorkspaceShell` + `EcosystemWorkspaceProviding` (`WorkspaceSharedUI` / `WorkspacePanes`)。旧 `WorkspaceView` は TOP 経路を除きシェルに移行済み。
 * **サイドバー:** `CLIManagerSourceListAdapter` / `S2J Source List` (CozyBrew 同型)。
 * Pane 詳細: [ux_flows_spec.md](ux_flows_spec.md)、逆輸入コンポーネント表 §2。
 

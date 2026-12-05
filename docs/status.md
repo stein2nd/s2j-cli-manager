@@ -107,6 +107,7 @@
 * [x] `xcodegen generate` + `CLIManagerApp` スキームで起動
 * [x] `npm run version:sync` → `Info.plist` / `MARKETING_VERSION`
 * [x] Acknowledgements (`ack:doctor` / `ack:generate`) — [ack.config.json](../ack.config.json)
+* [x] GitHub Release 配布 zip — `release:upload-github-asset` ([dependency_updates.md](dependency_updates.md))
 
 ### P0: Maintenance 読取・ダッシュボード (Homebrew 行) `{@status:s-p0-maintenance-homebrew}`
 

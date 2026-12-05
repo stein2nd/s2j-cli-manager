@@ -198,6 +198,8 @@ npm run lint:docs
 npm run verify:maintenance-app-group   # 署名済みビルドで Store パス確認
 ```
 
+配布リリースは [docs/dependency_updates.md](docs/dependency_updates.md) のチェックリストに従い、`release:build-distribution` → タグ・`gh release create` → **`npm run release:upload-github-asset`** で `S2J-CLI-Manager-<version>-macOS.zip` を GitHub Release に添付します。
+
 ## Usage
 
 ### First launch
@@ -224,7 +226,7 @@ npm run verify:maintenance-app-group   # 署名済みビルドで Store パス�
 1. Cozy Brew で Outdated / Warnings / **Security** (`brew vulns`) を Refresh → `slices.brew` が更新されます。
 2. CLI Manager の TOP で Homebrew 行を確認 (件数は Cozy Brew 由来の **canonical**)。
 3. npm / Composer 行は CLI Manager の Refresh で `slices.npm` / `slices.composer` を更新。
-4. Homebrew の脆弱性詳細はダッシュボードまたは **Homebrew** タブから Cozy Brew (必要なら `open/security` URL) へ。
+4. Homebrew の脆弱性詳細はダッシュボードまたは **Homebrew** タブから Cozy Brew (必要なら `open/security` URL) に。
 
 ## Swift Package
 

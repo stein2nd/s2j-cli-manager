@@ -26,8 +26,15 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 | `npm run version:check` | 上記が同期済みか確認 (CI: `swift-quality.yml`) |
 | `npm run version:bump-build` | `buildNumber` を +1してから `version:sync` 相当 |
 | `npm run ack:doctor` / `ack:generate` | `@s2j/acknowledgements` |
-
-**未整備 (CozyBrew 同型を P0で導入予定):** `swift:ncu` / `swift:install` / `release:*` / `test:local:macOS`。現状 SPM 手順は本章 §「SPM (手動)」を参照してください。
+| `npm run release:after-spm-update` | SPM 更新後: `swift:ncu` → `xcode:generate` → `lint:build` |
+| `npm run release:before-release-build` | Xcode **Release Build** の直前 |
+| `npm run release:after-release-build` | Release ビルド後: `ack:doctor` → `ack:generate` |
+| `npm run release:build-distribution` | 配布一式: `build:release` → `ack:doctor` → `ack:generate` |
+| `npm run release:before-tag-push` | `git tag` / GitHub Release の直前 |
+| `npm run release:package-zip` | `build/DerivedData` の Release `.app` を `S2J-CLI-Manager-<version>-macOS.zip` に zip 化 |
+| `npm run release:upload-github-asset` | 上記 zip を **同バージョン**の GitHub Release に添付 (`gh release upload`) |
+| `npm run build:release` | Release を `build/DerivedData` にビルドのみ |
+| `npm run swift:ncu` / `swift:install` | SPM pin 確認・`Package.resolved` 更新 ([scripts/swift-deps.sh](../scripts/swift-deps.sh)) |
 
 ---
 
@@ -41,14 +48,16 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 
 `npm run version:sync` は [scripts/sync-app-version.mjs](../scripts/sync-app-version.mjs) が実行します。**SPM (Maintenance Store):** [Package.swift](../Package.swift) / [project.yml](../project.yml) で `s2j-maintenance-store` を revision `ee037e154dc7f3733dd8fbc106b1f76b5217f6a1` (`v0.0.1`) にピン。ロックは [Package.resolved](../Package.resolved)。
 
-**リリースチェックリスト (配布用・案)**
+**リリースチェックリスト (配布用)**
 
-1. 依存: npm は `ncu` / `ncu -u` → `npm install`。SPM は §「SPM (手動)」
+1. 依存: npm は `ncu` / `ncu -u` → `npm install`。SPM は `swift:ncu` → `swift:ncu:update` → `swift:install` → **`npm run release:after-spm-update`**
 2. バージョン: `package.json` の `version` / `buildNumber` を更新 (`version:bump-build` 可)
 3. 同期: `npm run version:sync`
-4. 品質: `npm run lint:docs`、`npm run lint:swift` (ソース追加後)
-5. ビルド: `npm run lint:build`、必要なら `ack:generate`
-6. 公開前: `CHANGELOG.md` 追記 → commit → `git tag v*`
+4. 品質: `npm run lint:docs`、`npm run lint:swift`
+5. 配布ビルド: **`npm run release:before-release-build`** のあと **`npm run release:build-distribution`** (または `build:release` → **`npm run release:after-release-build`**)
+6. `ACKNOWLEDGEMENTS.md` が変わったらコミットに含める → Run でスモーク
+7. 公開前: CHANGELOG 追記 → commit → **`npm run release:before-tag-push`** → `git push` → `git tag v*` → `git push origin v*` → **`gh release create v*`**
+8. **`npm run release:upload-github-asset`** — 手順5の Release `.app` を zip し、同じタグの GitHub Release に添付 (notarize は別途)
 
 `npm run ack:generate` は Syft が Release `.app` の `CFBundleShortVersionString` を SBOM に載せるため、生成のあと **`scripts/sync-ack-host-from-package.mjs`** で Components 表のホスト行 Version を `package.json` の `version` に上書きします (`ack.config.json` の `pipeline.noticeProductName` が行名の正本)。
 

@@ -1,6 +1,7 @@
-# S2J CLI Manager — ワークスペース・シェル仕様
+# S2J CLI Manager — Workspace shell 仕様
 
-> **状態:** 確定案 (`docs/`)。UI の **処理順序** と **エコシステム差し替え点** の正本です。  
+> **状態:** 確定案 (`docs/`)。**S2J CLI Manager 固有** (ルートタブ、npm / Composer セクション、Adapter、ロードマップ) の正本です。  
+> **横断 (導入判断、プロトコル、ペイン種別):** [xcode-common-specs WORKSPACE_SHELL.md](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/WORKSPACE_SHELL.md)。ファイル対応は [COMMON_SPEC.md §4](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md)。  
 > **関連:** [architecture.md §4](architecture.md#4-ワークスペースシェル-protocol-oriented-ui--architecture-s4)、[ux_flows_spec.md](ux_flows_spec.md)、CozyBrew [ux_flows_spec.md](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/ux_flows_spec.md)。
 
 ---

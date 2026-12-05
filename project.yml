@@ -10,14 +10,20 @@ options:
   projectFormat: xcode16_3
   usesTabs: false
   indentWidth: 4
+  tabWidth: 4
 
 settings:
   base:
     SWIFT_VERSION: "6.0"
     MACOSX_DEPLOYMENT_TARGET: "15.0"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+    DEAD_CODE_STRIPPING: YES
+    # アプリ / テスト用 (埋め込み framework は settingGroups.embeddedFramework)
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: PJWXCWS5U5
-    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
   configs:
     Debug:
       CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: YES
@@ -26,6 +32,7 @@ settings:
 
 settingGroups:
   embeddedFramework:
+    # Xcode 推奨: 埋め込み framework はビルド時署名しない (Embed の CodeSignOnCopy でアプリに合わせる)
     CODE_SIGNING_ALLOWED: NO
     CODE_SIGN_IDENTITY: "-"
     DEFINES_MODULE: true
@@ -33,6 +40,7 @@ settingGroups:
     SWIFT_VERSION: "6.0"
     MACOSX_DEPLOYMENT_TARGET: "15.0"
     ENABLE_MODULE_VERIFIER: YES
+    # Xcode「Enable Module Verifier Supported Languages」推奨 (Issues ダイアログ)
     MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS: "gnu11 gnu++14"
 
 packages:
@@ -96,7 +104,7 @@ targets:
       PRODUCT_NAME: $(TARGET_NAME)
       SWIFT_VERSION: "6.0"
       MACOSX_DEPLOYMENT_TARGET: "15.0"
-      MARKETING_VERSION: "0.1.1"
+      MARKETING_VERSION: "0.1.2"
       CURRENT_PROJECT_VERSION: "2"
       VERSIONING_SYSTEM: "apple-generic"
       CODE_SIGN_ENTITLEMENTS: CLIManagerApp/CLIManagerApp.entitlements
@@ -183,6 +191,24 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.s2j.CLIManagerUIComponents
         PRODUCT_NAME: CLIManagerUIComponents
 
+  CLIManagerUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Tests/CLIManagerUITests
+    dependencies:
+      - target: CLIManagerApp
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.s2j.CLIManagerUITests
+      PRODUCT_NAME: CLIManagerUITests
+      SWIFT_VERSION: "6.0"
+      MACOSX_DEPLOYMENT_TARGET: "15.0"
+      TEST_TARGET_NAME: CLIManagerApp
+      GENERATE_INFOPLIST_FILE: YES
+      # XCTest バンドルで Module Verifier / abi.json を要求しない
+      ENABLE_MODULE_VERIFIER: NO
+
 schemes:
   CLIManagerApp:
     build:
@@ -192,11 +218,12 @@ schemes:
         CLIManagerAdapters: all
         CLIManagerMaintenance: all
         CLIManagerUIComponents: all
+        CLIManagerUITests: [test]
     run:
       config: Debug
       executable: CLIManagerApp
     test:
-      targets: []
-      gatherCoverageData: false
+      targets:
+        - CLIManagerUITests
     archive:
       config: Release

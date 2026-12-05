@@ -13,6 +13,7 @@
     "venvPath": "venv"
   },
   "pipeline": {
+    "noticeProductName": "S2J CLI Manager",
     "feluda": true,
     "feludaArgs": [
       "--sbom-input",

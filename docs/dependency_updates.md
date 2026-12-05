@@ -31,11 +31,11 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 
 ---
 
-## 版番号の正本 (CLIManagerApp) `{@dependency_updates:s-climanagerapp}`
+## バージョン番号の正本 (CLIManagerApp) `{@dependency_updates:s-climanagerapp}`
 
 | 項目 | 正本 | 備考 |
 | --- | --- | --- |
-| 表示版 (`MARKETING_VERSION`) | `package.json` → `version` | SemVer |
+| 表示バージョン (`MARKETING_VERSION`) | `package.json` → `version` | SemVer |
 | ビルド (`CURRENT_PROJECT_VERSION`) | `package.json` → `buildNumber` | 配布物を出すたびに更新 |
 | Run Number | **使わない** | CozyBrew と同じ方針 |
 
@@ -49,6 +49,8 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 4. 品質: `npm run lint:docs`、`npm run lint:swift` (ソース追加後)
 5. ビルド: `npm run lint:build`、必要なら `ack:generate`
 6. 公開前: `CHANGELOG.md` 追記 → commit → `git tag v*`
+
+`npm run ack:generate` は Syft が Release `.app` の `CFBundleShortVersionString` を SBOM に載せるため、生成のあと **`scripts/sync-ack-host-from-package.mjs`** で Components 表のホスト行 Version を `package.json` の `version` に上書きします (`ack.config.json` の `pipeline.noticeProductName` が行名の正本)。
 
 ---
 

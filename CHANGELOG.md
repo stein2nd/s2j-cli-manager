@@ -2,6 +2,18 @@
 
 ## unreleased
 
+## v0.1.2: 2026-12-05
+
+### Added
+
+* Tests: `CLIManagerUITests` — macOS XCUITest 起動・メインウィンドウスモーク (`TEST_TARGET_NAME: CLIManagerApp`、Scheme `CLIManagerApp` の Test に登録。CI 未組込み、Cozy Brew 同型)。
+* ビルド: `scripts/sync-ack-host-from-package.mjs` — `npm run ack:generate` 後に `ACKNOWLEDGEMENTS.md` Components 表のホスト行 Version を `package.json` `version` に同期 (`ack.config.json` `pipeline.noticeProductName`)。
+
+### Changed
+
+* **開発:** `project.yml` を [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) に合わせ — プロジェクト共通 Build Settings (`LOCALIZATION_PREFERS_STRING_CATALOGS`、`ENABLE_USER_SCRIPT_SANDBOXING`、`STRING_CATALOG_GENERATE_SYMBOLS`、`DEAD_CODE_STRIPPING` 等)、UITests で `ENABLE_MODULE_VERIFIER: NO` (Xcode「Update to recommended settings」の差分低減)。
+* Docs: [dependency_updates.md](docs/dependency_updates.md) にバージョン正本、`ack:generate` 後のホスト行同期を追記。README の Xcode バッジを **27.2+** に更新。
+
 ## v0.1.1: 2026-12-04
 
 ### Added

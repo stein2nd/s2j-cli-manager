@@ -1,6 +1,6 @@
 {
   "name": "s2j-cli-manager",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "buildNumber": 2,
   "description": "A macOS GUI for managing, updating, and auditing CLI development tools across multiple ecosystems.",
   "type": "module",
@@ -68,7 +68,7 @@
     "test:local": "./scripts/test-local.sh",
     "test:local:macOS": "./scripts/test-local_macOS.sh",
     "ack:doctor": "s2j-acknowledgements doctor --config ack.config.json",
-    "ack:generate": "s2j-acknowledgements generate --config ack.config.json"
+    "ack:generate": "s2j-acknowledgements generate --config ack.config.json && node scripts/sync-ack-host-from-package.mjs"
   },
   "devDependencies": {
     "@s2j/acknowledgements": "^0.1.18",

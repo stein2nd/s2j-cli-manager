@@ -1,6 +1,9 @@
-# macOS app host — customize before `generate`.
-# onot 1.2.x: company metadata lives under `company:` (not top-level).
-# See presets/shared/onot.yaml.example and https://github.com/sktelecom/onot
+# Host preset: macos-app (Xcode macOS app)
+# Notice: @s2j/oss-notice (ack.config.json pipeline.engine: oss-notice). Fill company: before generate.
+# Copied by: s2j-acknowledgements init --preset macos-app
+#            npx @s2j/oss-notice init --preset macos-app (ADR-006 phase C; byte-sync with this file)
+# Schema: onot v1.2.x — company: — https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/config-schema.md
+# Legacy engine: onot (venv) — https://github.com/stein2nd/onot — not required for oss-notice
 
 company:
   organization: S2J

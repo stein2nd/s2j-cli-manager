@@ -1,5 +1,5 @@
 {
-  "originHash" : "e8f7a689af3a4a7544f76b6dffc4e10436e09e218d7a7523c4d3dd40d4543f63",
+  "originHash" : "22d149ec09b6a6e15ce31ac1f8c8dd17bdd18cbae95e2638b289dcdf8d25bc99",
   "pins" : [
     {
       "identity" : "s2j-about-window",
@@ -7,7 +7,7 @@
       "location" : "https://github.com/stein2nd/s2j-about-window.git",
       "state" : {
         "branch" : "main",
-        "revision" : "9d1eab944ecf59094250491701ab8058c6428fc7"
+        "revision" : "adc717d8395a99635c7078f89515a0cb745eaa51"
       }
     },
     {
@@ -15,7 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/stein2nd/s2j-maintenance-store.git",
       "state" : {
-        "revision" : "ee037e154dc7f3733dd8fbc106b1f76b5217f6a1"
+        "branch" : "main",
+        "revision" : "5ceb9dd00044d2e1945fbfcc68645f0d5d275be8"
       }
     },
     {
@@ -24,7 +25,7 @@
       "location" : "https://github.com/stein2nd/s2j-source-list.git",
       "state" : {
         "branch" : "main",
-        "revision" : "594af6c08253d29f9a187f22d76e6079e5fff6ff"
+        "revision" : "51ed7e2063b432b0ea6eef490af6f73d4a3093fc"
       }
     },
     {

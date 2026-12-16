@@ -8,9 +8,15 @@ options:
   developmentLanguage: en
   xcodeVersion: "26.3"
   projectFormat: xcode16_3
+  # Project > Info > Configurations の「command-line builds」既定 (Debug に戻らないようにする)
+  defaultConfig: Release
   usesTabs: false
   indentWidth: 4
   tabWidth: 4
+
+configs:
+  Debug: debug
+  Release: release
 
 settings:
   base:
@@ -46,7 +52,7 @@ settingGroups:
 packages:
   s2j-maintenance-store:
     url: https://github.com/stein2nd/s2j-maintenance-store.git
-    revision: ee037e154dc7f3733dd8fbc106b1f76b5217f6a1
+    branch: main
   s2j-source-list:
     url: https://github.com/stein2nd/s2j-source-list.git
     branch: main
@@ -104,8 +110,8 @@ targets:
       PRODUCT_NAME: $(TARGET_NAME)
       SWIFT_VERSION: "6.0"
       MACOSX_DEPLOYMENT_TARGET: "15.0"
-      MARKETING_VERSION: "0.1.2"
-      CURRENT_PROJECT_VERSION: "2"
+      MARKETING_VERSION: "0.1.3"
+      CURRENT_PROJECT_VERSION: "3"
       VERSIONING_SYSTEM: "apple-generic"
       CODE_SIGN_ENTITLEMENTS: CLIManagerApp/CLIManagerApp.entitlements
       CODE_SIGN_STYLE: Automatic
@@ -114,6 +120,8 @@ targets:
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       ENABLE_HARDENED_RUNTIME: true
       ENABLE_APP_SANDBOX: false
+      # Xcode「Enable Register App Groups」推奨 (group.* を Developer プロファイルへ登録)
+      REGISTER_APP_GROUPS: YES
     dependencies:
       - package: s2j-maintenance-store
         product: S2JMaintenanceStore

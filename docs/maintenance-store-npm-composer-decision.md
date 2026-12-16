@@ -81,7 +81,7 @@
 | `check` (Composer) | **v1.2.0+:** `check --format json` 優先 ([global-composer-setup cli-json.md](https://github.com/stein2nd/global-composer-setup/blob/main/docs/cli-json.md)) |
 | `list` (Composer) | **v1.2.0+:** `list --format json` 優先。失敗時は `COMPOSER_HOME=` + show テキスト |
 | audit / vendor 不整合 | `COMPOSER_HOME` に `composer.json` / `vendor` なし → audit スキップ、UI は **install 誘導**、merge は outdated のみ |
-| SPM 依存 | **[s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)** を **revision ピン** (`v0.0.1` / `ee037e15…`) |
+| SPM 依存 | **[s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)** を **`main` 追従** (CozyBrew と `Package.resolved` でそろえる) |
 
 ---
 

@@ -2,6 +2,24 @@
 
 ## unreleased
 
+## v0.1.3: 2026-12-16
+
+### Changed
+
+* **SPM:** `s2j-maintenance-store` を revision 固定から **`branch: main` 追従** に変更 (`Package.swift` / `project.yml` / `Package.resolved`)。Cozy Brew と同一 revision の同期方針は [dependency_updates.md](docs/dependency_updates.md) を参照。
+* **ビルド:** `ack.config.json` — `pipeline.engine: oss-notice`、`noticeProductNameRef` (`xcodegen-display-name`)、`xcode.appPath`、fork Syft (`tools.syftPath` / `syft.extraArgs`)。`onot.yaml` を macOS app プリセットに合わせて更新。
+* **開発:** `project.yml` — `options.defaultConfig: Release`、`REGISTER_APP_GROUPS: YES` (App Group の Xcode 推奨)。`lint:maintenance-app-group` が `project.pbxproj` の `REGISTER_APP_GROUPS` も検証。
+* 依存: `@s2j/acknowledgements` **^0.5.2**、`@s2j/oss-notice` **^0.0.6**、`@s2j/docs-linter` **^1.0.40**。
+
+### Added
+
+* ビルド: `npm run ack:generate:intermediate` — Ack 生成の中間成果物を保持 (`--keep-intermediate`)。
+* ビルド: `scripts/sync-ack-host-from-package.mjs` — `noticeProductNameRef` 対応、Components 表のホスト行照合を強化。
+
+### Docs
+
+* SPM `main` 追従、Ack / 署名、`swift:ncu` フローなど実装に合わせ [docs/](docs/) を更新 (`dependency_updates.md`、`status.md`、`spec.md` ほか)。
+
 ## v0.1.2: 2026-12-05
 
 * **リリース:** `release:build-distribution` / `release:package-zip` / `release:upload-github-asset` — タグ付き GitHub Release に配布 zip (`S2J-CLI-Manager-<version>-macOS.zip`) を添付する手順を [dependency_updates.md](docs/dependency_updates.md) に明記

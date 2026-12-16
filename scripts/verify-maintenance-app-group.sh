@@ -31,7 +31,16 @@ verify_sources_only() {
     echo "ERROR: com.s2j.CLIManager not found in $PROJECT_YML_PATH"
     return 1
   fi
-  echo "OK: $APP_GROUP in $ENTITLEMENTS_PATH and $PROJECT_YML_PATH (com.s2j.CLIManager)"
+  if ! grep -q 'REGISTER_APP_GROUPS: YES' "$PROJECT_YML_PATH"; then
+    echo "ERROR: REGISTER_APP_GROUPS: YES not found in $PROJECT_YML_PATH (xcodegen 後に Issues ダイアログが出る)"
+    return 1
+  fi
+  PBXPROJ="s2j-cli-manager.xcodeproj/project.pbxproj"
+  if [[ -f "$PBXPROJ" ]] && ! grep -q 'REGISTER_APP_GROUPS = YES' "$PBXPROJ"; then
+    echo "ERROR: REGISTER_APP_GROUPS missing in $PBXPROJ — run: npm run xcode:generate"
+    return 1
+  fi
+  echo "OK: $APP_GROUP in $ENTITLEMENTS_PATH and $PROJECT_YML_PATH (REGISTER_APP_GROUPS, com.s2j.CLIManager)"
 }
 
 if [[ "${1:-}" == "--sources-only" ]]; then

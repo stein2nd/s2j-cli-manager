@@ -35,8 +35,7 @@
 * **依存関係の更新**
 
   * npm (`@s2j/docs-linter`) と SPM (上記3パッケージ) の手順は [dependency_updates.md](dependency_updates.md) にまとめています。
-  * `S2JMaintenanceStore` は **`s2j-maintenance-store` revision 固定** (`Package.swift` / `project.yml` / `Package.resolved`)。
-  * `s2j-source-list` / `s2j-about-window` は CozyBrew 同様 `main` 追従または pin — [dependency_updates.md §SPM](dependency_updates.md#spm-手動--現行と-p0以降-dependency_updatess-spm-p0) を参照。
+  * S2J の SPM 依存3件はいずれも **`branch: main` 追従** (実 revision は `Package.resolved`。CozyBrew と同期) — [dependency_updates.md §SPM](dependency_updates.md#spm-手動-dependency_updatess-spm-p0) を参照。
   * ローカル Swift lint: `npm run lint:swift` (`xcode:generate` → SwiftLint / SwiftFormat / Periphery。Periphery は `exclude_targets: S2JMaintenanceStore`。CI は `swift-quality.yml`)。
   * ローカライズ: `CLIManagerL10n` + `Resources/{en,ja}.lproj/Localizable.strings`。macOS **優先する言語** (`Locale.preferredLanguages`) + `CFBundleLocalizations` (`en`,`ja`) + framework 内 locale 解決 (Cozy Brew 同型)。詳細は [design_spec.md §3.1](design_spec.md)。
 
@@ -152,7 +151,7 @@
 
 * `s2j-about-window` — About ウィンドウ (GitHub から取得)
 * `s2j-source-list` — サイドバー (GitHub から取得)
-* `s2j-maintenance-store` — Maintenance Store (GitHub から取得、revision pin)
+* `s2j-maintenance-store` — Maintenance Store (**`branch: main` 追従**、実 revision は `Package.resolved`)
 
 ---
 

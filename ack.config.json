@@ -10,10 +10,17 @@
     ]
   },
   "tools": {
-    "venvPath": "venv"
+    "venvPath": "venv",
+    "syftPath": "../syft/bin/syft"
+  },
+  "syft": {
+    "extraArgs": [
+      "--notice-filesystem-enrichment",
+      "--notice-filesystem-enrichment-copyright"
+    ]
   },
   "pipeline": {
-    "noticeProductName": "S2J CLI Manager",
+    "engine": "oss-notice",
     "feluda": true,
     "feludaArgs": [
       "--sbom-input",
@@ -26,6 +33,7 @@
       "codecov/*",
       "maxim-lobanov/*"
     ],
+    "noticeProductNameRef": { "from": "xcodegen-display-name" },
     "onotFormat": "md",
     "onotConfig": "onot.yaml"
   },
@@ -34,6 +42,10 @@
     "scheme": "CLIManagerApp",
     "configuration": "Release",
     "productName": "CLIManagerApp.app",
-    "merge": ["app", "spm-checkouts"]
+    "appPath": "build/DerivedData/Build/Products/Release/CLIManagerApp.app",
+    "merge": [
+      "app",
+      "spm-checkouts"
+    ]
   }
 }

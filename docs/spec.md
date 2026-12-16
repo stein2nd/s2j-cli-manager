@@ -151,13 +151,13 @@
 
 ## 9. 開発上のチェックリスト (短縮) `{@spec:s9}`
 
-詳細な完了条件は [status.md §100](status.md) (`{@status:s100}`) が正本です。**2026-12-05** 時点の要約です。
+詳細な完了条件は [status.md §100](status.md) (`{@status:s100}`) が正本です。**2026-12-16** 時点の要約です。
 
 ### 基盤・モジュール `{@spec:s-h020}`
 
 * [x] `Package.swift` — Core / Adapters / Maintenance / UIComponents + テストターゲット
 * [x] XcodeGen `project.yml` → `CLIManagerApp`、App Group、`npm run version:sync`
-* [x] `S2JMaintenanceStore` SPM revision ピン + App Group
+* [x] `S2JMaintenanceStore` SPM **`main` 追従** + App Group (`Package.resolved` を CozyBrew と同期)
 * [x] `NpmGlobalAdapter` / `ComposerGlobalAdapter` (JSON CLUI 優先)
 * [x] `EcosystemMaintenanceCoordinator` + `MaintenanceStoreBootstrap` (軸ごと単一 merge)
 
@@ -192,13 +192,13 @@
 
 一覧と完了条件は [status.md](status.md) (`{@status:s-features}` / `{@status:s100}`) が正本です。
 
-**2026-12-05時点** (GitHub Release **v0.1.2**、`package.json` **0.1.2** / build **2**):
+**2026-12-16時点** (GitHub Release **v0.1.2**、`package.json` **0.1.2** / build **2**):
 
 * ✅ 設計ドキュメント、CI (`docs-lint.yml`、`swift-quality.yml`、`swift-test.yml`)、`lint:swift` / `swift test`
 * ✅ **P0– P6 (Must):** Maintenance Store 読取、merge bootstrap、ダッシュボード (brew / npm / Composer **別行**)、npm / Composer Adapter (JSON CLUI)、Upgrade / Security / History、user-state、`provisional` + CozyBrew URL / 起動
 * ✅ **ワークスペース・シェル:** `RootShellView` (TOP / Homebrew / npm / Composer)、`MainWorkspaceShell` + `EcosystemWorkspaceProviding`、Environment / Catalog (§6.5)、Cozy Brew 型 Catalog UI (ページバー・バッジ)。横断契約 [xcode-common-specs WORKSPACE_SHELL.md](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/WORKSPACE_SHELL.md)
-* ✅ **製品仕上げ (v0.1.x):** 表示名 **S2J CLI Manager**、App Icon、`CozyBrewLinking` (`/Applications/S2J Cozy Brew.app`、未検出アラート)、`CLIManagerUITests` (ローカル XCUITest)、`project.yml` / Ack 同期 (`sync-ack-host-from-package.mjs`)
-* ✅ **SPM:** `s2j-maintenance-store` revision ピン、`scripts/swift-deps.sh`、`release:*` マイルストーン
+* ✅ **製品仕上げ (v0.1.x):** 表示名 **S2J CLI Manager**、App Icon、`CozyBrewLinking` (`/Applications/S2J Cozy Brew.app`、未検出アラート)、`CLIManagerUITests` (ローカル XCUITest)、`project.yml` (`REGISTER_APP_GROUPS`) / Ack (`pipeline.engine: oss-notice`、`noticeProductNameRef`、`sync-ack-host-from-package.mjs`)
+* ✅ **SPM:** `s2j-maintenance-store` ほか S2J 依存は **`branch: main` 追従**、`scripts/swift-deps.sh`、`release:*` マイルストーン
 
 **チェックリスト:** [status.md](status.md) の Must **76/76** 完了 (P0– P6)。
 
@@ -218,7 +218,7 @@ CozyBrew 側 Maintenance Store [#21](https://github.com/stein2nd/s2j-cozy-brew/i
 | 4 | Store **中期:** `NpmMaintenanceSlice` / 軸 merge API 拡張 (CozyBrew 先行) | [decision §5](maintenance-store-npm-composer-decision.md) |
 | 5 | **XCUITest を CI に組み込むか** — 現状 `CLIManagerUITests` はローカル専用 | [workspace_shell_spec.md](workspace_shell_spec.md)、Cozy Brew `testing_spec` 同型 |
 | — | `global-npm` **v2.4.0+** / `global-composer` **v1.2.0+** CLUI 追随 | **済** ([#13](https://github.com/stein2nd/global-npm-setup/issues/13) / [#7](https://github.com/stein2nd/global-composer-setup/issues/7)) |
-| — | SPM revision pin、`swift-deps.sh`、Release タグ運用 | **済** ([dependency_updates.md](dependency_updates.md)) |
+| — | SPM **`main` 追従** + `swift-deps.sh`、Release タグ運用、Ack (`oss-notice`) | **済** ([dependency_updates.md](dependency_updates.md)) |
 
 ---
 

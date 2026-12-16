@@ -66,7 +66,7 @@ CozyBrew が書く **`slices.brew`** (`BrewMaintenanceSlice`) の主要フィー
 
 **パッケージ取り込み (案):**
 
-* SPM: **[s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)** `v0.0.1` / revision `ee037e15…` ([decision §5](maintenance-store-npm-composer-decision.md))。
+* SPM: **[s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)** **`main` 追従** ([decision §5](maintenance-store-npm-composer-decision.md))。実 revision は [Package.resolved](../Package.resolved)。
 * CLI Manager: `import S2JMaintenanceStore` (読取) + `@_spi(S2JFriend) import S2JMaintenanceStore` (npm / Composer merge 時のみ)。
 
 ### 2.5. Merger の Bundle ID ガード `{@cozybrew-issues-21-22-implementation-memo:s2-5}`
@@ -84,9 +84,9 @@ CozyBrew が書く **`slices.brew`** (`BrewMaintenanceSlice`) の主要フィー
 
 CozyBrew 実装済み: Security **「確認済みにする」** → `acknowledgments.brew.vulns`。
 
-CLI Manager (未実装):
+CLI Manager 実装済み (v1):
 
-* `acknowledgments.npm` / `acknowledgments.composer` — v1は **単一** fingerprint ([decision §4](maintenance-store-npm-composer-decision.md)、[TERMS.md](TERMS.md))。
+* `acknowledgments.npm` / `acknowledgments.composer` — **単一** fingerprint ([decision §4](maintenance-store-npm-composer-decision.md)、[TERMS.md](TERMS.md))。
 * ダッシュボード「前回の確認以降の新規」: スナップショット fingerprint と user-state を比較 (**last access ではなく acknowledged**)。
 
 ---
@@ -135,19 +135,19 @@ CLI Manager の実装フェーズ正本は [cli-manager-implementation-memo.md �
 ### 読取・表示 `{@cozybrew-issues-21-22-implementation-memo:s-h014}`
 
 * [x] App Group `group.com.s2j.maintenance` (Team 一致、`CLIManagerApp.entitlements`)
-* [x] SPM: `S2JMaintenanceStore` 依存 ([s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) revision ピン)
-* [ ] `MaintenanceSnapshotReader` で Homebrew 行 (Outdated / Warnings / Security)
-* [ ] CozyBrew 起動 + `s2j-cozy-brew://` (v1: security)
+* [x] SPM: `S2JMaintenanceStore` 依存 ([s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) **`main` 追従**)
+* [x] `MaintenanceSnapshotReader` で Homebrew 行 (Outdated / Warnings / Security)
+* [x] CozyBrew 起動 + `s2j-cozy-brew://` (v1: security)
 
 ### npm / Composer 書込 `{@cozybrew-issues-21-22-implementation-memo:s-npm-composer}`
 
 * [x] Adapter Refresh 後 `mergeComposerOrNpmSlice` **1回** / スライス (`MaintenanceStoreBootstrap` 前処理あり)
-* [ ] fingerprint / delta は decision §2–3のマッピング
+* [x] fingerprint / delta は decision §2–3のマッピング
 
 ### user-state と staleness `{@cozybrew-issues-21-22-implementation-memo:s-user-state-staleness}`
 
-* [ ] `acknowledgments.npm` / `composer` (v1単一)
-* [ ] provisional 表示はラベル必須 (R6)
+* [x] `acknowledgments.npm` / `composer` (v1単一)
+* [x] provisional 表示はラベル必須 (R6)
 
 ---
 

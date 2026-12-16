@@ -48,6 +48,27 @@ function normalizePackageJsonLicense(license) {
   return undefined;
 }
 
+function isWeakComponentVersion(version) {
+  const s = (version ?? "").trim().toUpperCase();
+  return !s || s === "UNKNOWN" || s === "(UNKNOWN)" || s === "NOASSERTION";
+}
+
+/** Best-effort: XcodeGen `project.yml` の application ターゲット `CFBundleDisplayName`. */
+function readXcodegenDisplayName(projectYmlPath, scheme, defaultTarget) {
+  if (!fs.existsSync(projectYmlPath)) return undefined;
+  const text = fs.readFileSync(projectYmlPath, "utf8");
+  const targetKey = scheme?.trim() || defaultTarget;
+  const blockRe = new RegExp(
+    `^\\s{2}${targetKey.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}:\\s*\\n([\\s\\S]*?)(?=^\\s{2}[A-Za-z0-9_-]+:\\s*$|^\\S|\\Z)`,
+    "m",
+  );
+  const block = text.match(blockRe)?.[1] ?? text;
+  const m = block.match(/^\s+CFBundleDisplayName:\s*(.+)\s*$/m);
+  const raw = m?.[1]?.trim();
+  if (!raw) return undefined;
+  return raw.replace(/^["']|["']$/g, "");
+}
+
 function loadHostMetadata(packagePath, ackConfigPath) {
   const pkg = JSON.parse(fs.readFileSync(packagePath, "utf8"));
   const version = pkg.version;
@@ -60,7 +81,14 @@ function loadHostMetadata(packagePath, ackConfigPath) {
   if (!outputRel || typeof outputRel !== "string") {
     throw new Error(`${ackConfigPath} に output がありません`);
   }
+  const defaultTarget = "CLIManagerApp";
   const noticeProductName = ack.pipeline?.noticeProductName?.trim();
+  const ref = ack.pipeline?.noticeProductNameRef;
+  const scheme = ack.xcode?.scheme?.trim();
+  const displayFromProject =
+    ref?.from === "xcodegen-display-name"
+      ? readXcodegenDisplayName(path.join(ROOT, "project.yml"), scheme, defaultTarget)
+      : undefined;
   const xcodeProduct = ack.xcode?.productName?.trim();
   const xcodeStem = xcodeProduct?.endsWith(".app")
     ? xcodeProduct.slice(0, -4)
@@ -68,17 +96,34 @@ function loadHostMetadata(packagePath, ackConfigPath) {
   const aliases = Array.isArray(ack.pipeline?.hostProductAliases)
     ? ack.pipeline.hostProductAliases.map((s) => String(s).trim()).filter(Boolean)
     : [];
-  const hostNames = [...new Set([noticeProductName, xcodeStem, ...aliases].filter(Boolean))];
+  const hostNames = [
+    ...new Set(
+      [
+        noticeProductName,
+        displayFromProject,
+        ...aliases,
+        "S2J CLI Manager",
+        xcodeStem,
+        defaultTarget,
+      ].filter(Boolean),
+    ),
+  ];
   if (hostNames.length === 0) {
     throw new Error(
-      `${ackConfigPath}: pipeline.noticeProductName または xcode.productName を設定してください`,
+      `${ackConfigPath}: pipeline.noticeProductName / noticeProductNameRef / xcode.productName を設定してください`,
     );
   }
+  const primaryHostName =
+    noticeProductName ??
+    displayFromProject ??
+    aliases[0] ??
+    "S2J CLI Manager";
   return {
     version,
     license,
     outputPath: path.join(ROOT, outputRel),
     hostNames,
+    primaryHostName,
   };
 }
 
@@ -87,11 +132,53 @@ function isHostRow(name, hostNames) {
   return hostNames.some((h) => h === trimmed);
 }
 
-function patchComponentsTable(markdown, meta) {
-  const lines = markdown.split("\n");
+function dedupeHostComponentRows(lines, meta) {
   let inComponents = false;
+  const hostRowIndices = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (line.startsWith("## Components")) {
+      inComponents = true;
+      continue;
+    }
+    if (inComponents && line.startsWith("## ")) break;
+    if (!inComponents || !line.startsWith("|") || line.includes("---")) continue;
+
+    const parts = line.split("|");
+    if (parts.length < 6) continue;
+    const name = parts[1]?.trim() ?? "";
+    if (!isHostRow(name, meta.hostNames)) continue;
+    hostRowIndices.push(i);
+  }
+
+  if (hostRowIndices.length <= 1) return { lines, removed: 0 };
+
+  const scored = hostRowIndices.map((i) => {
+    const parts = lines[i].split("|");
+    const version = parts[2]?.trim() ?? "";
+    return { i, weak: isWeakComponentVersion(version) };
+  });
+  const keep = scored.find((r) => !r.weak)?.i ?? scored[0]?.i;
+  if (keep === undefined) return { lines, removed: 0 };
+
+  const drop = new Set(hostRowIndices.filter((i) => i !== keep));
+  const next = lines.filter((_, idx) => !drop.has(idx));
+  return { lines: next, removed: drop.size };
+}
+
+function patchComponentsTable(markdown, meta) {
+  let lines = markdown.split("\n");
   let changed = false;
   let mismatch = false;
+
+  const deduped = dedupeHostComponentRows(lines, meta);
+  if (deduped.removed > 0 && !meta.check) {
+    lines = deduped.lines;
+    changed = true;
+  }
+
+  let inComponents = false;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -118,7 +205,7 @@ function patchComponentsTable(markdown, meta) {
         changed = true;
       }
     }
-    if (meta.license && !currentLicense) {
+    if (meta.license && (!currentLicense || currentLicense === "(unknown)")) {
       mismatch = true;
       if (!meta.check) {
         parts[3] = ` ${meta.license} `;
@@ -141,6 +228,13 @@ function patchComponentsTable(markdown, meta) {
   return { ok: true, markdown: lines.join("\n"), changed: true };
 }
 
+function scrubDuplicateHostInLicenses(markdown, primaryHostName, version) {
+  if (!primaryHostName || !version) return markdown;
+  const weak = `${primaryHostName} UNKNOWN`;
+  const strong = `${primaryHostName} ${version}`;
+  return markdown.split(weak).join(strong).replace(`${strong}, ${strong}`, strong);
+}
+
 function main() {
   const args = parseArgs(process.argv);
   const meta = loadHostMetadata(DEFAULT_PACKAGE, args.configPath);
@@ -152,7 +246,14 @@ function main() {
   }
 
   const before = fs.readFileSync(meta.outputPath, "utf8");
-  const result = patchComponentsTable(before, meta);
+  const scrubbed = scrubDuplicateHostInLicenses(
+    before,
+    meta.primaryHostName,
+    meta.version,
+  );
+  const result = patchComponentsTable(scrubbed, meta);
+  const after = result.markdown;
+  const changed = before !== after;
 
   if (args.check) {
     if (!result.ok) {
@@ -165,8 +266,8 @@ function main() {
     return;
   }
 
-  if (result.changed) {
-    fs.writeFileSync(meta.outputPath, result.markdown, "utf8");
+  if (changed) {
+    fs.writeFileSync(meta.outputPath, after, "utf8");
     console.log(
       `info: ${path.relative(ROOT, meta.outputPath)} — host Components row → version ${meta.version}${
         meta.license ? `, license ${meta.license}` : ""

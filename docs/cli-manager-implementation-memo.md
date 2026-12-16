@@ -64,7 +64,7 @@ flowchart TD
 
 * **初回 / 欠落時:** `MaintenanceStoreBootstrap` + `MaintenanceRefreshFacade` ([decision §1.1](maintenance-store-npm-composer-decision.md))
 * App Group: `group.com.s2j.maintenance` (`CLIManagerApp.entitlements` — CozyBrew と同一)
-* SPM: `S2JMaintenanceStore` ([s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)、revision ピン)
+* SPM: `S2JMaintenanceStore` ([s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)、**`main` 追従** — CozyBrew と `Package.resolved` を同期)
 * **canonical / provisional:** [responsibility-boundaries.md](responsibility-boundaries.md) R6
 
 ---

@@ -46,7 +46,7 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 | ビルド (`CURRENT_PROJECT_VERSION`) | `package.json` → `buildNumber` | 配布物を出すたびに更新 |
 | Run Number | **使わない** | CozyBrew と同じ方針 |
 
-`npm run version:sync` は [scripts/sync-app-version.mjs](../scripts/sync-app-version.mjs) が実行します。**SPM (Maintenance Store):** [Package.swift](../Package.swift) / [project.yml](../project.yml) で `s2j-maintenance-store` を revision `ee037e154dc7f3733dd8fbc106b1f76b5217f6a1` (`v0.0.1`) にピン。ロックは [Package.resolved](../Package.resolved)。
+`npm run version:sync` は [scripts/sync-app-version.mjs](../scripts/sync-app-version.mjs) が実行します。**SPM (Maintenance Store):** [Package.swift](../Package.swift) / [project.yml](../project.yml) で `s2j-maintenance-store` を **`branch: main` 追従** (CozyBrew と同様)。ロックは [Package.resolved](../Package.resolved)。
 
 **リリースチェックリスト (配布用)**
 
@@ -59,7 +59,7 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 7. 公開前: CHANGELOG 追記 → commit → **`npm run release:before-tag-push`** → `git push` → `git tag v*` → `git push origin v*` → **`gh release create v*`**
 8. **`npm run release:upload-github-asset`** — 手順5の Release `.app` を zip し、同じタグの GitHub Release に添付 (notarize は別途)
 
-`npm run ack:generate` は Syft が Release `.app` の `CFBundleShortVersionString` を SBOM に載せるため、生成のあと **`scripts/sync-ack-host-from-package.mjs`** で Components 表のホスト行 Version を `package.json` の `version` に上書きします (`ack.config.json` の `pipeline.noticeProductName` が行名の正本)。
+`npm run ack:generate` は Syft が Release `.app` の `CFBundleShortVersionString` を SBOM に載せるため、生成のあと **`scripts/sync-ack-host-from-package.mjs`** で Components 表のホスト行 Version を `package.json` の `version` に上書きします (`pipeline.noticeProductNameRef` が行名の正本)。**`npm run build:release*`** は `-derivedDataPath build/DerivedData` のため、[ack.config.json](../ack.config.json) で **`xcode.appPath`** を `CLIManagerApp.app` に固定し、**fork Syft** (`tools.syftPath` / `syft.extraArgs`) を CozyBrew [dependency_updates §Ack](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/dependency_updates.md) と同様に指定します (**`@s2j/acknowledgements` ^0.5.2** 以降は `appPath` から `SourcePackages/checkouts` を正しく解決)。`ack:generate` 後は **Release 再ビルド** してバンドル内 Resources を更新してから About を確認してください。
 
 ---
 
@@ -70,6 +70,9 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 * **正本:** `project.yml` の `DEVELOPMENT_TEAM`、`CODE_SIGN_STYLE: Automatic`
 * **App Group:** `group.com.s2j.maintenance` を CLI Manager Entitlements に付与 (CozyBrew と同一 Team)。手順は [apple-developer-app-group-setup.md](apple-developer-app-group-setup.md)
 * **Framework:** 埋め込み SPM ターゲットは `CODE_SIGNING_ALLOWED: NO`、署名は App の Embed で行う
+* **`npm run xcode:generate` のあと:** Xcode を閉じてから再生成するか、プロジェクトを開き直してください。
+* **「Update to recommended settings」:** Perform Changes の前に `project.yml` と重複しないか確認し、正本は `npm run xcode:generate` を推奨。[CozyBrew dependency_updates §署名](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/dependency_updates.md) と同型。特に **`CLIManagerApp` の Enable Register App Groups** は `REGISTER_APP_GROUPS: YES` を `project.yml` に記載 (`lint:maintenance-app-group` が検証)。
+* **Project > Info > Configurations が Debug に戻る:** `options.defaultConfig: Release` を指定しないと `xcodegen` 後は Debug が command-line デフォルトになります。Xcode で手変更せず `project.yml` → `npm run xcode:generate` してください。
 
 ---
 
@@ -113,32 +116,31 @@ CLI Manager の [`.periphery.yml`](../.periphery.yml) では `exclude_targets: [
 
 ---
 
-## SPM (手動) — 現行と P0以降 `{@dependency_updates:s-spm-p0}`
+## SPM (手動) `{@dependency_updates:s-spm}`
 
-`Package.swift` は現状ひな型です。P0以降の想定依存:
+[Package.swift](../Package.swift) / [project.yml](../project.yml) で定義する S2J 依存:
 
 | パッケージ | 用途 | pin の考え方 |
 | --- | --- | --- |
-| `S2JMaintenanceStore` | Maintenance JSON、Merger SPI | **[s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) URL + revision 固定** ([decision §5](maintenance-store-npm-composer-decision.md)) |
+| `S2JMaintenanceStore` | Maintenance JSON、Merger SPI | **[s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) `branch: main`** (CozyBrew と同一 revision を `Package.resolved` でそろえる) |
 | `s2j-source-list` | サイドバー | CozyBrew 同様 **`main` 追従** または `from:` — **v2.0.14以降** 推奨 |
 | `s2j-about-window` | About | CozyBrew 同様 **`main` 追従** または semver pin |
 
-### 推奨フロー (CozyBrew `swift-deps` 導入前) `{@dependency_updates:s-cozybrew-swift-deps}`
+### 推奨フロー `{@dependency_updates:s-h007}`
 
 ```zsh
-# Package.swift に依存を追加したあと
-swift package resolve
-swift build
-# Xcode 利用時
-npm run xcode:generate
+npm run swift:ncu              # pin 差分の確認
+npm run swift:ncu:update       # 更新候補の適用 (任意)
+npm run swift:install          # resolve + Xcode 側 Package.resolved 同期
+npm run release:after-spm-update   # 更新後の xcodegen + lint:build
 ```
 
-`Package.resolved` をコミットし、Xcode の workspace 側 `Package.resolved` と同期します。CozyBrew の `npm run swift:install` 相当の自動コピーは **P0で `scripts/swift-deps.sh` 導入時** に本章を更新します。
+`Package.resolved` をコミットし、Xcode workspace の `swiftpm/Package.resolved` も [scripts/swift-deps.sh](../scripts/swift-deps.sh) (`swift:install`) で同期します。
 
-### `S2JMaintenanceStore` pin `{@dependency_updates:s-s2jmaintenancestore-pin}`
+### `S2JMaintenanceStore` (`main` 追従) `{@dependency_updates:s-s2jmaintenancestore-main}`
 
-* 現行 pin: `ee037e154dc7f3733dd8fbc106b1f76b5217f6a1` (`v0.0.1`)。
-* Store API 変更時は [cozybrew-issues-21-22-implementation-memo.md](cozybrew-issues-21-22-implementation-memo.md) と [s2j-maintenance-store CHANGELOG](https://github.com/stein2nd/s2j-maintenance-store/blob/main/CHANGELOG.md) を確認してから pin を上げる。
+* `s2j-source-list` / `s2j-about-window` と同様 **`main` 追従**。実 revision は [Package.resolved](../Package.resolved) を正とし、[S2J CozyBrew](https://github.com/stein2nd/s2j-cozy-brew) と friend 契約がずれないよう同時に更新することを推奨します。
+* Store API 変更時は [cozybrew-issues-21-22-implementation-memo.md](cozybrew-issues-21-22-implementation-memo.md) と [s2j-maintenance-store CHANGELOG](https://github.com/stein2nd/s2j-maintenance-store/blob/main/CHANGELOG.md) を確認し、取り込み後はビルド・スモークします。
 
 ### Xcode と `Package.swift` の二重管理 `{@dependency_updates:s-xcode-package-swift}`
 
@@ -146,8 +148,8 @@ CozyBrew [dependency_updates §Xcode と Package.swift](https://github.com/stein
 
 | 経路 | 定義 | 備考 |
 | --- | --- | --- |
-| **CLI / `swift build`** | ルート `Package.swift` (`s2j-maintenance-store` revision pin) | ロック: `Package.resolved` |
-| **Xcode / Run** | `project.yml` の `packages:` — **`s2j-maintenance-store` revision pin** → `S2JMaintenanceStore` (`Package.swift` と同一)。`s2j-source-list` / `s2j-about-window` も `packages:` | CI (`lint:swift`) で兄弟リポ不要。ローカルは `npm run xcode:generate` 後に Run |
+| **CLI / `swift build`** | ルート `Package.swift` (`s2j-maintenance-store` 含む **`branch: main`**) | ロック: `Package.resolved` |
+| **Xcode / Run** | `project.yml` の `packages:` — 全 S2J 依存は `Package.swift` と同一 | CI (`lint:swift`) で兄弟リポ不要。ローカルは `npm run xcode:generate` 後に Run |
 
 `swift build` / Xcode / GitHub Actions はいずれも **リモート SPM** のみで `S2JMaintenanceStore` を解決します。
 

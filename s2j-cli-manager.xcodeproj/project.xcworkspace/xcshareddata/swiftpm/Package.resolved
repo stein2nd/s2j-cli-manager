@@ -1,5 +1,5 @@
 {
-  "originHash" : "8f73b5db244895b3a68cf03b64c0607f575a310aa02f266aa287a26e02f390e0",
+  "originHash" : "e8f7a689af3a4a7544f76b6dffc4e10436e09e218d7a7523c4d3dd40d4543f63",
   "pins" : [
     {
       "identity" : "s2j-about-window",
@@ -7,7 +7,7 @@
       "location" : "https://github.com/stein2nd/s2j-about-window.git",
       "state" : {
         "branch" : "main",
-        "revision" : "c923dfc1b6523a3c004b12aeecf4e4a0eb738fff"
+        "revision" : "9d1eab944ecf59094250491701ab8058c6428fc7"
       }
     },
     {
@@ -24,7 +24,7 @@
       "location" : "https://github.com/stein2nd/s2j-source-list.git",
       "state" : {
         "branch" : "main",
-        "revision" : "83dcf0dea5dac86e237fd4ee9b7792bc796b00fd"
+        "revision" : "594af6c08253d29f9a187f22d76e6079e5fff6ff"
       }
     },
     {

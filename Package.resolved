@@ -7,7 +7,7 @@
       "location" : "https://github.com/stein2nd/s2j-about-window.git",
       "state" : {
         "branch" : "main",
-        "revision" : "adc717d8395a99635c7078f89515a0cb745eaa51"
+        "revision" : "78ead26487bc9d0597aeda7ab95a0744beb03f43"
       }
     },
     {
@@ -16,7 +16,7 @@
       "location" : "https://github.com/stein2nd/s2j-maintenance-store.git",
       "state" : {
         "branch" : "main",
-        "revision" : "5ceb9dd00044d2e1945fbfcc68645f0d5d275be8"
+        "revision" : "efd732200d7cbfc24875eb5bd2bb5a4a7b4b769d"
       }
     },
     {

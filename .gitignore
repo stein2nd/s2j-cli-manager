@@ -77,7 +77,6 @@ venv/
 build/oss-notice/
 
 # Local agent / sandbox (do not publish)
-.cursor/
 .sandbox/
 
 # Editor / agent (local only; shared project rules under .cursor/rules/)

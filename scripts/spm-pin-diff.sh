@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# S2J CLI Manager — Package.resolved の差分から、どの SPM パッケージの pin が変わったか表示する。
+# Package.resolved の差分から、どの SPM パッケージの pin が変わったか表示する。
 # Cursor / Git の diff 補助用 (swift:ncu の「更新あり」と併用)。
 #
 set -euo pipefail
@@ -7,10 +7,15 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-RESOLVED=(
-  "$ROOT/Package.resolved"
-  "$ROOT/s2j-cli-manager.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
-)
+read_xcodegen_project_name() {
+  sed -n 's/^name:[[:space:]]*//p' "$ROOT/project.yml" | head -1 | tr -d '"' | tr -d '\r'
+}
+
+PROJ_NAME="$(read_xcodegen_project_name)"
+RESOLVED=("$ROOT/Package.resolved")
+if [[ -n "$PROJ_NAME" && -f "$ROOT/${PROJ_NAME}.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved" ]]; then
+  RESOLVED+=("$ROOT/${PROJ_NAME}.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved")
+fi
 
 for f in "${RESOLVED[@]}"; do
   if [[ ! -f "$f" ]]; then
@@ -75,7 +80,7 @@ if head_text is None:
     sys.exit(0)
 
 import tempfile
-head_path = Path(tempfile.gettempdir()) / "s2j-cli-manager-package-resolved-head.json"
+head_path = Path(tempfile.gettempdir()) / "s2j-package-resolved-head.json"
 head_path.write_text(head_text)
 current = load_pin(resolved)
 previous = load_pin(head_path)

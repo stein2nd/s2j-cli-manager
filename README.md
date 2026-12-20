@@ -193,12 +193,12 @@ To build the application from source:
 
 ```zsh
 swift test
-npm run lint:swift      # SwiftLint / SwiftFormat / Periphery + policy scripts
+npm run lint:swift      # SwiftLint / SwiftFormat / Periphery (lint-periphery.sh) + policy scripts
 npm run lint:docs
 npm run verify:maintenance-app-group   # 署名済みビルドで Store パス確認
 ```
 
-配布リリースは [docs/dependency_updates.md](docs/dependency_updates.md) のチェックリストに従い、`release:build-distribution` → タグ・`gh release create` → **`npm run release:upload-github-asset`** で `S2J-CLI-Manager-<version>-macOS.zip` を GitHub Release に添付します。
+配布リリースは [docs/dependency_updates.md](docs/dependency_updates.md) のチェックリストに従い、`release:build-distribution` → **`release:check-commit-paths`** でコミット候補を確認 → **`release:before-tag-push`** (`--require-clean`) → タグ・`gh release create` → **`npm run release:upload-github-asset`** で `S2J-CLI-Manager-<version>-macOS.zip` を GitHub Release に添付します。
 
 ## Usage
 

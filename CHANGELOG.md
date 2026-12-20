@@ -2,6 +2,29 @@
 
 ## unreleased
 
+## v0.1.4: 2026-12-20
+
+### Added
+
+* **CI:** `swift-test.yml`: `build-release` ジョブ (`CLIManagerApp.app` artifact。Cozy Brew 同型)
+* **ツール (Cozy Brew 同型):** `swift-deps.sh`、`lint-periphery.sh`、**`build-index-for-periphery.sh`**、`release-commit-lib.sh` / `refresh-committed-xcodeproj.sh` / `check-release-working-tree.sh`
+* **Ack 開発:** `trace-ack-sbom.mjs` ほか — npm `ack:trace-sbom*` / `ack:syft-*` / `ack:compare-syft-variants`
+* **npm:** `release:refresh-xcodeproj`、`release:check-commit-paths`、`ack:init`、`swift:pin-diff`、`lint:build-index-for-periphery`
+* **バージョン:** `sync-package-lock-version.mjs` — `version:sync` / `version:check` が `package-lock.json` ルートバージョンを追随 (Syft / Ack)
+
+### Changed
+
+* **SPM:** `s2j-maintenance-store` を **v0.0.4** (`efd7322`) に更新 (`Package.resolved`)
+* **Periphery:** `lint:periphery` は `lint-periphery.sh` のみ。Index 用 `xcodebuild` は **`lint:swift` 内の `lint:build-index-for-periphery`** に集約 (S2J 各リポ同型)
+* **リリース / ビルド:** `release-milestones.sh`、`install-applications.sh` (`xcode:generate` / `refresh-committed-xcodeproj`、`CODE_SIGNING_ALLOWED` 転送)、`spm-pin-diff.sh`
+* **LICENSE:** GPL テンプレートの著作権プレースホルダを、著者名に置換
+* **Docs:** [`dependency_updates.md`](docs/dependency_updates.md) ほか — スクリプト、CI、Periphery 手順を反映
+
+### Fixed
+
+* `swift-deps.sh`: 外部 `.package` なしリポ向け `check` / `install` (Maintenance Store 横展開)
+* `install-applications.sh`: `CODE_SIGNING_ALLOWED` 未設定時、macOS 標準 bash v3.2 + `set -u` で `build:release*` が失敗する問題 (空配列の `xcodebuild` 引数展開を廃止)
+
 ## v0.1.3: 2026-12-16
 
 ### Changed

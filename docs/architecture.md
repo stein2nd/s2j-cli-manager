@@ -35,8 +35,9 @@
 * **依存関係の更新**
 
   * npm (`@s2j/docs-linter`) と SPM (上記3パッケージ) の手順は [dependency_updates.md](dependency_updates.md) にまとめています。
-  * S2J の SPM 依存3件はいずれも **`branch: main` 追従** (実 revision は `Package.resolved`。CozyBrew と同期) — [dependency_updates.md §SPM](dependency_updates.md#spm-手動-dependency_updatess-spm-p0) を参照。
-  * ローカル Swift lint: `npm run lint:swift` (`xcode:generate` → SwiftLint / SwiftFormat / Periphery。Periphery は `exclude_targets: S2JMaintenanceStore`。CI は `swift-quality.yml`)。
+  * S2J の SPM 依存3件はいずれも **`branch: main` 追従** (実 revision は `Package.resolved`。CozyBrew と同期)。確認・入れ直しは [`scripts/swift-deps.sh`](../scripts/swift-deps.sh)([dependency_updates.md §`swift-deps.sh`](dependency_updates.md#scriptsswift-depssh-dependency_updatess-swift-deps))。
+  * ローカル Swift lint: `npm run lint:swift` (`xcode:generate` → SwiftLint / SwiftFormat / [`lint-periphery.sh`](../scripts/lint-periphery.sh)。Periphery は `exclude_targets: S2JMaintenanceStore`。CI は `swift-quality.yml`)。
+  * 配布・リリース: `npm run release:*` → [`release-milestones.sh`](../scripts/release-milestones.sh) + [`release-commit-lib.sh`](../scripts/release-commit-lib.sh) ([dependency_updates.md §release-milestones](dependency_updates.md#release-milestonessh-dependency_updatess-release-milestones))。
   * ローカライズ: `CLIManagerL10n` + `Resources/{en,ja}.lproj/Localizable.strings`。macOS **優先する言語** (`Locale.preferredLanguages`) + `CFBundleLocalizations` (`en`,`ja`) + framework 内 locale 解決 (Cozy Brew 同型)。詳細は [design_spec.md §3.1](design_spec.md)。
 
 ---

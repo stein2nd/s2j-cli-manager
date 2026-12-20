@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-12-16 (SPM `main` 追従、Ack `oss-notice`、仕様同期) |
+| 最終更新 | 2026-12-18 (開発スクリプト / リリース手順の仕様同期) |
 | アプリケーション版 (正本) | `package.json` → **0.1.3** (build **3**) |
 | 前提 (CozyBrew) | [S2J CozyBrew `docs/status.md`](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/status.md) — Maintenance Store `#21` / `#22` は CozyBrew v1.1.0で提供済み |
 
@@ -46,7 +46,7 @@
 | 機能名 | 実装済み/未実装 | 実装％ | 完了条件 (100%) |
 | --- | --- | --- | --- |
 | 設計ドキュメント (`docs/`) | 完了 | 100 | [§設計ドキュメント](#status-spec-docs) (20/20) |
-| リポジトリ基盤 (npm / CI) | 完了 | 100 | [§リポジトリ基盤](#status-repo-base) (6/6) |
+| リポジトリ基盤 (npm / CI) | 完了 | 100 | [§リポジトリ基盤](#status-repo-base) (7/7) |
 | Swift Package / Xcode (Must) | 完了 | 100 | [§SPM・Xcode](#status-spm-base) (7/7) |
 | P0: Store 読取、Homebrew 行 | 完了 | 100 | [§P0](#status-p0) (6/6) |
 | P1: npm global | 完了 | 100 | [§P1](#status-p1) (5/5) |
@@ -56,9 +56,9 @@
 | P5: provisional と CozyBrew URL | 完了 | 100 | [§P5](#status-p5) (3/3) |
 | P6: ワークスペース・シェル | 完了 | 100 | [§P6](#status-p6) (10/10) |
 
-**現状:** macOS アプリケーション (SPM + XcodeGen)、`S2JMaintenanceStore` ([s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) **`main` 追従**)、npm / Composer Adapter、**RootShellView** + **MainWorkspaceShell**、Environment / Catalog、Cozy Brew 連携、アイコン、ローカル `CLIManagerUITests`。Must **76/76** 完了。次フォーカスは [issue #1](https://github.com/stein2nd/s2j-cli-manager/issues/1) (Homebrew staleness)。`swift test` / `lint:swift` 緑 (CI 含む)。
+**現状:** macOS アプリケーション (SPM + XcodeGen)、`S2JMaintenanceStore` ([s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) **`main` 追従**)、npm / Composer Adapter、**RootShellView** + **MainWorkspaceShell**、Environment / Catalog、Cozy Brew 連携、アイコン、ローカル `CLIManagerUITests`。Must **77/77** 完了。次フォーカスは [issue #1](https://github.com/stein2nd/s2j-cli-manager/issues/1) (Homebrew staleness)。`swift test` / `lint:swift` 緑 (CI 含む)。
 
-**チェックリスト合計 (上表):** Must 項目 **76/76** 完了。
+**チェックリスト合計 (上表):** Must 項目 **77/77** 完了。
 
 ## 100% 完了条件チェックリスト `{@status:s100}`
 
@@ -96,7 +96,8 @@
 * [x] `.textlintrc.json` + `lint:docs`
 * [x] `project.yml` + 実装済み [Package.swift](../Package.swift) (Core / Adapters / Maintenance / UI)
 * [x] GitHub Actions `swift-test.yml` (SPM / XCTest)
-* [x] `npm run lint:swift` がローカル、CI で緑 (Sources 実装後)
+* [x] `npm run lint:swift` がローカル、CI で緑 (Periphery は [`lint-periphery.sh`](../scripts/lint-periphery.sh))
+* [x] リリース補助 — [`release-milestones.sh`](../scripts/release-milestones.sh)、[`release-commit-lib.sh`](../scripts/release-commit-lib.sh) (Cozy Brew 同型)
 
 ### Swift Package / Xcode (Must) `{@status:s-swift-package-xcode-must}`
 
@@ -185,7 +186,7 @@
 
 ## 進行中の focus (短期) `{@status:s-focus}`
 
-**P0– P6 (Must) は完了** (チェックリスト **76/76**、最新 Release **v0.1.3**)。以下は次に手を入れる候補と直近マイルストーンです。Backlog の正本は [spec.md §12](spec.md) (`{@spec:s12}`) と双方向に同期します。
+**P0– P6 (Must) は完了** (チェックリスト **77/77**、最新 Release **v0.1.3**)。以下は次に手を入れる候補と直近マイルストーンです。Backlog の正本は [spec.md §12](spec.md) (`{@spec:s12}`) と双方向に同期します。
 
 ### 次フェーズ (優先) `{@status:s-h018}`
 
@@ -208,6 +209,8 @@
 | — | SPM pin、`swift-deps.sh`、`release:*`、CI の3本 (`docs-lint` / `swift-quality` / `swift-test`) | [dependency_updates.md](dependency_updates.md) |
 | — | `docs/spec.md` §9 / §11 / §12、本 `status.md` focus 更新 | 2026-12-05 |
 | — | SPM `main` 追従、Ack `oss-notice` / Syft、`REGISTER_APP_GROUPS` — 仕様、[dependency_updates.md](dependency_updates.md) 同期 | 2026-12-16 |
+| — | [`swift-deps.sh`](../scripts/swift-deps.sh) S2J 共通版 — [dependency_updates §`swift-deps.sh`](dependency_updates.md#scriptsswift-depssh-dependency_updatess-swift-deps) | 2026-12-18 |
+| — | `lint-periphery.sh`、Ack SBOM 追跡 npm、`release-milestones` / `install-applications` の xcodegen 連携 — [dependency_updates.md](dependency_updates.md) | 2026-12-18 |
 | — | `docs/` 設計メモ整合 (decision / TERMS / 横断 [WORKSPACE_SHELL](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/WORKSPACE_SHELL.md) 等) | 完了 |
 
 ## 外部 CLUI 連携 Issue `{@status:s-clui-issue}`

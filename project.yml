@@ -110,8 +110,8 @@ targets:
       PRODUCT_NAME: $(TARGET_NAME)
       SWIFT_VERSION: "6.0"
       MACOSX_DEPLOYMENT_TARGET: "15.0"
-      MARKETING_VERSION: "0.1.3"
-      CURRENT_PROJECT_VERSION: "3"
+      MARKETING_VERSION: "0.1.4"
+      CURRENT_PROJECT_VERSION: "4"
       VERSIONING_SYSTEM: "apple-generic"
       CODE_SIGN_ENTITLEMENTS: CLIManagerApp/CLIManagerApp.entitlements
       CODE_SIGN_STYLE: Automatic

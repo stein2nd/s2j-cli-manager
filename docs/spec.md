@@ -115,7 +115,7 @@
 ## 6. テスト戦略 `{@spec:s6}`
 
 * **単体:** Adapter パーサー (list / check テキスト)、audit JSON フィクスチャ。
-* **結合:** `S2J_MAINTENANCE_STORE_ROOT` 下的 merge 後 JSON ([global-npm-adapter-implementation-memo.md §7](global-npm-adapter-implementation-memo.md))。
+* **結合:** `S2J_MAINTENANCE_STORE_ROOT` 指定下の merge 後 JSON ([global-npm-adapter-implementation-memo.md §7](global-npm-adapter-implementation-memo.md))。
 * **UI:** P3以降 — スナップショット / XCUITest (CozyBrew [testing_spec.md](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/testing_spec.md) を参考)。
 * **範囲外:** 実機での長時間 `npm install -g` / `composer global` の CI 常時実行。
 
@@ -126,9 +126,10 @@
 | ワークフロー | 内容 |
 | --- | --- |
 | `docs-lint.yml` | `npm run lint:docs` (全 `docs/**/*.md`) |
-| `swift-quality.yml` | `version:check`、`lint:swift` (アプリケーション実装後) |
+| `swift-quality.yml` | `version:check`、`lint:swift` (`lint:periphery` は [`lint-periphery.sh`](../scripts/lint-periphery.sh)) |
+| `swift-test.yml` | `swift test`、Release ビルド (`build-release` → `CLIManagerApp.app` を Actions artifact 化) |
 
-バージョン同期: `npm run version:sync` / `version:check` ([package.json](../package.json))。手順は [dependency_updates.md](dependency_updates.md)。`swift-test.yml` は P0完了時に整備します。
+バージョン同期: `npm run version:sync` / `version:check` ([package.json](../package.json))。SPM / 配布 / Ack の手順は [dependency_updates.md](dependency_updates.md)。リリースマイルストーンは [`release-milestones.sh`](../scripts/release-milestones.sh) (`release:*`)。
 
 ---
 
@@ -151,7 +152,7 @@
 
 ## 9. 開発上のチェックリスト (短縮) `{@spec:s9}`
 
-詳細な完了条件は [status.md §100](status.md) (`{@status:s100}`) が正本です。**2026-12-16** 時点の要約です。
+詳細な完了条件は [status.md §100](status.md) (`{@status:s100}`) が正本です。**2026-12-18** 時点の要約です。
 
 ### 基盤・モジュール `{@spec:s-h020}`
 
@@ -180,7 +181,7 @@
 
 * [x] `docs-lint` / `lint:swift` / `swift test` — ローカル、CI 緑 (`docs-lint.yml`、`swift-quality.yml`、`swift-test.yml`)
 * [x] `CLIManagerUITests` — 起動スモーク (ローカル。**CI 未組込み**)
-* [x] GitHub Release 運用 (`release:*`、`v0.1.2` まで)
+* [x] GitHub Release 運用 (`release:*`、`release:check-commit-paths` / `refresh-committed-xcodeproj` — Cozy Brew 同型、`v0.1.3` まで)
 
 ### フォローアップ (未了) `{@spec:s-h024}`
 
@@ -198,9 +199,9 @@
 * ✅ **P0– P6 (Must):** Maintenance Store 読取、merge bootstrap、ダッシュボード (brew / npm / Composer **別行**)、npm / Composer Adapter (JSON CLUI)、Upgrade / Security / History、user-state、`provisional` + CozyBrew URL / 起動
 * ✅ **ワークスペース・シェル:** `RootShellView` (TOP / Homebrew / npm / Composer)、`MainWorkspaceShell` + `EcosystemWorkspaceProviding`、Environment / Catalog (§6.5)、Cozy Brew 型 Catalog UI (ページバー・バッジ)。横断契約 [xcode-common-specs WORKSPACE_SHELL.md](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/WORKSPACE_SHELL.md)
 * ✅ **製品仕上げ (v0.1.x):** 表示名 **S2J CLI Manager**、App Icon、`CozyBrewLinking` (`/Applications/S2J Cozy Brew.app`、未検出アラート)、`CLIManagerUITests` (ローカル XCUITest)、`project.yml` (`REGISTER_APP_GROUPS`) / Ack (`pipeline.engine: oss-notice`、`noticeProductNameRef`、`sync-ack-host-from-package.mjs`)
-* ✅ **SPM:** `s2j-maintenance-store` ほか S2J 依存は **`branch: main` 追従**、`scripts/swift-deps.sh`、`release:*` マイルストーン
+* ✅ **SPM / 品質:** [`swift-deps.sh`](../scripts/swift-deps.sh)、[`lint-periphery.sh`](../scripts/lint-periphery.sh)、[`release-milestones.sh`](../scripts/release-milestones.sh) + [`release-commit-lib.sh`](../scripts/release-commit-lib.sh) — Cozy Brew 同一。Ack SBOM 追跡は `ack:trace-sbom` 等 ([dependency_updates.md](dependency_updates.md))
 
-**チェックリスト:** [status.md](status.md) の Must **76/76** 完了 (P0– P6)。
+**チェックリスト:** [status.md](status.md) の Must **77/77** 完了 (P0– P6)。
 
 CozyBrew 側 Maintenance Store [#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21) / [#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22) は提供済み。CLI Manager は **読取、表示、npm/Composer merge** まで実装済み。**staleness プローブの精緻化** は [#1](https://github.com/stein2nd/s2j-cli-manager/issues/1) (Backlog §12)。
 
@@ -214,8 +215,8 @@ CozyBrew 側 Maintenance Store [#21](https://github.com/stein2nd/s2j-cozy-brew/i
 | --- | --- | --- |
 | 1 | **Homebrew 行 staleness プローブ** — `freshness.*` / `generatedAt` にもとづく provisional 表示の精緻化、閾値の docs 化、ダッシュボードテスト | [issue #1](https://github.com/stein2nd/s2j-cli-manager/issues/1) (OPEN) |
 | 2 | **配布・品質** — Release ビルド運用の継続、Adapter パース精度、E2E (任意) | [status focus #5](status.md) |
-| 3 | **UX 拡張 (任意)** — History 検索、Cozy Brew との完全 parity 項目 | [ux_flows_spec.md §8](ux_flows_spec.md) |
-| 4 | Store **中期:** `NpmMaintenanceSlice` / 軸 merge API 拡張 (CozyBrew 先行) | [decision §5](maintenance-store-npm-composer-decision.md) |
+| 3 | **UX エクステンション (任意)** — History 検索、Cozy Brew との完全 parity 項目 | [ux_flows_spec.md §8](ux_flows_spec.md) |
+| 4 | Store **中期:** `NpmMaintenanceSlice` / 軸 merge API エクステンション (CozyBrew 先行) | [decision §5](maintenance-store-npm-composer-decision.md) |
 | 5 | **XCUITest を CI に組み込むか** — 現状 `CLIManagerUITests` はローカル専用 | [workspace_shell_spec.md](workspace_shell_spec.md)、Cozy Brew `testing_spec` 同型 |
 | — | `global-npm` **v2.4.0+** / `global-composer` **v1.2.0+** CLUI 追随 | **済** ([#13](https://github.com/stein2nd/global-npm-setup/issues/13) / [#7](https://github.com/stein2nd/global-composer-setup/issues/7)) |
 | — | SPM **`main` 追従** + `swift-deps.sh`、Release タグ運用、Ack (`oss-notice`) | **済** ([dependency_updates.md](dependency_updates.md)) |

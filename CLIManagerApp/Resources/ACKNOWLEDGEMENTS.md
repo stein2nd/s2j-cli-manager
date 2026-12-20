@@ -1,6 +1,6 @@
 # OSS Notice for S2J CLI Manager
 
-_Generated: 2026-12-16_
+_Generated: 2026-12-20_
 
 This product includes open source software components listed below. The full license texts are reproduced in the Licenses section.
 
@@ -10,10 +10,10 @@ Copyright © 2026 S2J. All rights reserved.
 
 | Name | Version | License | Copyright |
 |---|---|---|---|
-| S2J CLI Manager | 0.1.3 | GPL-3.0-or-later |  |
-| s2j-about-window | 3.0.16 | GPL-3.0-or-later | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>; Copyright (C) <year>  <name of author> |
-| s2j-maintenance-store | 0.0.2 | GPL-3.0-or-later | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>; Copyright (C) <year>  <name of author> |
-| s2j-source-list | 2.0.28 | GPL-3.0-or-later | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>; Copyright (C) <year>  <name of author> |
+| S2J CLI Manager | 0.1.4 | GPL-3.0-or-later |  |
+| s2j-about-window | 3.0.23 | GPL-3.0-or-later | Copyright (C) 2024  Koutarou Ishikawa |
+| s2j-maintenance-store | 0.0.8 | GPL-3.0-or-later | Copyright (C) 2026  Koutarou Ishikawa |
+| s2j-source-list | 2.0.34 | GPL-3.0-or-later | Copyright (C) 2024  Koutarou Ishikawa |
 | swift-concurrency-extras | 1.3.1 | MIT | Copyright (c) 2023 Point-Free |
 | swift-concurrency-extras | 1.3.2 | MIT | Copyright (c) 2023 Point-Free |
 | swift-concurrency-extras | 1.4.3 | MIT | Copyright (c) 2023 Point-Free |
@@ -37,7 +37,7 @@ Copyright © 2026 S2J. All rights reserved.
 
 ## Licenses
 ### GNU General Public License v3.0 or later (`GPL-3.0-or-later`)
-Used by: S2J CLI Manager 0.1.3, s2j-about-window 3.0.16, s2j-maintenance-store 0.0.2, s2j-source-list 2.0.28
+Used by: S2J CLI Manager 0.1.4, s2j-about-window 3.0.23, s2j-maintenance-store 0.0.8, s2j-source-list 2.0.34
 
 ```text
 GNU GENERAL PUBLIC LICENSE

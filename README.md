@@ -54,7 +54,7 @@ Design and implementation details: [docs/README.md](docs/README.md), implementat
 * **Catalog**: [npmjs.com](https://www.npmjs.com/) / anonymous read-only reference to [Packagist](https://packagist.org/). Initial letter page bar (`A–E` …, `LazyVGrid` line breaks), sidebar badges (total pages and large numbers displayed in compact notation, e.g., `478K`).
 * **Single Instance**: When launched twice, brings the existing window to the foreground ([COMMON_SPEC §2–3](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md)).
 * **Localization**: English and Japanese — follows macOS’s **Preferred Language** (`CLIManagerL10n` + `Localizable.strings`). After updating the en version, run `npm run l10n:sync-ja`.
-* **About / License**: `AboutView` in the [S2J About Window](https://github.com/stein2nd/s2j-about-window), and the bundled `AppIcon` (Hub + Node — [docs/design_spec.md](docs/design_spec.md)).
+* **About / License**: [S2J About Window](https://github.com/stein2nd/s2j-about-window) `AboutView`, localized panel copy via `CLIManagerL10n` (including acknowledgements guidance); bundled `AppIcon` (Hub + Node — [docs/design_spec.md](docs/design_spec.md)).
 * **Swift Package**: Reusable as the following four libraries.
  -->
 
@@ -66,7 +66,7 @@ Design and implementation details: [docs/README.md](docs/README.md), implementat
 * **Catalog**: [npmjs.com](https://www.npmjs.com/) / [Packagist](https://packagist.org/) への匿名 read-only 参照。先頭文字ページバー (`A–E` …、`LazyVGrid` 折り返し)、サイドバーバッジ (ページ合計・大件数は `478K` 等のコンパクト表記)。
 * **シングル・インスタンス**: 二重起動時は既存ウィンドウを前面化 ([COMMON_SPEC §2–3](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md))。
 * **ローカライズ**: 英語・日本語 — macOS **優先する言語** に追従 (`CLIManagerL10n` + `Localizable.strings`)。en 更新後は `npm run l10n:sync-ja`。
-* **About / License**: [S2J About Window](https://github.com/stein2nd/s2j-about-window) の `AboutView`、バンドル `AppIcon` (ハブ + ノード — [docs/design_spec.md](docs/design_spec.md))。
+* **About / License**: [S2J About Window](https://github.com/stein2nd/s2j-about-window) の `AboutView`。About 本文は `CLIManagerL10n` (製品説明と謝辞／`ACKNOWLEDGEMENTS.md` の案内)。バンドル `AppIcon` (ハブ + ノード — [docs/design_spec.md](docs/design_spec.md))。
 * **Swift Package**: 下記4ライブラリとして再利用可能。
 
 ### Things deliberately choose not to have (The line between CLI Manager and Cozy Brew)

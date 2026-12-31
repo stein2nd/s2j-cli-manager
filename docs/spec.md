@@ -181,7 +181,7 @@
 
 * [x] `docs-lint` / `lint:swift` / `swift test` — ローカル、CI 緑 (`docs-lint.yml`、`swift-quality.yml`、`swift-test.yml`)
 * [x] `CLIManagerUITests` — 起動スモーク (ローカル。**CI 未組込み**)
-* [x] GitHub Release 運用 (`release:*`、`release:check-commit-paths` / `refresh-committed-xcodeproj` — Cozy Brew 同型、`v0.1.3` まで)
+* [x] GitHub Release 運用 (`release:*`、`release:check-commit-paths` / `refresh-committed-xcodeproj` — Cozy Brew 同型、`v0.1.5` まで)
 
 ### フォローアップ (未了) `{@spec:s-h024}`
 
@@ -193,12 +193,12 @@
 
 一覧と完了条件は [status.md](status.md) (`{@status:s-features}` / `{@status:s100}`) が正本です。
 
-**2026-12-16時点** (GitHub Release **v0.1.2**、`package.json` **0.1.2** / build **2**):
+**2026-12-31時点** (GitHub Release **v0.1.5**、`package.json` **0.1.5** / build **5**):
 
 * ✅ 設計ドキュメント、CI (`docs-lint.yml`、`swift-quality.yml`、`swift-test.yml`)、`lint:swift` / `swift test`
 * ✅ **P0– P6 (Must):** Maintenance Store 読取、merge bootstrap、ダッシュボード (brew / npm / Composer **別行**)、npm / Composer Adapter (JSON CLUI)、Upgrade / Security / History、user-state、`provisional` + CozyBrew URL / 起動
 * ✅ **ワークスペース・シェル:** `RootShellView` (TOP / Homebrew / npm / Composer)、`MainWorkspaceShell` + `EcosystemWorkspaceProviding`、Environment / Catalog (§6.5)、Cozy Brew 型 Catalog UI (ページバー・バッジ)。横断契約 [xcode-common-specs WORKSPACE_SHELL.md](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/WORKSPACE_SHELL.md)
-* ✅ **製品仕上げ (v0.1.x):** 表示名 **S2J CLI Manager**、App Icon、`CozyBrewLinking` (`/Applications/S2J Cozy Brew.app`、未検出アラート)、`CLIManagerUITests` (ローカル XCUITest)、`project.yml` (`REGISTER_APP_GROUPS`) / Ack (`pipeline.engine: oss-notice`、`noticeProductNameRef`、`sync-ack-host-from-package.mjs`)
+* ✅ **製品仕上げ (v0.1.x):** 表示名 **S2J CLI Manager**、App Icon、`CozyBrewLinking` (`/Applications/S2J Cozy Brew.app`、未検出アラート)、`CLIManagerUITests` (ローカル XCUITest)、`project.yml` (`REGISTER_APP_GROUPS`) / Ack (`pipeline.engine: oss-notice`、`noticeLocale`、`noticeProductNameRef`、`sync-ack-host-from-package.mjs`)、About 本文 L10n (`about.markdown` / `about.acknowledgementsGuidance`)
 * ✅ **SPM / 品質:** [`swift-deps.sh`](../scripts/swift-deps.sh)、[`lint-periphery.sh`](../scripts/lint-periphery.sh)、[`release-milestones.sh`](../scripts/release-milestones.sh) + [`release-commit-lib.sh`](../scripts/release-commit-lib.sh) — Cozy Brew 同一。Ack SBOM 追跡は `ack:trace-sbom` 等 ([dependency_updates.md](dependency_updates.md))
 
 **チェックリスト:** [status.md](status.md) の Must **77/77** 完了 (P0– P6)。

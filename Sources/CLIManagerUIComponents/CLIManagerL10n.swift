@@ -44,6 +44,16 @@ public enum CLIManagerL10n: Sendable {
         tr("app.navigation_title")
     }
 
+    /// About 本文（短い説明）
+    public static var aboutMarkdown: String {
+        tr("about.markdown")
+    }
+
+    /// About 本文（謝辞ボタン／生成ファイルの案内）
+    public static var aboutAcknowledgementsGuidance: String {
+        tr("about.acknowledgementsGuidance")
+    }
+
     public static var tabDashboard: String {
         tr("app.tab.dashboard")
     }

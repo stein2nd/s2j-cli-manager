@@ -179,7 +179,7 @@ brew **History** は CozyBrew 側。npm / Composer は `GlobalOperationHistorySt
 
 | 項目 | 挙動 |
 | --- | --- |
-| About S2J CLI Manager | `AboutView` |
+| About S2J CLI Manager | [S2J About Window](https://github.com/stein2nd/s2j-about-window) `AboutView` — 説明文は `CLIManagerL10n` (`about.markdown`、謝辞ボタン／`ACKNOWLEDGEMENTS.md` の案内 `about.acknowledgementsGuidance`)。**謝辞** はバンドル内生成ファイルを原文表示 |
 | Settings (将来) | 一般 / 移行 / プライバシー |
 | Homebrew 環境ウィンドウ | **持たない** — CozyBrew を開く |
 

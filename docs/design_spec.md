@@ -41,6 +41,7 @@
 | --- | --- |
 | システム設定 | **一般 → 言語と地域 → 優先する言語** — `CLIManagerL10n` が `Locale.preferredLanguages` と framework `bundle.localizations` の交差で locale を決定 |
 | アプリケーション宣言 | `project.yml` → `CLIManagerApp` `Info.plist`: `CFBundleLocalizations` (`en`,`ja`)、`CFBundleAllowMixedLocalizations: true` |
+| About パネル本文 | `about.markdown` + `about.acknowledgementsGuidance` — `CLIManagerAbout.markdown` が `CLIManagerL10n` 経由で en/ja。謝辞シートはバンドル `ACKNOWLEDGEMENTS.md` をビルド生成のまま表示 (本文で案内) |
 | ビルド形態 | SPM: `Bundle.module`。Xcode framework: `Bundle(for: BundleLocator.self)` |
 
 **運用:** 正本は `en.lproj`。`npm run l10n:sync-ja` / `l10n:check-ja` (`scripts/sync-localizable-strings.py`)。

@@ -2,6 +2,23 @@
 
 ## unreleased
 
+## v0.1.5: 2026-12-31
+
+### Changed
+
+* **UI / About:** 本文を `CLIManagerL10n` (en/ja) に移行。謝辞ボタンと `ACKNOWLEDGEMENTS.md` の案内を About に追加 (`about.markdown` / `about.acknowledgementsGuidance`)
+* **Ack:** `ack.config.json` — `pipeline.noticeLocale: ja`。生成 `ACKNOWLEDGEMENTS.md` を再生成
+* **SPM:** `s2j-about-window` / `s2j-maintenance-store` / `s2j-source-list` の `main` revision を更新 (`Package.resolved`)
+* 依存 (開発): `@s2j/acknowledgements` **^0.6.0**、`@s2j/oss-notice` **^0.1.1**、`@s2j/docs-linter` **^1.0.44**
+
+### Docs
+
+* About L10n / `noticeLocale` / Ack 依存 — [`dependency_updates.md`](docs/dependency_updates.md)、[`design_spec.md`](docs/design_spec.md)、[`architecture.md`](docs/architecture.md)、[`ux_flows_spec.md`](docs/ux_flows_spec.md)、[`status.md`](docs/status.md)、[`spec.md`](docs/spec.md)、[`README.md`](README.md)
+
+### Fixed
+
+* `CLIManagerAbout.swift`: SwiftLint `trailing_newline`
+
 ## v0.1.4: 2026-12-20
 
 ### Added

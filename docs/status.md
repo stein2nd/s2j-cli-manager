@@ -2,8 +2,8 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-12-18 (開発スクリプト / リリース手順の仕様同期) |
-| アプリケーション版 (正本) | `package.json` → **0.1.3** (build **3**) |
+| 最終更新 | 2026-12-31 (About L10n / Ack `noticeLocale` の仕様同期) |
+| アプリケーション版 (正本) | `package.json` → **0.1.5** (build **5**) |
 | 前提 (CozyBrew) | [S2J CozyBrew `docs/status.md`](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/status.md) — Maintenance Store `#21` / `#22` は CozyBrew v1.1.0で提供済み |
 
 ---
@@ -107,7 +107,7 @@
 * [x] `Bundle ID` `com.s2j.CLIManager`
 * [x] `xcodegen generate` + `CLIManagerApp` スキームで起動
 * [x] `npm run version:sync` → `Info.plist` / `MARKETING_VERSION`
-* [x] Acknowledgements (`ack:doctor` / `ack:generate`) — [ack.config.json](../ack.config.json) (`pipeline.engine: oss-notice`、`xcode.appPath`、fork Syft)
+* [x] Acknowledgements (`ack:doctor` / `ack:generate`) — [ack.config.json](../ack.config.json) (`pipeline.engine: oss-notice`、`noticeLocale`、`xcode.appPath`、fork Syft)。About 本文は `CLIManagerL10n` (`about.markdown` / `about.acknowledgementsGuidance`)
 * [x] GitHub Release 配布 zip — `release:upload-github-asset` ([dependency_updates.md](dependency_updates.md))
 
 ### P0: Maintenance 読取・ダッシュボード (Homebrew 行) `{@status:s-p0-maintenance-homebrew}`
@@ -186,7 +186,7 @@
 
 ## 進行中の focus (短期) `{@status:s-focus}`
 
-**P0– P6 (Must) は完了** (チェックリスト **77/77**、最新 Release **v0.1.3**)。以下は次に手を入れる候補と直近マイルストーンです。Backlog の正本は [spec.md §12](spec.md) (`{@spec:s12}`) と双方向に同期します。
+**P0– P6 (Must) は完了** (チェックリスト **77/77**、最新 Release **v0.1.5**)。以下は次に手を入れる候補と直近マイルストーンです。Backlog の正本は [spec.md §12](spec.md) (`{@spec:s12}`) と双方向に同期します。
 
 ### 次フェーズ (優先) `{@status:s-h018}`
 
@@ -211,6 +211,8 @@
 | — | SPM `main` 追従、Ack `oss-notice` / Syft、`REGISTER_APP_GROUPS` — 仕様、[dependency_updates.md](dependency_updates.md) 同期 | 2026-12-16 |
 | — | [`swift-deps.sh`](../scripts/swift-deps.sh) S2J 共通版 — [dependency_updates §`swift-deps.sh`](dependency_updates.md#scriptsswift-depssh-dependency_updatess-swift-deps) | 2026-12-18 |
 | — | `lint-periphery.sh`、Ack SBOM 追跡 npm、`release-milestones` / `install-applications` の xcodegen 連携 — [dependency_updates.md](dependency_updates.md) | 2026-12-18 |
+| — | **v0.1.4** — Periphery Index 分離、`swift-test` `build-release`、リリース補助スクリプト群 | 2026-12-20 |
+| — | **v0.1.5** — About 本文 L10n、謝辞案内、`noticeLocale: ja`、SPM `main` revision 更新 | 2026-12-31 |
 | — | `docs/` 設計メモ整合 (decision / TERMS / 横断 [WORKSPACE_SHELL](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/WORKSPACE_SHELL.md) 等) | 完了 |
 
 ## 外部 CLUI 連携 Issue `{@status:s-clui-issue}`

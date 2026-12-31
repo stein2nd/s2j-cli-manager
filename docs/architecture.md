@@ -222,8 +222,9 @@ v1は、汎用 `PackageManager` プロトコルは **導入しません** ([cli-
 
 ### 3.4. About Window `{@architecture:s3-4}`
 
-* [S2J About Window](https://github.com/stein2nd/s2j-about-window) の `AboutView` を SwiftUI で表示します (`CLIManagerAboutView` / `CLIManagerAbout`)。
-* **License** / **Acknowledgements** はバンドル `LICENSE.txt` と `ACKNOWLEDGEMENTS.md` をアプリケーション内表示します。
+* [S2J About Window](https://github.com/stein2nd/s2j-about-window) の `AboutView` を SwiftUI で表示します (`CLIManagerAboutView` / `CLIManagerApp` → `CLIManagerAbout`)。
+* About 上部の **Markdown** は `CLIManagerAbout.markdown` → `CLIManagerL10n.aboutMarkdown` と `aboutAcknowledgementsGuidance` を連結 (en/ja)。英語固定のインライン文は使いません。
+* **License** / **Acknowledgements** はバンドル `LICENSE.txt` と `ACKNOWLEDGEMENTS.md` をアプリケーション内表示します。後者は `ack:generate` の出力 (`pipeline.noticeLocale` 等は [ack.config.json](../ack.config.json) 参照) をそのまま載せ、About 本文でユーザーに案内します。
 
 ### 3.5. CLIManager App Target `{@architecture:s3-5}`
 

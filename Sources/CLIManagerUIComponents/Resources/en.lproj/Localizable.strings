@@ -7,6 +7,9 @@
 "app.tab.composer" = "Composer";
 "app.menu.about" = "About S2J CLI Manager";
 
+"about.markdown" = "A macOS GUI for managing, updating, and auditing CLI development tools across npm and Composer globals.";
+"about.acknowledgementsGuidance" = "**About Acknowledgements**\n\nThe \"Acknowledgements\" button opens the OSS acknowledgments (`ACKNOWLEDGEMENTS.md`) generated during the build process, shown exactly as generated. The introductory English explanation and the Components table are automatically generated original text. Please use the \"License…\" button for the full text of the terms of use.";
+
 /* Ecosystem */
 "ecosystem.brew" = "Homebrew";
 "ecosystem.npm" = "npm global";

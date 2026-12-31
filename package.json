@@ -1,7 +1,7 @@
 {
   "name": "s2j-cli-manager",
-  "version": "0.1.4",
-  "buildNumber": 4,
+  "version": "0.1.5",
+  "buildNumber": 5,
   "description": "A macOS GUI for managing, updating, and auditing CLI development tools across multiple ecosystems.",
   "type": "module",
   "author": "Koutarou ISHIKAWA",
@@ -85,9 +85,9 @@
     "ack:compare-syft-variants": "node ./scripts/compare-ack-syft-variants.mjs"
   },
   "devDependencies": {
-    "@s2j/acknowledgements": "^0.5.2",
-    "@s2j/docs-linter": "^1.0.40",
-    "@s2j/oss-notice": "^0.0.6"
+    "@s2j/acknowledgements": "^0.6.0",
+    "@s2j/docs-linter": "^1.0.44",
+    "@s2j/oss-notice": "^0.1.1"
   },
   "allowScripts": {
     "@s2j/docs-linter": true
